@@ -560,11 +560,11 @@
     if (d.toDateString() === n.toDateString()) return hm;
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hm;
   }
-  function syncChipHTML() {
+  function syncChipHTML(compact) {
     var on = !!syncState.key;
-    var cls = 'sync-chip' + (on ? ' on' : '') + (syncState.err ? ' warn' : '');
+    var cls = 'sync-chip' + (on ? ' on' : '') + (syncState.err ? ' warn' : '') + (compact ? ' icon' : '');
     var label = !on ? '가족 연동' : (syncState.err ? '오프라인' : (syncState.at ? '연동됨' : '연결 중'));
-    return '<button class="' + cls + '" data-act="sync-open" aria-label="가족 진도 연동">' + I.cloud + '<span>' + label + '</span></button>';
+    return '<button class="' + cls + '" data-act="sync-open" aria-label="가족 진도 연동">' + I.cloud + (compact ? '' : '<span>' + label + '</span>') + '</button>';
   }
   function syncCardHTML() {
     var on = !!syncState.key;
@@ -2255,7 +2255,7 @@
     if (guardian) {
       return '<div class="screen anim-in" style="background:linear-gradient(180deg,#E9F0FB 0%,var(--bg) 26%)">' +
         '<div class="home-header" style="padding-left:20px"><div class="brand">English Adventure World</div>' +
-        '<div class="hh-actions">' + syncChipHTML() +
+        '<div class="hh-actions">' + syncChipHTML(true) +
         '<button class="icon-btn" data-act="logout" aria-label="로그아웃" style="width:auto;padding:0 10px;border-radius:14px;font-size:13px;font-weight:700;gap:4px;display:inline-flex;align-items:center">' + I.logout + ' 로그아웃</button></div></div>' +
         '<div class="pad" style="padding-top:8px"><span class="guardian-chip">' + I.shield + ' 보호자 모드</span>' +
         '<h1 class="page-title" style="font-size:25px;margin-top:10px">학습 리포트</h1>' +
