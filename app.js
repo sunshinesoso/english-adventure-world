@@ -305,12 +305,13 @@
   function syncSaveMeta() {
     store.set(SYNC_META_KEY, JSON.stringify({ idx: syncState.idx, at: syncState.at, err: syncState.err }));
   }
-  // 앱이 진도를 바꿀 때마다 그 키의 수정 시각을 남긴다 (병합 기준)
+  // 앱이 진도를 바꿀 때마다 그 키의 수정 시각을 남긴다 (병합 기준). 연동을 꺼 둔 동안에도 남겨서
+  // 나중에 다시 연동했을 때 그 동안의 학습이 오래된 클라우드 값에 밀리지 않는다.
   function syncTouch(k, deleted) {
-    if (!syncState.key || syncState.applying || !syncIsSynced(k)) return;
+    if (syncState.applying || !syncIsSynced(k)) return;
     syncState.idx[k] = { t: Date.now(), d: deleted ? 1 : 0 };
     syncSaveMeta();
-    syncSchedule();
+    if (syncState.key) syncSchedule();
   }
   function syncEnv() {
     var keys = {};
