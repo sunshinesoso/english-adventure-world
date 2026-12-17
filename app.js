@@ -1,0 +1,2413 @@
+/* English Adventure World — app logic */
+(function () {
+  'use strict';
+
+  var WEEKS = window.EAW_WEEKS || [];
+  var ALL = [];
+  var LESSONS = {};
+  WEEKS.forEach(function (w) {
+    w.lessons.forEach(function (l) { l.weekId = w.id; l.weekTitle = w.title; ALL.push(l); LESSONS[l.id] = l; });
+  });
+
+  var WORD_BANK = {};
+  WEEKS.forEach(function (w) { w.lessons.forEach(function (l) { (l.words || []).concat(l.reviewWords || []).forEach(function (wd) { if (wd && wd.en && !WORD_BANK[wd.en]) WORD_BANK[wd.en] = wd; }); }); });
+  function wordInfo(en) { return WORD_BANK[en] || null; }
+
+  var P = 'eaw_';
+  var XP_PER_LEVEL = 500;
+  var XP_PER_LESSON = 100;
+  var LESSON_MINUTES = 25;
+
+  /* ---------------- storage ---------------- */
+  var store = {
+    get: function (k, def) { try { var v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } },
+    set: function (k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    keys: function (prefix) {
+      var out = [];
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) {}
+      return out;
+    }
+  };
+
+  function isDone(id) { return !!store.get(P + 'done_' + id, ''); }
+  function doneAt(id) { return store.get(P + 'done_' + id, ''); }
+  function getXp() { return parseInt(store.get(P + 'xp', '0'), 10) || 0; }
+  function setXp(n) { store.set(P + 'xp', Math.max(0, n)); }
+  function levelInfo(xp) {
+    xp = (xp === undefined) ? getXp() : xp;
+    var level = Math.floor(xp / XP_PER_LEVEL) + 1;
+    var cur = xp % XP_PER_LEVEL;
+    return { level: level, cur: cur, max: XP_PER_LEVEL, pct: Math.round(cur / XP_PER_LEVEL * 100), total: xp };
+  }
+  function getQuizRecord(id) {
+    try { return JSON.parse(store.get(P + 'quiz_' + id, 'null')); } catch (e) { return null; }
+  }
+  function wrongKey(lessonId, qIdx) { return P + 'wrong_' + lessonId + '_' + qIdx; }
+  function wrongItems() {
+    var out = [];
+    store.keys(P + 'wrong_').forEach(function (k) {
+      try {
+        var d = JSON.parse(store.get(k, ''));
+        if (d && (d.options || d.type === 'arrange' || d.type === 'sort')) { d.key = k; out.push(d); }
+      } catch (e) {}
+    });
+    out.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    return out;
+  }
+  function wrongCount() { return store.keys(P + 'wrong_').length; }
+  function isUnlocked(l) {
+    if (!l) return false;
+    if (l.no <= 1) return true;
+    var prev = ALL[l.no - 2];
+    return !!prev && isDone(prev.id);
+  }
+  function nextLesson() {
+    for (var i = 0; i < ALL.length; i++) if (!isDone(ALL[i].id)) return ALL[i];
+    return null;
+  }
+  function nextLessonAfter(l) {
+    var n = ALL[l.no]; // ALL is in order, l.no is 1-based
+    return n || null;
+  }
+  function doneCount() { return ALL.filter(function (l) { return isDone(l.id); }).length; }
+  function getNickname() { return store.get(P + 'nickname', '') || '영어 탐험가'; }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function practiceTitle(l) { return l.practiceLabel || '문장 만들기'; }
+  function practiceCount(l) { return (l.practice && l.practice.length) || 3; }
+  function quizStepIndex(l) { return 3 + practiceCount(l); }
+  function quizType(q) { return q.type || 'mc'; }
+  function optLetters() { return ['A', 'B', 'C', 'D', 'E']; }
+  // 주어·동사·목적어 찾기 문제에서는 정답이 보이지 않도록 예문의 <u> 밑줄을 지운다.
+  function quizSentenceHTML(q) {
+    var s = q.sentence || '';
+    if (/(주어|동사|목적어)/.test(q.q || '') && !/대명사|밑줄 친 말|글자/.test(q.q || '')) {
+      s = s.replace(/<\/?u>/gi, '');
+    }
+    return s;
+  }
+
+  /* ---------------- 1주차 확장: 색깔 블록 · 복습 단어 · 중간 확인 · 말하기 · 관련 단어 ---------------- */
+  var ROLE_LABEL = { subject: '주어', verb: '동사', object: '목적어', state: '상태·설명' };
+  function reviewWordsOf(l) {
+    return (l.reviewWords || []).map(function (w) { return Object.assign({}, w, { isReview: true }); });
+  }
+  function deckWords(l) { return (l.words || []).concat(reviewWordsOf(l)); }
+  function rerenderKeepScroll() {
+    var sc = document.getElementById('screen');
+    var y = sc ? sc.scrollTop : 0;
+    render();
+    sc = document.getElementById('screen');
+    if (sc) sc.scrollTop = y;
+  }
+  function blocksHTML(blocks) {
+    if (!blocks || !blocks.length) return '';
+    return '<div class="sblk-row">' + blocks.map(function (b) {
+      return '<span class="sblk ' + esc(b.role || '') + '"><i>' + esc(ROLE_LABEL[b.role] || '') + '</i><b>' + esc(b.text) + '</b></span>';
+    }).join('<span class="sblk-plus">+</span>') + '</div>';
+  }
+  function visualBlockHTML(l) {
+    var v = l.visual; if (!v) return '';
+    var h = '<div class="visual-block"><div class="vb-head">🎨 ' + esc(v.title || '색깔 문장 블록') + '</div>';
+    if (v.legend && v.legend.length) {
+      h += '<div class="vb-legend">' + v.legend.map(function (g) {
+        return '<span class="vlg ' + esc(g.role || '') + '"><b>' + esc(g.label) + '</b>' + esc(g.hint || '') + '</span>';
+      }).join('') + '</div>';
+    }
+    if (v.sample) {
+      h += '<div class="vb-sample"><div class="vb-sent">' + esc(v.sample.sentence) + '</div>' + blocksHTML(v.sample.blocks) +
+        (v.sample.kr ? '<div class="vb-kr">' + esc(v.sample.kr) + '</div>' : '') + '</div>';
+    }
+    (v.compare || []).forEach(function (grp) {
+      h += '<div class="vc-group"><div class="vc-title">' + esc(grp.title) + '</div>';
+      (grp.pairs || []).forEach(function (p) {
+        h += '<div class="vc-row"><span class="vc-pill a">' + esc(p.a) + '</span><span class="vc-arrow">' + esc(grp.arrow || '→') + '</span>' +
+          '<span class="vc-pill b">' + esc(p.b) + '</span>' + (p.note ? '<span class="vc-note">' + esc(p.note) + '</span>' : '') + '</div>';
+      });
+      h += '</div>';
+    });
+    return h + '</div>';
+  }
+  // 이 강에 붙은 중간 확인 문제들 (파트로 나뉜 강은 파트별 미니 체크를 순서대로 모은다)
+  function allMiniChecks(l) {
+    var st = (l && l.story) || {};
+    if (st.sections && st.sections.length) {
+      var out = [];
+      st.sections.forEach(function (s) {
+        if (s.miniCheck) out.push(s.miniCheck);
+        (s.miniChecks || []).forEach(function (m) { out.push(m); });
+      });
+      return out;
+    }
+    if (st.miniChecks && st.miniChecks.length) return st.miniChecks;
+    if (st.miniCheck) return [st.miniCheck];
+    return [];
+  }
+  function miniCheckHTML(l, lec, mci) {
+    var mc = allMiniChecks(l)[mci]; if (!mc) return '';
+    var qs = mc.questions || [];
+    var answered = 0, right = 0;
+    var chosenMap = lec.miniChosen || {};
+    var h = '<div class="mini-check" id="miniCheck' + mci + '"><div class="mc-head"><span class="mc-badge">중간 확인</span>' +
+      '<span class="mc-title">' + esc(mc.title || '잠깐 확인!') + '</span></div>' +
+      '<div class="mc-desc">지금까지 배운 내용을 ' + qs.length + '문제로 확인하고 넘어가요.</div>';
+    qs.forEach(function (q, qi) {
+      var chosen = chosenMap[mci + ':' + qi];
+      var locked = chosen !== undefined;
+      var ok = locked && chosen === q.answer;
+      if (locked) { answered++; if (ok) right++; }
+      h += '<div class="mc-q' + (locked ? (ok ? ' ok' : ' no') : '') + '" data-mc-q="' + qi + '">' +
+        '<div class="mc-prompt"><span class="mc-no">Q' + (qi + 1) + '</span>' + esc(q.prompt) + '</div>' +
+        '<div class="mc-opts">' + q.options.map(function (opt, oi) {
+          var cls = 'mc-opt';
+          if (locked) { if (oi === q.answer) cls += ' correct'; else if (oi === chosen) cls += ' wrong'; }
+          return '<button class="' + cls + '" data-act="mc-opt" data-mc="' + mci + '" data-q="' + qi + '" data-i="' + oi + '"' + (locked ? ' disabled' : '') + '>' + esc(opt) + '</button>';
+        }).join('') + '</div>';
+      if (locked) {
+        h += '<div class="mc-fb ' + (ok ? 'good' : 'bad') + '">' + (ok ? '✓ 맞았어요! ' : '✗ 정답은 ' + esc(q.options[q.answer]) + '. ') + esc(q.explain || '') + '</div>';
+      }
+      h += '</div>';
+    });
+    h += '<div class="mc-foot">' + (answered >= qs.length ? '확인 완료! ' + right + ' / ' + qs.length + ' 정답' : answered + ' / ' + qs.length + ' 문제 확인') + '</div></div>';
+    return h;
+  }
+  function speakingHTML(l, lec) {
+    var sp = l.speaking; if (!sp || !sp.sentences || !sp.sentences.length) return '';
+    var counts = lec.speakCounts || [];
+    var done = 0;
+    var h = '<div class="speaking-block"><div class="sp-head"><span class="sp-title">🗣️ 오늘의 말하기</span>' +
+      '<span class="sp-pill">음성 듣고 두 번 따라 말하기</span></div>' +
+      '<div class="sp-inst">' + esc(sp.instruction || '음성을 듣고 두 번 따라 말해 보자.') + '</div>';
+    sp.sentences.forEach(function (s, i) {
+      var c = counts[i] || 0; if (c >= 2) done++;
+      h += '<div class="sp-row' + (c >= 2 ? ' done' : '') + '">' +
+        '<div class="sp-main"><span class="sp-no">' + (i + 1) + '</span><span class="sp-en">' + esc(s) + '</span>' +
+        '<button class="speaker-btn small" data-act="speak-speaking" data-i="' + i + '" aria-label="문장 듣기">' + I.speaker + '</button></div>' +
+        '<button class="sp-follow' + (c >= 2 ? ' done' : c === 1 ? ' half' : '') + '" data-act="speak-follow" data-i="' + i + '"' + (c >= 2 ? ' disabled' : '') + '>' +
+        '<span class="sp-dots"><i class="' + (c >= 1 ? 'on' : '') + '"></i><i class="' + (c >= 2 ? 'on' : '') + '"></i></span>' +
+        '<span>' + (c >= 2 ? '따라 말하기 완료 ✓' : '따라 말하기 ' + c + ' / 2') + '</span></button></div>';
+    });
+    h += '<div class="sp-foot">' + done + ' / ' + sp.sentences.length + ' 문장 완료</div></div>';
+    return h;
+  }
+  function relatedWordsHTML(it) {
+    var rw = it.relatedWords || [];
+    if (!rw.length) return '';
+    return '<div class="rel-words"><span class="rw-label">관련 단어</span>' + rw.map(function (w) {
+      var info = wordInfo(w);
+      return '<button class="rw-chip" data-act="speak-rel" data-text="' + esc(w) + '">' +
+        '<span class="rw-en">' + esc(w) + '</span>' + (info && info.kr ? '<span class="rw-kr">' + esc(info.kr) + '</span>' : '') +
+        '<span class="rw-ic">' + I.speaker + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function wrongTagsHTML(it) {
+    var out = '<span class="tg-wrap"><span class="tg">' + esc(it.tag || it.reviewTag || l_quizTag(it) || '오답') + '</span>';
+    if (it.topic && it.topic !== it.tag) out += '<span class="tg soft">' + esc(it.topic) + '</span>';
+    return out + '</span>';
+  }
+  function l_quizTag(it) { var l = LESSONS[it.lessonId]; return l ? l.quizTag : ''; }
+
+  /* ---------------- icons ---------------- */
+  var I = {
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.7 6.8-2.7 8.5h17.4c0-1.7-2.7-2-2.7-8.5z"/><path d="M9.8 20.5a2.4 2.4 0 0 0 4.4 0"/></svg>',
+    chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>',
+    chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.3v13.4a.8.8 0 0 0 1.2.7l11-6.7a.8.8 0 0 0 0-1.4l-11-6.7A.8.8 0 0 0 8 5.3z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    speaker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.4v5.2h3.4l4.3 3.4V6L7.4 9.4H4z" fill="currentColor" stroke="none"/><path d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.2 6.2a8.3 8.3 0 0 1 0 11.6"/></svg>',
+    arrowR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>',
+    bookOpen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.4 5.1 7.8 4.6 4 5.1v13c3.8-.5 6.4 0 8 1.4 1.6-1.4 4.2-1.9 8-1.4v-13c-3.8-.5-6.4 0-8 1.5z"/><path d="M12 6.6v12.9"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.4"/><path d="M8.4 9h7.2M8.4 12.4h7.2M8.4 15.8h4.4"/></svg>',
+    note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.6"/><path d="M8.6 14.5l5-5 2 2-5 5-2.7.7.7-2.7z"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M7 16v-4.5M12 16V7.5M17 16v-6.5"/></svg>',
+    medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.3" r="5"/><path d="M8.6 9.8 6.4 4.5h3.2l2.4 4.2 2.4-4.2h3.2l-2.2 5.3"/><path d="M12 12.3l.8 1.6 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.2z" fill="currentColor" stroke="none"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.6 12 3.5l8.5 7.1"/><path d="M5.5 9.5V20h4.6v-4.8h3.8V20h4.6V9.5"/></svg>',
+    homeFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 2.5 10.4a1 1 0 0 0-.35.76V20a1.6 1.6 0 0 0 1.6 1.6h4.9c.55 0 1-.45 1-1v-4.3c0-.55.45-1 1-1h2.7c.55 0 1 .45 1 1v4.3c0 .55.45 1 1 1h4.9a1.6 1.6 0 0 0 1.6-1.6v-8.84a1 1 0 0 0-.35-.76L12 2.5z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3.2"/><path d="M8.6 3.5v17"/></svg>',
+    bookFill: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3.5" width="16" height="17" rx="3.2"/><path d="M8.6 3.5v17" stroke="#fff" stroke-width="1.6"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M2.8 19.5c.7-3.1 3.2-4.9 6.2-4.9s5.5 1.8 6.2 4.9"/><path d="M15.6 5.6a3.1 3.1 0 0 1 0 6"/><path d="M17.5 14.9c2 .5 3.4 2.1 3.9 4.6"/></svg>',
+    userFill: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20.4c.8-3.8 3.9-5.9 8-5.9s7.2 2.1 8 5.9c.1.6-.3 1.1-.9 1.1H4.9c-.6 0-1-.5-.9-1.1z"/></svg>',
+    noteFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm1 8.6-.8 3 3-.8 4.8-4.8-2.2-2.2-4.8 4.8zm5.9-6.4 1.2 1.2 1-1a.85.85 0 0 0 0-1.2.85.85 0 0 0-1.2 0l-1 1z" fill-rule="evenodd"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4.2L19.6 8.6a2 2 0 0 0 0-2.8l-1.4-1.4a2 2 0 0 0-2.8 0L4 15.8V20z"/><path d="M13.6 6.2l4.2 4.2"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 5 6v5.4c0 4.2 2.8 7.6 7 9.4 4.2-1.8 7-5.2 7-9.4V6l-7-2.8z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.3 7V4.8h5.4V7"/><path d="M6.5 7l.9 12.2h9.2L17.5 7"/><path d="M10.2 11v4.5M13.8 11v4.5"/></svg>',
+    logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10"/><path d="M9.5 12h10.5M16 7.8l4.2 4.2L16 16.2"/></svg>',
+    compass: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 7.5v4M32 52.5v4M7.5 32h4M52.5 32h4M14.7 14.7l2.8 2.8M46.5 46.5l2.8 2.8M49.3 14.7l-2.8 2.8M17.5 46.5l-2.8 2.8"/><path d="M22.5 41.5l7.2-16.6 16.6-7.2-7.2 16.6-16.6 7.2z" fill="currentColor" fill-opacity=".14"/><path d="M29.7 24.9l9.4 9.4"/><path d="M22.5 41.5l4.4-4.4M37.3 26.9l4.4-4.4"/></svg>'
+  };
+
+  /* ---------------- state ---------------- */
+  var state = {
+    role: null,
+    route: 'login',
+    tab: 'home',
+    weekId: null,
+    lectureSeg: 'all',
+    lectureWeek: 1,
+    lec: null,
+    doneInfo: null,
+    review: {},
+    editingName: false,
+    wrongOpen: {}
+  };
+  var navStack = [];
+  var toastTimer = null;
+
+  function roleKey() { return P + 'logged_in_role'; }
+
+  /* ---------------- routing ---------------- */
+  function setRoute(route, params) {
+    state.route = route;
+    if (params) for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) state[k] = params[k];
+  }
+  function pushAndRoute(route, params) {
+    navStack.push({ route: state.route, weekId: state.weekId, tab: state.tab });
+    setRoute(route, params);
+    render();
+  }
+  function back() {
+    var p = navStack.pop();
+    if (p) { setRoute(p.route, p); render(); }
+    else { setRoute(state.role === 'guardian' ? 'report' : 'home'); render(); }
+  }
+  function switchTab(tab) {
+    navStack = [];
+    state.tab = tab;
+    try { sessionStorage.setItem('eaw_tab', tab); } catch (e) {}
+    if (tab === 'home') setRoute('home');
+    else if (tab === 'lectures') setRoute('lectures');
+    else if (tab === 'record') setRoute('report');
+    else if (tab === 'profile') setRoute('profile');
+    render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+  }
+
+  /* ---------------- toast & sheets ---------------- */
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+  }
+  function openSheet(html) {
+    var root = document.getElementById('sheet-root');
+    if (root) root.innerHTML = '<div class="sheet-backdrop"><div class="sheet" role="dialog">' + html + '</div></div>';
+  }
+  function closeSheet() {
+    var root = document.getElementById('sheet-root');
+    if (root) root.innerHTML = '';
+  }
+  function sheetHead(title, sub) {
+    return '<div class="sheet-grip"></div><h3>' + title + '</h3>' + (sub ? '<p class="sheet-sub">' + sub + '</p>' : '');
+  }
+
+  /* ---------------- audio (mp3 story audio, TTS fallback) ---------------- */
+  var audioTimer = null;
+  var speechSupported = (typeof window !== 'undefined') && ('speechSynthesis' in window);
+  var audioEl = null;          // HTMLAudioElement playing the lesson's mp3
+  var audioElSrc = null;       // the src currently loaded into audioEl
+  var audioFailed = {};        // src -> true when its mp3 could not be loaded or played
+
+  function fmtSpeed(r) {
+    if (r === 1 || r === 1.5 || r === 0.8) return r.toFixed(1) + 'x';
+    return r + 'x';
+  }
+  function fmtTime(s) {
+    s = Math.max(0, Math.round(s));
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function speechCancel() { if (speechSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} } }
+  function speechSpeak(text, lang, rate) {
+    if (!speechSupported) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || 'en-US'; u.rate = rate || 1;
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      var v = null;
+      for (var i = 0; i < voices.length; i++) { if ((voices[i].lang || '').toLowerCase().indexOf((lang || 'en').slice(0, 2).toLowerCase()) === 0) { v = voices[i]; break; } }
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function storyAudioSrc(lec) {
+    return (lec && lec.lesson && lec.lesson.story && lec.lesson.story.audioSrc) || '';
+  }
+  // real length: the mp3's duration once known, otherwise the stored seconds
+  function storySec(lec) {
+    var st = lec && lec.lesson && lec.lesson.story;
+    if (!st) return 60;
+    if (audioEl && audioElSrc && audioElSrc === st.audioSrc && isFinite(audioEl.duration) && audioEl.duration > 0) return audioEl.duration;
+    return st.sec || 60;
+  }
+
+  function releaseAudio() {
+    if (audioEl) {
+      try { audioEl.pause(); } catch (e) {}
+      try { audioEl.removeAttribute('src'); audioEl.load(); } catch (e) {}
+    }
+    audioEl = null; audioElSrc = null;
+  }
+
+  function ensureAudioEl(lec) {
+    var src = storyAudioSrc(lec);
+    if (!src || audioFailed[src]) return null;
+    if (audioEl && audioElSrc === src) return audioEl;
+    releaseAudio();
+    try {
+      var el = new Audio();
+      el.preload = 'auto';
+      el.src = src;
+      el.addEventListener('loadedmetadata', function () {
+        var l = state.lec;
+        if (!l || storyAudioSrc(l) !== src) return;
+        if (isFinite(el.duration) && el.duration > 0) l.lesson.story.sec = Math.round(el.duration);
+        audioUpdateUI();
+      });
+      el.addEventListener('timeupdate', function () {
+        var l = state.lec;
+        if (!l || audioEl !== el || storyAudioSrc(l) !== src) return;
+        l.audioPos = el.currentTime;
+        audioUpdateUI();
+      });
+      el.addEventListener('ended', function () {
+        var l = state.lec;
+        if (!l || audioEl !== el || storyAudioSrc(l) !== src) return;
+        l.audioPlaying = false;
+        l.audioPos = storySec(l);
+        markStoryFinished(l);
+        audioUpdateUI();
+      });
+      el.addEventListener('error', function () {
+        audioFailed[src] = true;
+        var l = state.lec;
+        if (!l || storyAudioSrc(l) !== src) return;
+        if (l.audioPlaying) startTtsPlayback(l);  // keep the sound going without the mp3
+        audioUpdateUI();
+      });
+      audioEl = el; audioElSrc = src;
+      return el;
+    } catch (e) { audioFailed[src] = true; return null; }
+  }
+
+  function stopAudio() {
+    if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+    speechCancel();
+    if (audioEl) { try { audioEl.pause(); } catch (e) {} }
+    if (state.lec) state.lec.audioPlaying = false;
+  }
+  function audioUpdateUI() {
+    var lec = state.lec; if (!lec) return;
+    var sec = storySec(lec);
+    var pct = Math.max(0, Math.min(1, lec.audioPos / sec));
+    var fill = document.getElementById('audioFill'); if (fill) fill.style.width = (pct * 100) + '%';
+    var knob = document.getElementById('audioKnob'); if (knob) knob.style.left = (pct * 100) + '%';
+    var tm = document.getElementById('audioTime'); if (tm) tm.textContent = fmtTime(lec.audioPos) + ' / ' + fmtTime(sec);
+    var btn = document.getElementById('audioPlay'); if (btn) btn.classList.toggle('playing', !!lec.audioPlaying);
+    var sp = document.getElementById('audioSpeed'); if (sp) sp.textContent = fmtSpeed(lec.audioRate);
+    var dp = document.getElementById('dockPlay');
+    if (dp) dp.textContent = lec.audioPlaying ? '일시정지 ⏸' : '강의 재생하기 ▶';
+  }
+  // 오늘의 이야기를 끝까지 들었을 때: 하단에 '다음 →' 버튼을 더한다
+  function markStoryFinished(lec) {
+    lec = lec || state.lec;
+    if (!lec) return;
+    if (lec.storyFinished) return;
+    lec.storyFinished = true;
+    if (state.route === 'lecture' && lec.step === 0) refreshDock();
+  }
+  function refreshDock() {
+    var lec = state.lec; if (!lec) return;
+    var dock = document.querySelector('.cta-dock');
+    if (!dock || !dock.parentNode) return;
+    var box = document.createElement('div');
+    box.innerHTML = lectureDockHTML(lec.lesson, lec);
+    var fresh = box.firstChild;
+    dock.parentNode.replaceChild(fresh, dock);
+    audioUpdateUI();
+  }
+  // timer-driven progress bar for the speech-synthesis fallback (2~8주차)
+  function audioTick() {
+    var lec = state.lec; if (!lec || !lec.audioPlaying) return;
+    if (audioEl && audioElSrc === storyAudioSrc(lec)) return;
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    var dt = (now - (lec._lastT || now)) / 1000;
+    lec._lastT = now;
+    lec.audioPos += dt * lec.audioRate;
+    var sec = storySec(lec);
+    if (lec.audioPos >= sec) {
+      lec.audioPos = sec; lec.audioPlaying = false;
+      clearInterval(audioTimer); audioTimer = null;
+      markStoryFinished(lec);
+      audioUpdateUI();
+      return;
+    }
+    audioUpdateUI();
+  }
+  function startTtsPlayback(lec) {
+    if (!lec) return;
+    speechSpeak(lec.lesson.story.script, 'ko-KR', lec.audioRate);
+    lec._lastT = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (audioTimer) clearInterval(audioTimer);
+    audioTimer = setInterval(audioTick, 200);
+  }
+  function toggleAudio() {
+    var lec = state.lec; if (!lec) return;
+    var src = storyAudioSrc(lec);
+    var sec = storySec(lec);
+    if (src && !audioFailed[src]) {
+      var el = ensureAudioEl(lec);
+      if (el) {
+        if (lec.audioPlaying) {
+          try { el.pause(); } catch (e) {}
+          lec.audioPos = el.currentTime;
+          lec.audioPlaying = false;
+          audioUpdateUI();
+          return;
+        }
+        if (lec.audioPos >= sec - 0.15) lec.audioPos = 0;
+        try { el.playbackRate = lec.audioRate; } catch (e) {}
+        try { el.currentTime = Math.max(0, Math.min(lec.audioPos, (isFinite(el.duration) && el.duration > 0) ? el.duration : lec.audioPos)); } catch (e) {}
+        lec.audioPlaying = true;
+        var p = el.play();
+        if (p && p.then) p.then(function () {}, function () {
+          if (state.lec !== lec) return;
+          audioFailed[src] = true;   // e.g. the file could not be decoded here
+          if (lec.audioPlaying) startTtsPlayback(lec);
+          audioUpdateUI();
+        });
+        audioUpdateUI();
+        return;
+      }
+    }
+    // fallback: browser speech synthesis with a timer-driven progress bar
+    if (lec.audioPlaying) {
+      lec.audioPlaying = false;
+      if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+      speechCancel();
+      audioUpdateUI();
+      return;
+    }
+    if (lec.audioPos >= sec - 0.05) lec.audioPos = 0;
+    lec.audioPlaying = true;
+    startTtsPlayback(lec);
+    audioUpdateUI();
+  }
+  function cycleAudioSpeed() {
+    var lec = state.lec; if (!lec) return;
+    var speeds = [1, 1.25, 1.5, 0.8];
+    var idx = speeds.indexOf(lec.audioRate);
+    lec.audioRate = speeds[(idx + 1) % speeds.length];
+    if (audioEl && audioElSrc && audioElSrc === storyAudioSrc(lec)) {
+      try { audioEl.playbackRate = lec.audioRate; } catch (e) {}
+    } else if (lec.audioPlaying) {
+      speechSpeak(lec.lesson.story.script, 'ko-KR', lec.audioRate);
+    }
+    audioUpdateUI();
+  }
+  function seekAudio(clientX) {
+    var lec = state.lec; if (!lec) return;
+    var track = document.getElementById('audioTrack'); if (!track) return;
+    var r = track.getBoundingClientRect();
+    if (!r.width) return;
+    var pct = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+    if (audioEl && audioElSrc && audioElSrc === storyAudioSrc(lec)) {
+      var dur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : storySec(lec);
+      var pos = pct * dur;
+      var atEnd = (dur - pos) <= 2;   // 끝에서 2초 안이면 '끝까지 들은 것'으로 본다
+      if (atEnd) pos = dur;
+      try { audioEl.currentTime = pos; } catch (e) {}
+      lec.audioPos = pos;
+      if (atEnd) { try { audioEl.pause(); } catch (e) {} lec.audioPlaying = false; markStoryFinished(lec); }
+      audioUpdateUI();
+      return;
+    }
+    var sec = storySec(lec);
+    var fpos = pct * sec;
+    var fEnd = (sec - fpos) <= 2;
+    if (fEnd) fpos = sec;
+    lec.audioPos = fpos;
+    if (fEnd) {
+      lec.audioPlaying = false;
+      if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+      speechCancel();
+      markStoryFinished(lec);
+    } else if (lec.audioPlaying) {
+      speechSpeak(lec.lesson.story.script, 'ko-KR', lec.audioRate);
+    }
+    audioUpdateUI();
+  }
+  /* 단어·예문 발음: 1주차는 미리 만든 mp3, 그 외 주차는 speechSynthesis */
+  var speechAudioEl = null;            // hidden <audio> for word/example mp3 playback
+  function speechAudio() {
+    if (!speechAudioEl) {
+      var a = document.createElement('audio');
+      a.id = 'speechAudio';
+      a.preload = 'auto';
+      a.style.display = 'none';
+      (document.body || document.documentElement).appendChild(a);
+      speechAudioEl = a;
+    }
+    return speechAudioEl;
+  }
+  function stopSpeechAudio() {
+    if (!speechAudioEl) return;
+    try { speechAudioEl.pause(); speechAudioEl.currentTime = 0; } catch (e) {}
+  }
+  function enAudioSrc(text) {
+    var map = window.EAW_EN_AUDIO || {};
+    if (!text) return '';
+    return map[String(text).trim()] || '';
+  }
+  // story mp3/TTS를 멈춘다(단어·예문을 읽어 줄 때 겹치지 않게)
+  function stopStorySound() {
+    var lec = state.lec;
+    if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+    speechCancel();
+    if (audioEl) { try { audioEl.pause(); } catch (e) {} }
+    if (lec && lec.audioPlaying) { lec.audioPlaying = false; audioUpdateUI(); }
+  }
+  function speakText(text, el) {
+    var src = enAudioSrc(text);
+    if (src) {
+      stopStorySound();
+      stopSpeechAudio();
+      var a = speechAudio();
+      try { a.pause(); a.src = src; a.currentTime = 0; } catch (e) {}
+      var p = a.play();
+      if (p && p.then) p.then(function () {}, function () { speechSpeak(text, 'en-US', 0.85); });
+    } else {
+      speechSpeak(text, 'en-US', 0.85);
+    }
+    if (el && el.classList) {
+      el.classList.add('speaking');
+      setTimeout(function () { el.classList.remove('speaking'); }, 850);
+    }
+  }
+
+  /* ---------------- level / badges ---------------- */
+  function computeBadges() {
+    var dc = doneCount();
+    var wrong = wrongCount();
+    var anyQuiz = false, perfect = false;
+    ALL.forEach(function (l) {
+      var r = getQuizRecord(l.id);
+      if (r) { anyQuiz = true; if ((r.best || r.score) === 5) perfect = true; }
+    });
+    var w1 = WEEKS[0] && WEEKS[0].lessons.every(function (l) { return isDone(l.id); });
+    return [
+      { id: 'first', emoji: '🥾', name: '첫 발걸음', cond: '1강 완료하기', earned: dc >= 1 },
+      { id: 'five', emoji: '⭐', name: '5강 달성', cond: '5강 완료하기', earned: dc >= 5 },
+      { id: 'w1', emoji: '🏔️', name: '1주차 정복', cond: '1주차 5강 모두 완료', earned: !!w1 },
+      { id: 'perfect', emoji: '💯', name: '만점 탐험가', cond: '퀴즈에서 5 / 5 받기', earned: perfect },
+      { id: 'ten', emoji: '🧭', name: '10강 탐험가', cond: '10강 완료하기', earned: dc >= 10 },
+      { id: 'clean', emoji: '✏️', name: '오답 정리왕', cond: '퀴즈를 풀고 오답 0개 만들기', earned: anyQuiz && wrong === 0 },
+      { id: 'twenty', emoji: '📚', name: '20강 달성', cond: '20강 완료하기', earned: dc >= 20 },
+      { id: 'thirty', emoji: '🔥', name: '30강 돌파', cond: '30강 완료하기', earned: dc >= 30 },
+      { id: 'master', emoji: '👑', name: '40강 마스터', cond: '40강 모두 완료', earned: dc >= 40 }
+    ];
+  }
+
+  /* ---------------- login actions ---------------- */
+  function loginAs(role) {
+    closeSheet();
+    store.set(roleKey(), role);
+    state.role = role;
+    navStack = [];
+    stopAudio();
+    if (role === 'guardian') { setRoute('report'); }
+    else { state.tab = 'home'; setRoute('home'); }
+    render();
+  }
+  function openSignupSheet() {
+    openSheet(
+      sheetHead('처음 오셨나요?', '역할을 고르면 바로 시작할 수 있어요. 비밀번호나 개인정보는 필요 없어요.') +
+      '<div class="sheet-options">' +
+      '<button class="sheet-option" data-act="signup-student"><span class="so-ic">' + I.user + '</span><span><span class="t">학생으로 시작하기</span><span class="d">예비중1 · 중학교 영어 첫걸음</span></span></button>' +
+      '<button class="sheet-option" data-act="signup-guardian"><span class="so-ic">' + I.users + '</span><span><span class="t">보호자로 둘러보기</span><span class="d">학습 리포트와 오답 노트 확인</span></span></button>' +
+      '</div>' +
+      '<div class="sheet-actions"><button class="btn outline" data-act="sheet-close">닫기</button></div>'
+    );
+  }
+
+  /* ---------------- lecture session ---------------- */
+  function startLecture(id, replace) {
+    var lesson = LESSONS[id];
+    if (!lesson) return;
+    if (!isUnlocked(lesson)) { toast('이전 강의를 완료하면 열려요.'); return; }
+    closeSheet();
+    stopAudio();
+    state.lec = {
+      lesson: lesson,
+      step: 0,
+      wordIdx: 0,
+      wordAnim: '',
+      placed: [],
+      pracState: 'idle',
+      pracChosen: null,
+      bankOrder: null,
+      wordTestList: null,
+      wordTestIdx: 0,
+      wordTestChosen: null,
+      wordTestLocked: false,
+      wordTestResults: [],
+      wordTestScore: 0,
+      quizIdx: 0,
+      quizChosen: null,
+      quizLocked: false,
+      quizResults: [],
+      quizList: null,
+      quizPos: 0,
+      quizPlaced: [],
+      quizChosenText: '',
+      quizBankOrder: null,
+      quizRetry: false,
+      quizCorrect: 0,
+      miniChosen: {},
+      sortIdx: 0,
+      sortAssign: [],
+      speakCounts: loadSpeakCounts(id),
+      audioPos: 0,
+      audioRate: 1,
+      audioPlaying: false,
+      storyFinished: isDone(id),
+      prevDone: isDone(id)
+    };
+    if (!replace) navStack.push({ route: state.route, weekId: state.weekId, tab: state.tab });
+    setRoute('lecture');
+    render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+  }
+
+  function shuffleTokens(tokens, seed) {
+    var arr = tokens.map(function (_, i) { return i; });
+    var s = seed || 7;
+    for (var i = arr.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      var j = Math.floor((s / 233280) * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    var same = arr.every(function (v, k) { return v === k; });
+    if (same && arr.length > 1) arr.reverse();
+    return arr;
+  }
+  function enterPractice(idx) {
+    var lec = state.lec;
+    lec.step = 3 + idx;
+    lec.placed = [];
+    lec.pracState = 'idle';
+    lec.pracChosen = null;
+    lec.sortIdx = 0;
+    lec.sortAssign = [];
+    var p = lec.lesson.practice[idx];
+    lec.bankOrder = p.tokens ? shuffleTokens(p.tokens, lec.lesson.no * 97 + idx * 13 + 5) : null;
+  }
+  // 말하기 따라하기 체크(강의별 localStorage)
+  function speakKey(id) { return P + 'speak_' + id; }
+  function loadSpeakCounts(id) {
+    try { var v = JSON.parse(store.get(speakKey(id), '[]')); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function followSpeaking(i) {
+    var lec = state.lec; if (!lec) return;
+    var sp = lec.lesson.speaking; var n = (sp && sp.sentences) ? sp.sentences.length : 0;
+    if (i < 0 || i >= n) return;
+    var c = lec.speakCounts[i] || 0;
+    if (c >= 2) return;
+    lec.speakCounts[i] = c + 1;
+    store.set(speakKey(lec.lesson.id), JSON.stringify(lec.speakCounts));
+    var all = 0; for (var k = 0; k < n; k++) if ((lec.speakCounts[k] || 0) >= 2) all++;
+    rerenderKeepScroll();
+    if (all === n) toast('따라 말하기 ' + n + '문장을 모두 마쳤어요! 👏');
+  }
+  // 중간 미니 체크: 한 번 고르면 정답/오답을 바로 보여 주고 오답 노트와 연동한다
+  function answerMiniCheck(mci, qi, optIdx) {
+    var lec = state.lec; if (!lec) return;
+    var l = lec.lesson; var mc = allMiniChecks(l)[mci]; if (!mc) return;
+    var q = mc.questions[qi]; if (!q) return;
+    if (!lec.miniChosen) lec.miniChosen = {};
+    var slot = mci + ':' + qi;
+    if (lec.miniChosen[slot] !== undefined) return;
+    lec.miniChosen[slot] = optIdx;
+    var key = wrongKey(l.id, 'mc' + mci + '-' + qi);
+    if (optIdx === q.answer) {
+      store.del(key);
+    } else {
+      store.set(key, JSON.stringify({ lessonId: l.id, qIndex: 'mc' + mci + '-' + qi, source: 'miniCheck', tag: q.reviewTag || l.quizTag, reviewTag: q.reviewTag || '', topic: l.quizTag, relatedWords: q.relatedWords || [], q: q.prompt, sentence: '', type: 'choice', options: q.options, answer: q.answer, chosen: optIdx, explain: q.explain, at: Date.now() }));
+    }
+    rerenderKeepScroll();
+  }
+  // 연습 문제 오답도 오답 노트와 연동한다
+  function recordPracticeResult(pIdx, correct, extra) {
+    var lec = state.lec, l = lec.lesson, p = l.practice[pIdx];
+    if (!p) return;
+    var key = wrongKey(l.id, 'p' + pIdx);
+    if (correct) { store.del(key); return; }
+    var type = p.type || 'order';
+    var item = { lessonId: l.id, qIndex: 'p' + pIdx, source: 'practice', tag: p.reviewTag || l.quizTag, reviewTag: p.reviewTag || '', topic: l.quizTag, relatedWords: p.relatedWords || [], q: p.q, type: type, explain: p.explain || '', at: Date.now() };
+    if (type === 'order') {
+      item.type = 'arrange'; item.tokens = p.tokens; item.kr = p.kr; item.answerText = p.tokens.join(' '); item.chosenText = (extra && extra.chosenText) || '';
+    } else if (type === 'sort') {
+      item.items = p.items; item.groups = p.groups; item.sortAssign = (extra && extra.sortAssign) || [];
+    } else {
+      item.sentence = p.sentence || ''; item.options = p.options; item.answer = p.answer; item.chosen = extra ? extra.chosen : -1;
+    }
+    store.set(key, JSON.stringify(item));
+  }
+  function lectureNext() {
+    var lec = state.lec; if (!lec) return;
+    var qs = quizStepIndex(lec.lesson);
+    if (lec.step === 0) { stopAudio(); lec.step = 1; }
+    else if (lec.step === 1) { enterWordTest(0); }
+    else if (lec.step === 2) {
+      if (!lec.wordTestLocked) return;
+      enterPractice(0);
+    }
+    else if (lec.step >= 3 && lec.step < qs) {
+      if (lec.pracState !== 'good') return;
+      if (lec.step < qs - 1) enterPractice(lec.step - 2);
+      else enterQuiz(null, false);
+    }
+    render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+  }
+  function placeToken(bankIdx) {
+    var lec = state.lec; if (!lec || lec.pracState === 'good') return;
+    if (lec.placed.indexOf(bankIdx) !== -1) return;
+    lec.placed.push(bankIdx);
+    if (lec.pracState === 'bad') lec.pracState = 'idle';
+    render();
+  }
+  function removePlaced(pos) {
+    var lec = state.lec; if (!lec || lec.pracState === 'good') return;
+    lec.placed.splice(pos, 1);
+    if (lec.pracState === 'bad') lec.pracState = 'idle';
+    render();
+  }
+  function checkPractice() {
+    var lec = state.lec; if (!lec) return;
+    var pIdx = lec.step - 3;
+    var p = lec.lesson.practice[pIdx];
+    var tokens = p.tokens;
+    if (lec.placed.length < tokens.length) { toast('단어를 모두 눌러 문장을 완성해 보세요.'); return; }
+    var ok = lec.placed.every(function (v, i) { return v === i; });
+    lec.pracState = ok ? 'good' : 'bad';
+    recordPracticeResult(pIdx, ok, { chosenText: lec.placed.map(function (i) { return tokens[i]; }).join(' ') });
+    render();
+  }
+  function resetPractice() {
+    var lec = state.lec; if (!lec) return;
+    lec.placed = []; lec.pracState = 'idle'; lec.pracChosen = null;
+    lec.sortIdx = 0; lec.sortAssign = [];
+    render();
+  }
+  function answerPractice(optIdx) {
+    var lec = state.lec; if (!lec) return;
+    if (lec.step < 3 || lec.step >= quizStepIndex(lec.lesson)) return;
+    if (lec.pracState === 'good' || lec.pracState === 'bad') return;
+    var pIdx = lec.step - 3;
+    var p = lec.lesson.practice[pIdx];
+    lec.pracChosen = optIdx;
+    var ok = optIdx === p.answer;
+    lec.pracState = ok ? 'good' : 'bad';
+    recordPracticeResult(pIdx, ok, { chosen: optIdx });
+    render();
+  }
+  function answerSort(groupIdx) {
+    var lec = state.lec; if (!lec) return;
+    if (lec.step < 3 || lec.step >= quizStepIndex(lec.lesson)) return;
+    if (lec.pracState === 'good' || lec.pracState === 'bad') return;
+    var pIdx = lec.step - 3;
+    var p = lec.lesson.practice[pIdx];
+    if (!p || p.type !== 'sort') return;
+    var items = p.items || [];
+    if (lec.sortAssign.length >= items.length) return;
+    if (groupIdx < 0 || groupIdx >= (p.groups || []).length) return;
+    lec.sortAssign.push(groupIdx);
+    lec.sortIdx = lec.sortAssign.length;
+    if (lec.sortIdx >= items.length) {
+      var assign = lec.sortAssign.slice();
+      var ok = items.every(function (it, i) { return it.g === assign[i]; });
+      lec.pracState = ok ? 'good' : 'bad';
+      recordPracticeResult(pIdx, ok, { sortAssign: assign });
+    }
+    render();
+  }
+
+  /* ---------------- word test (단어시험) ---------------- */
+  function buildWordTest(l) {
+    var deck = deckWords(l);
+    var newW = l.words || [];
+    var revW = reviewWordsOf(l);
+    var picks = newW.slice(0, 4);
+    if (revW.length) picks = picks.concat(revW.slice(0, 2));
+    else newW.slice(0, 5).forEach(function (w) { if (picks.indexOf(w) === -1) picks.push(w); });
+    var out = [];
+    picks.forEach(function (w, i) {
+      var opts = [w.kr];
+      for (var j = 0; j < deck.length && opts.length < 3; j++) {
+        if (deck[j].en !== w.en && opts.indexOf(deck[j].kr) === -1) opts.push(deck[j].kr);
+      }
+      var order = shuffleTokens(opts, l.no * 53 + i * 19 + 11);
+      var shuffled = order.map(function (k) { return opts[k]; });
+      out.push({ en: w.en, ipa: w.ipa, options: shuffled, answer: shuffled.indexOf(w.kr), kr: w.kr, isReview: !!w.isReview, fromLesson: w.fromLesson });
+    });
+    return out;
+  }
+  function enterWordTest(idx) {
+    var lec = state.lec; if (!lec) return;
+    if (!lec.wordTestList) lec.wordTestList = buildWordTest(lec.lesson);
+    lec.step = 2;
+    lec.wordTestIdx = idx || 0;
+    lec.wordTestChosen = null;
+    lec.wordTestLocked = false;
+  }
+  function answerWordTest(optIdx) {
+    var lec = state.lec; if (!lec || lec.step !== 2 || lec.wordTestLocked) return;
+    var q = lec.wordTestList[lec.wordTestIdx];
+    var correct = optIdx === q.answer;
+    lec.wordTestChosen = optIdx;
+    lec.wordTestLocked = true;
+    lec.wordTestResults[lec.wordTestIdx] = correct;
+    if (correct) lec.wordTestScore++;
+    render();
+  }
+  function wordTestNext() {
+    var lec = state.lec; if (!lec || lec.step !== 2 || !lec.wordTestLocked) return;
+    if (lec.wordTestIdx < lec.wordTestList.length - 1) {
+      lec.wordTestIdx++;
+      lec.wordTestChosen = null;
+      lec.wordTestLocked = false;
+      render();
+      var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+    }
+  }
+
+  /* ---------------- quiz ---------------- */
+  function recordQuizResult(qi, correct, extra) {
+    var lec = state.lec; var l = lec.lesson; var q = l.quiz[qi];
+    var res = { correct: correct };
+    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) res[k] = extra[k];
+    lec.quizResults[qi] = res;
+    if (correct) {
+      store.del(wrongKey(l.id, qi));
+    } else {
+      var item = { lessonId: l.id, qIndex: qi, tag: q.reviewTag || l.quizTag, reviewTag: q.reviewTag || '', topic: l.quizTag, relatedWords: q.relatedWords || [], q: q.q, sentence: q.sentence, type: quizType(q), answer: q.answer, explain: q.explain, at: Date.now() };
+      if (quizType(q) === 'arrange') {
+        item.tokens = q.tokens; item.kr = q.kr; item.answerText = q.tokens.join(' '); item.chosenText = (extra && extra.chosenText) || '';
+        delete item.answer;
+      } else {
+        item.options = q.options; item.chosen = extra ? extra.chosen : -1;
+      }
+      store.set(wrongKey(l.id, qi), JSON.stringify(item));
+    }
+  }
+  function answerQuiz(optIdx) {
+    var lec = state.lec; if (!lec || lec.quizLocked) return;
+    var q = lec.lesson.quiz[lec.quizIdx];
+    if (quizType(q) === 'arrange') return;
+    var correct = optIdx === q.answer;
+    lec.quizChosen = optIdx; lec.quizLocked = true;
+    recordQuizResult(lec.quizIdx, correct, { chosen: optIdx });
+    render();
+  }
+  function placeQuizToken(bankIdx) {
+    var lec = state.lec; if (!lec || lec.quizLocked) return;
+    var q = lec.lesson.quiz[lec.quizIdx];
+    if (quizType(q) !== 'arrange') return;
+    if (lec.quizPlaced.indexOf(bankIdx) !== -1) return;
+    lec.quizPlaced.push(bankIdx);
+    if (lec.quizPlaced.length === q.tokens.length) {
+      var ok = lec.quizPlaced.every(function (v, i) { return v === i; });
+      var text = lec.quizPlaced.map(function (i) { return q.tokens[i]; }).join(' ');
+      lec.quizChosenText = text;
+      lec.quizLocked = true;
+      recordQuizResult(lec.quizIdx, ok, { chosenText: text });
+    }
+    render();
+  }
+  function removeQuizPlaced(pos) {
+    var lec = state.lec; if (!lec || lec.quizLocked) return;
+    lec.quizPlaced.splice(pos, 1);
+    render();
+  }
+  function quizAllIdx(l) { var a = []; for (var i = 0; i < l.quiz.length; i++) a.push(i); return a; }
+  function loadQuizQuestion() {
+    var lec = state.lec; var l = lec.lesson;
+    var qi = lec.quizList[lec.quizPos];
+    lec.quizIdx = qi;
+    lec.quizChosen = null;
+    lec.quizLocked = false;
+    lec.quizPlaced = [];
+    lec.quizChosenText = '';
+    var q = l.quiz[qi];
+    if (quizType(q) === 'arrange') lec.quizBankOrder = shuffleTokens(q.tokens, l.no * 131 + qi * 17 + 3);
+    else lec.quizBankOrder = null;
+  }
+  function enterQuiz(list, retry) {
+    var lec = state.lec; if (!lec) return;
+    lec.step = quizStepIndex(lec.lesson);
+    lec.quizList = (list && list.length) ? list.slice() : quizAllIdx(lec.lesson);
+    lec.quizPos = 0;
+    lec.quizRetry = !!retry;
+    loadQuizQuestion();
+  }
+  function quizNext() {
+    var lec = state.lec; if (!lec || !lec.quizLocked) return;
+    if (lec.quizList && lec.quizPos < lec.quizList.length - 1) {
+      lec.quizPos++;
+      loadQuizQuestion();
+      render();
+      var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+    } else {
+      evaluateQuiz();
+    }
+  }
+  function evaluateQuiz() {
+    var lec = state.lec; var l = lec.lesson;
+    var total = l.quiz.length;
+    var score = 0;
+    for (var i = 0; i < total; i++) { var r = lec.quizResults[i]; if (r && r.correct) score++; }
+    var pct = Math.round(score / total * 100);
+    var prev = getQuizRecord(l.id);
+    var best = prev ? Math.max(prev.best || 0, score) : score;
+    var passed = score / total >= 0.8;
+    store.set(P + 'quiz_' + l.id, JSON.stringify({ score: score, total: total, best: best, passed: passed, at: Date.now() }));
+    stopAudio();
+    if (passed) { finishLesson(score); return; }
+    var wrong = [];
+    for (var j = 0; j < total; j++) { var rr = lec.quizResults[j]; if (!rr || !rr.correct) wrong.push(j); }
+    state.quizInfo = { lessonId: l.id, score: score, total: total, pct: pct, band: score / total >= 0.6 ? 'mid' : 'low', wrong: wrong };
+    setRoute('result');
+    render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+  }
+  function finishLesson(score) {
+    var lec = state.lec; var l = lec.lesson;
+    var total = l.quiz.length;
+    var prev = getQuizRecord(l.id);
+    var best = prev ? Math.max(prev.best || 0, score) : score;
+    store.set(P + 'quiz_' + l.id, JSON.stringify({ score: score, total: total, best: best, passed: true, at: Date.now() }));
+    store.set(P + 'practice_' + l.id, String(practiceCount(l)));
+    var firstTime = !isDone(l.id);
+    var gained = 0;
+    if (firstTime) {
+      store.set(P + 'done_' + l.id, new Date().toISOString());
+      gained = XP_PER_LESSON;
+      setXp(getXp() + gained);
+    }
+    stopAudio();
+    state.doneInfo = { lessonId: l.id, score: score, total: total, gained: gained, firstTime: firstTime, best: best,
+      wordScore: lec.wordTestScore || 0, wordTotal: (lec.wordTestList ? lec.wordTestList.length : 0) };
+    state.quizInfo = null;
+    setRoute('done');
+    render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+  }
+
+  /* ================= VIEWS ================= */
+
+  function tabbarHTML() {
+    if (!state.role || state.role === 'guardian') return '';
+    if (['home', 'lectures', 'report', 'profile'].indexOf(state.route) === -1) return '';
+    var t = state.tab;
+    function item(id, label, icon, fill) {
+      var on = t === id;
+      return '<button class="tab' + (on ? ' active' : '') + '" data-act="tab" data-tab="' + id + '">' + (on ? fill : icon) + '<span>' + label + '</span></button>';
+    }
+    return item('home', '홈', I.home, I.homeFill) +
+      item('lectures', '강의', I.book, I.bookFill) +
+      item('record', '학습기록', I.noteFill, I.noteFill) +
+      item('profile', '내 정보', I.user, I.userFill);
+  }
+
+  function viewLogin() {
+    return '<div class="login-screen">' +
+      '<div class="login-top">' +
+      '<div class="login-compass">' + I.compass + '</div>' +
+      '<h1 class="login-title">English<br>Adventure World</h1>' +
+      '<p class="login-sub">중학교 영어, 지금부터 차근차근</p>' +
+      '</div>' +
+      '<div class="login-hero"><img src="assets/img/login-hero.jpg" alt=""></div>' +
+      '<div class="login-bottom">' +
+      '<button class="btn pill student" data-act="login-student">' + I.user + '<span>학생 로그인</span><span class="arrow">→</span></button>' +
+      '<button class="btn pill guardian" data-act="login-guardian">' + I.users + '<span>보호자 로그인</span></button>' +
+      '<button class="link-btn" data-act="open-signup">계정이 없나요?</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function viewHome() {
+    var xp = getXp(), li = levelInfo(xp);
+    var next = nextLesson();
+    var wc = wrongCount();
+    var h = '<div class="screen home-screen anim-in">' +
+      '<div class="home-header"><div class="brand">English Adventure World</div>' +
+      '<button class="icon-btn" data-act="open-notices" aria-label="알림">' + I.bell + '</button></div>' +
+      '<div class="home-greeting"><h1>오늘도<br>영어 탐험을 시작해요! <span class="wave">👋</span></h1></div>' +
+      '<div class="level-card">' +
+      '<div class="hex-thumb"><img src="assets/img/login-hero.jpg" alt=""></div>' +
+      '<div class="level-info">' +
+      '<div class="lbl">나의 레벨</div>' +
+      '<div class="level-line"><span class="lv">Lv. ' + li.level + '</span><span class="xp">' + li.cur + ' / ' + li.max + ' XP</span></div>' +
+      '<div class="bar"><i style="width:' + li.pct + '%"></i></div>' +
+      '</div></div>';
+
+    h += '<div class="today-card"><h3>오늘의 학습</h3>';
+    if (next) {
+      h += '<button class="today-inner" data-act="open-lesson" data-id="' + next.id + '">' +
+        '<span class="today-icon">' + I.bookOpen + '</span>' +
+        '<span class="today-text"><span class="week" style="display:block">' + next.weekId + '주차 ' + next.no + '강</span>' +
+        '<span class="ttl" style="display:block">' + next.title + '</span>' +
+        '<span class="sub" style="display:block">' + next.sub + '</span></span>' +
+        '<span class="play-dot">' + I.play + '</span>' +
+        '<span class="today-time">' + I.clock + ' 약 ' + LESSON_MINUTES + '분</span>' +
+        '</button>';
+    } else {
+      h += '<div class="today-inner" style="cursor:default"><span class="today-icon">🏆</span>' +
+        '<span class="today-text"><span class="ttl" style="display:block">40강을 모두 완료했어요!</span>' +
+        '<span class="sub" style="display:block">멋진 탐험가예요. 오답 노트를 복습해 보세요.</span></span></div>';
+    }
+    h += '</div>';
+
+    h += '<div class="quick-grid">' +
+      '<button class="quick-card" data-act="quick" data-q="lectures"><span class="q-icon">' + I.list + '</span><span class="q-text"><span class="t" style="display:block">강의 목록</span><span class="s" style="display:block">전체 40강</span></span></button>' +
+      '<button class="quick-card" data-act="quick" data-q="wrong"><span class="q-icon">' + I.note + '</span><span class="q-text"><span class="t" style="display:block">오답 노트</span><span class="s" style="display:block">복습하기</span></span>' + (wc > 0 ? '<span class="q-badge">' + wc + '</span>' : '') + '</button>' +
+      '<button class="quick-card" data-act="quick" data-q="report"><span class="q-icon">' + I.chart + '</span><span class="q-text"><span class="t" style="display:block">학습 리포트</span><span class="s" style="display:block">나의 성장</span></span></button>' +
+      '<button class="quick-card" data-act="quick" data-q="badges"><span class="q-icon">' + I.medal + '</span><span class="q-text"><span class="t" style="display:block">보상 &amp; 배지</span><span class="s" style="display:block">획득한 보상</span></span></button>' +
+      '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function weekDoneCount(w) { return w.lessons.filter(function (l) { return isDone(l.id); }).length; }
+
+  function viewLectures() {
+    var seg = state.lectureSeg;
+    var h = '<div class="screen list-screen anim-in">' +
+      '<div class="top-bar"><button class="icon-btn" data-act="tab" data-tab="home" aria-label="뒤로">' + I.chevL + '</button><h2>강의 목록</h2></div>' +
+      '<div class="segment">' +
+      '<button class="' + (seg === 'all' ? 'on' : '') + '" data-act="seg" data-seg="all">전체 (40강)</button>' +
+      '<button class="' + (seg === 'week' ? 'on' : '') + '" data-act="seg" data-seg="week">주차별</button>' +
+      '</div>';
+
+    if (seg === 'all') {
+      h += '<div class="week-list">';
+      WEEKS.forEach(function (w) {
+        var dc = weekDoneCount(w);
+        h += '<button class="week-card" data-act="open-week" data-week="' + w.id + '">' +
+          '<img class="week-thumb" src="' + w.img + '" alt="">' +
+          '<span class="week-meta"><span class="r1"><span class="w">' + w.id + '주차</span><span class="t">' + w.title + '</span></span>' +
+          '<span class="r2" style="display:block">(' + w.lessons[0].no + '강 ~ ' + w.lessons[w.lessons.length - 1].no + '강)</span>' +
+          (dc > 0 ? '<span class="mini-bar" style="display:block"><i style="width:' + (dc / w.lessons.length * 100) + '%"></i></span>' : '') +
+          '</span>' +
+          '<span class="chev">' + I.chevR + '</span></button>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="chip-row">';
+      WEEKS.forEach(function (w) {
+        h += '<button class="week-chip' + (state.lectureWeek === w.id ? ' on' : '') + '" data-act="chip-week" data-week="' + w.id + '">' + w.id + '주차</button>';
+      });
+      h += '</div>';
+      var w = WEEKS.filter(function (x) { return x.id === state.lectureWeek; })[0] || WEEKS[0];
+      var dc = weekDoneCount(w);
+      h += '<div style="padding:14px 18px 0"><div class="week-progress" style="padding:0 4px 12px"><div class="line1">' + w.id + '주차 · ' + w.title + ' <span class="cnt">' + dc + ' / ' + w.lessons.length + '강</span></div>' +
+        '<div class="bar"><i style="width:' + (dc / w.lessons.length * 100) + '%"></i></div></div>' +
+        lessonRowsHTML(w) +
+        '<div style="padding:14px 0 0"><button class="btn outline" data-act="open-week" data-week="' + w.id + '">주차 상세 화면 보기 ' + '<span class="arrow">›</span></button></div>' +
+        '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function lessonRowsHTML(w) {
+    var h = '<div class="lesson-list">';
+    w.lessons.forEach(function (l) {
+      var unlocked = isUnlocked(l), done = isDone(l.id);
+      var cls = 'lesson-row' + (!unlocked ? ' locked' : '') + (done ? ' done' : '');
+      var stateHtml;
+      if (!unlocked) stateHtml = '<span class="l-state lock">' + I.lock + '</span>';
+      else if (done) stateHtml = '<span class="l-state"><span class="check-dot">' + I.check + '</span></span>';
+      else stateHtml = '<span class="l-state"><span class="play-dot small">' + I.play + '</span></span>';
+      h += '<button class="' + cls + '" data-act="open-lesson" data-id="' + l.id + '">' +
+        '<span class="no-pill">' + l.no + '강</span>' +
+        '<span class="l-meta"><span class="l-title" style="display:block">' + l.title + '</span><span class="l-sub" style="display:block">' + l.sub + '</span></span>' +
+        stateHtml + '</button>';
+    });
+    return h + '</div>';
+  }
+
+  function viewWeek() {
+    var w = WEEKS.filter(function (x) { return x.id === state.weekId; })[0] || WEEKS[0];
+    var dc = weekDoneCount(w);
+    return '<div class="screen anim-in">' +
+      '<div class="week-hero">' +
+      '<img src="' + w.img + '" alt="">' +
+      '<button class="icon-btn back-float" data-act="back" aria-label="뒤로">' + I.chevL + '</button>' +
+      '<div class="week-hero-text"><div class="w">' + w.id + '주차</div><div class="t">' + w.title + '</div></div>' +
+      '</div>' +
+      '<div class="week-body">' +
+      '<div class="week-progress"><div class="line1">진도율 ' + Math.round(dc / w.lessons.length * 100) + '% <span class="cnt">(' + dc + ' / ' + w.lessons.length + '강)</span></div>' +
+      '<div class="bar"><i style="width:' + (dc / w.lessons.length * 100) + '%"></i></div></div>' +
+      lessonRowsHTML(w) +
+      '<p style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:16px;font-weight:600">' + w.tagline + '</p>' +
+      '</div></div>';
+  }
+
+  function stepsBarHTML(step, nPractice) {
+    var h = '<div class="steps-bar">';
+    var total = 3 + (nPractice || 3) + 1;
+    for (var i = 0; i < total; i++) {
+      var cls = i < 2 ? 'wide' : '';
+      if (i < step) cls += ' done';
+      else if (i === step) cls += ' cur';
+      h += '<span class="' + cls + '"></span>';
+    }
+    return h + '</div>';
+  }
+
+  function highlightExample(ex, word) {
+    var safe = esc(ex);
+    var w = esc(word);
+    var re;
+    try {
+      re = w.length <= 3 ? new RegExp('\\b' + escRe(w) + '\\b', 'i') : new RegExp('\\b' + escRe(w), 'i');
+    } catch (e) { return safe; }
+    return safe.replace(re, function (m) { return '<b>' + m + '</b>'; });
+  }
+
+  function examplesHTML(l) {
+    if (!l.examples || !l.examples.length) return '';
+    var h = '<div class="examples-block"><div class="eb-head">오늘의 예문</div>';
+    l.examples.forEach(function (ex, i) {
+      var enHtml = ex.blocks && ex.blocks.length ? blocksHTML(ex.blocks) : esc(ex.en);
+      h += '<div class="ex-row"><div class="ex-en"><span class="ex-text" data-ex="' + i + '">' + enHtml + '</span>' +
+        '<button class="speaker-btn small" data-act="speak-story-ex" data-i="' + i + '" aria-label="예문 듣기">' + I.speaker + '</button></div>' +
+        '<div class="ex-kr">' + esc(ex.kr) + '</div></div>';
+    });
+    return h + '</div>';
+  }
+  function storyLinesHTML(lines, l, lec, checks, baseIdx) {
+    var n = (lines || []).length;
+    var h = '<div class="story-lines">';
+    (lines || []).forEach(function (p, i) {
+      h += '<p>' + p + '</p>';
+      (checks || []).forEach(function (mc, k) {
+        var at = (typeof mc.afterLine === 'number') ? mc.afterLine : n - 1;   // afterLine이 없으면 파트 마지막에 붙인다
+        if (at === i) h += miniCheckHTML(l, lec, baseIdx + k);
+      });
+    });
+    (checks || []).forEach(function (mc, k) {
+      if (typeof mc.afterLine === 'number' && mc.afterLine >= n) h += miniCheckHTML(l, lec, baseIdx + k);
+    });
+    return h + '</div>';
+  }
+  function storyStepHTML(l, lec) {
+    var checks = allMiniChecks(l);
+    var hasAudio = !!storyAudioSrc(lec);
+    var h = '<h3 class="h-step">1. 오늘의 이야기</h3>' +
+      '<div class="story-img"><img src="' + l.img + '" alt=""></div>';
+    if (l.story.sections && l.story.sections.length) {
+      var base = 0;
+      l.story.sections.forEach(function (sec) {
+        var secChecks = sec.miniCheck ? [sec.miniCheck].concat(sec.miniChecks || []) : (sec.miniChecks || []);
+        h += '<div class="story-part"><div class="sp-head">' +
+          '<span class="sp-badge">파트 ' + esc(sec.part || '') + '</span>' +
+          '<span class="sp-title">' + esc(sec.title || '') + '</span></div>' +
+          storyLinesHTML(sec.lines, l, lec, secChecks, base) + '</div>';
+        base += secChecks.length;
+      });
+    } else {
+      h += storyLinesHTML(l.story.lines, l, lec, checks, 0);
+    }
+    h += (l.story.tip ? '<div class="story-tip"><span class="tip-ic">💡</span><span>' + l.story.tip + '</span></div>' : '') +
+      visualBlockHTML(l);
+    if (l.story.analysis && l.story.analysis.length) {
+      h += '<div class="analysis-block"><div class="ab-head">문장 분석</div>';
+      l.story.analysis.forEach(function (a) {
+        h += '<div class="analysis-row"><div class="ab-en"><span>' + esc(a.en) + '</span>' +
+          '<button class="speaker-btn small" data-act="speak-analysis" data-text="' + esc(a.en) + '" aria-label="문장 듣기">' + I.speaker + '</button></div>' +
+          '<div class="ab-parts">' + a.parts.map(function (p) { return '<span class="part-chip' + (p.role ? ' ' + esc(p.role) : '') + '"><b>' + esc(p.label) + '</b> ' + esc(p.val) + '</span>'; }).join('') + '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += examplesHTML(l);
+    h += speakingHTML(l, lec);
+    if (hasAudio) {
+      h += '<div class="audio-card">' +
+        '<button class="audio-play' + (lec.audioPlaying ? ' playing' : '') + '" id="audioPlay" data-act="audio-toggle" aria-label="재생">' +
+        '<span class="i-play">' + I.play + '</span><span class="i-pause">' + I.pause + '</span></button>' +
+        '<div class="audio-track" id="audioTrack" data-act="audio-seek"><span class="rail"></span><span class="fill" id="audioFill"></span><span class="knob" id="audioKnob"></span></div>' +
+        '<span class="audio-time" id="audioTime">0:00 / ' + fmtTime(l.story.sec) + '</span>' +
+        '<button class="audio-speed" id="audioSpeed" data-act="audio-speed">' + fmtSpeed(lec.audioRate) + '</button>' +
+        '</div>';
+    } else {
+      // 음성 파일이 아직 없는 강: 재생 버튼 대신 '준비 중' 안내만 보여 준다
+      h += '<div class="audio-card prep"><span class="ac-prep-ic">🎧</span>' +
+        '<span class="ac-prep-t">강의 음성 <b>준비 중</b></span>' +
+        '<span class="ac-prep-d">이 강의 음성은 아직 없어요. 아래 글을 읽고 다음으로 넘어가면 돼요.</span></div>';
+    }
+    return h;
+  }
+
+  function wordsStepHTML(l, lec) {
+    var deck = deckWords(l);
+    var idx = lec.wordIdx;
+    if (idx >= deck.length) idx = 0;
+    var w = deck[idx];
+    var nNew = (l.words || []).length, nRev = (l.reviewWords || []).length;
+    var sub = nRev ? ('새 단어 ' + nNew + '개 + 복습 단어 ' + nRev + '개 = ' + deck.length + '개를 익혀요.') : ('오늘 배울 주요 단어 ' + nNew + '개를 익혀요.');
+    return '<h3 class="h-step">2. 오늘의 단어</h3>' +
+      '<p class="h-sub">' + sub + '</p>' +
+      '<div class="flash-wrap">' +
+      '<button class="flash-nav prev" data-act="word-prev" aria-label="이전 단어"' + (idx === 0 ? ' disabled' : '') + '>' + I.chevL + '</button>' +
+      '<div class="flashcard ' + (lec.wordAnim === 'l' ? 'slide-l' : lec.wordAnim === 'r' ? 'slide-r' : '') + (w.isReview ? ' is-review' : '') + '">' +
+      (w.isReview ? '<span class="fc-badge">🔁 복습' + (w.fromLesson ? ' · ' + w.fromLesson + '강' : '') + '</span>' : '') +
+      '<div class="fc-word-row"><span class="fc-word">' + esc(w.en) + '</span><button class="speaker-btn" data-act="speak-word" aria-label="발음 듣기">' + I.speaker + '</button></div>' +
+      '<div class="fc-ipa">' + esc(w.ipa) + '</div>' +
+      '<div class="fc-kr">' + esc(w.kr) + '</div>' +
+      (w.emoji ? '<div class="fc-emoji">' + esc(w.emoji) + '</div>' : (w.img ? '<img class="fc-img" src="' + w.img + '" alt="">' : '')) +
+      '</div>' +
+      '<button class="flash-nav next" data-act="word-next" aria-label="다음 단어"' + (idx === deck.length - 1 ? ' disabled' : '') + '>' + I.chevR + '</button>' +
+      '</div>' +
+      '<div class="card-counter">' + (idx + 1) + ' / ' + deck.length + '</div>' +
+      '<div class="dot-row">' + deck.map(function (_, i) { return '<i class="' + (i === idx ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+      '<div class="example-card"><div class="lbl-row"><div class="lbl">예문 보기</div>' +
+      '<button class="speaker-btn small" data-act="speak-example" aria-label="예문 듣기">' + I.speaker + '</button></div>' +
+      '<div class="en">' + highlightExample(w.ex, w.en) + '</div>' +
+      '<div class="kr">' + esc(w.exKr) + '</div></div>';
+  }
+
+  function wordTestStepHTML(l, lec) {
+    if (!lec.wordTestList) lec.wordTestList = buildWordTest(l);
+    var qi = lec.wordTestIdx;
+    var q = lec.wordTestList[qi];
+    var total = lec.wordTestList.length;
+    var locked = lec.wordTestLocked;
+    var chosen = lec.wordTestChosen;
+    var correct = locked && chosen === q.answer;
+    var letters = optLetters();
+    var h = '<h3 class="h-step">2. 오늘의 단어</h3>' +
+      '<div class="tag-chip">단어시험 &nbsp;|&nbsp; ' + (qi + 1) + ' / ' + total + '</div>' +
+      (q.isReview ? '<div class="prev-badge">🔁 ' + (q.fromLesson ? q.fromLesson + '강' : '이전 강') + ' 복습 단어</div>' : '') +
+      '<div class="quiz-progress-dots">' + lec.wordTestList.map(function (_, i) {
+        var r = lec.wordTestResults[i];
+        var cls = r === undefined ? (i === qi ? 'on' : '') : (r ? 'on' : 'miss');
+        return '<i class="' + cls + '"></i>';
+      }).join('') + '</div>' +
+      '<p class="prompt">영어 단어의 뜻은 무엇일까요?</p>' +
+      '<div class="sentence-box wordtest-word"><div class="wt-row"><span class="wt-en">' + esc(q.en) + '</span>' +
+      '<button class="speaker-btn" data-act="wt-speak" aria-label="발음 듣기">' + I.speaker + '</button></div>' +
+      (q.ipa ? '<div class="wt-ipa">' + esc(q.ipa) + '</div>' : '') + '</div>' +
+      '<div class="quiz-options">';
+    q.options.forEach(function (opt, i) {
+      var cls = 'opt';
+      if (locked) {
+        if (i === q.answer) cls += ' correct';
+        else if (i === chosen) cls += ' wrong';
+      }
+      h += '<button class="' + cls + '" data-act="wt-opt" data-i="' + i + '"' + (locked ? ' disabled' : '') + '>' +
+        '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
+    });
+    h += '</div>';
+    if (locked) {
+      if (correct) {
+        h += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">\'' + esc(q.en) + '\'는 \'' + esc(q.kr) + '\'라는 뜻이에요.</div></div></div>';
+      } else {
+        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요!</div><div class="fb-d">\'' + esc(q.en) + '\'의 뜻은 \'' + esc(q.kr) + '\'예요. 단어 카드에서 한 번 더 확인해 봐요.</div></div></div>';
+      }
+    }
+    return h;
+  }
+
+  function practiceStepHTML(l, lec) {
+    var pIdx = lec.step - 3;
+    var p = l.practice[pIdx];
+    var total = practiceCount(l);
+    var type = p.type || 'order';
+    var pTitle = practiceTitle(l);
+    if (type === 'order') {
+      if (!lec.bankOrder) lec.bankOrder = shuffleTokens(p.tokens, l.no * 97 + pIdx * 13 + 5);
+      var built = lec.placed.map(function (i) { return p.tokens[i]; }).join(' ');
+      var h = '<h3 class="h-step">3. ' + esc(pTitle) + '</h3>' +
+        '<div class="tag-chip">' + esc(pTitle) + ' &nbsp;|&nbsp; ' + (pIdx + 1) + ' / ' + total + '</div>' +
+        '<p class="prompt">단어를 순서대로 눌러<br>문장을 완성해요.<span class="kr-hint">뜻: ' + esc(p.kr) + '</span></p>' +
+        '<div class="sentence-box' + (lec.placed.length ? '' : ' empty') + '">' + (lec.placed.length ? esc(built) : '아래 단어를 순서대로 눌러 보세요') + '</div>';
+      if (lec.placed.length) {
+        h += '<div class="slots">' + lec.placed.map(function (bi, pos) {
+          return '<button class="slot-chip" data-act="p-built" data-pos="' + pos + '">' + esc(p.tokens[bi]) + '</button>';
+        }).join('') + '</div>';
+      } else {
+        h += '<div class="slots"><span class="placeholder-line">— 탭해서 단어를 고르세요 —</span></div>';
+      }
+      h += '<div class="bank">' + lec.bankOrder.map(function (bi) {
+        var used = lec.placed.indexOf(bi) !== -1;
+        return '<button class="bank-chip' + (used ? ' used' : '') + '" data-act="p-token" data-i="' + bi + '">' + esc(p.tokens[bi]) + '</button>';
+      }).join('') + '</div>';
+
+      if (lec.pracState === 'good') {
+        h += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">\'' + esc(p.tokens.join(' ')) + '\' 문장을 완성했어요. ' + esc(p.kr) + '</div></div></div>';
+      } else if (lec.pracState === 'bad') {
+        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">순서가 조금 달라요</div><div class="fb-d">단어를 눌러 빼고, 다시 순서대로 놓아 보세요.</div></div></div>';
+      }
+      return h;
+    }
+
+    if (type === 'sort') {
+      var items = p.items || [], groups = p.groups || [];
+      var n = items.length;
+      var lockedS = lec.pracState === 'good' || lec.pracState === 'bad';
+      var si = lockedS ? n : Math.min(lec.sortIdx || 0, n - 1);
+      var hs = '<h3 class="h-step">3. ' + esc(pTitle) + '</h3>' +
+        '<div class="tag-chip">' + esc(pTitle) + ' &nbsp;|&nbsp; ' + (pIdx + 1) + ' / ' + total + '</div>' +
+        (p.reviewTag ? '<div class="prev-badge">📌 복습 포인트 · ' + esc(p.reviewTag) + '</div>' : '') +
+        '<p class="prompt">' + esc(p.q) + '</p>' +
+        '<div class="sort-progress">' + (lockedS ? n + ' / ' + n + ' 분류 완료' : '카드 ' + (si + 1) + ' / ' + n) + '</div>';
+      if (!lockedS) {
+        hs += '<div class="sort-card"><div class="sort-item">' + esc(items[si].t) + '</div></div>' +
+          '<div class="sort-groups">' + groups.map(function (g, gi) {
+            return '<button class="sort-group" data-act="p-sort" data-g="' + gi + '">' + esc(g) + '</button>';
+          }).join('') + '</div>';
+      }
+      var shown = lockedS ? n : (lec.sortAssign || []).length;
+      if (shown > 0) {
+        hs += '<div class="sort-done-list">';
+        for (var k = 0; k < shown; k++) {
+          var asg = lec.sortAssign[k];
+          var gd = items[k].g === asg;
+          hs += '<span class="sort-chip' + (lockedS ? (gd ? ' ok' : ' no') : '') + '">' + esc(items[k].t) + ' <b>→ ' + esc(groups[asg] || '') + '</b></span>';
+        }
+        hs += '</div>';
+      }
+      if (lockedS) {
+        if (lec.pracState === 'good') {
+          hs += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">' + esc(p.explain || '') + '</div></div></div>';
+        } else {
+          var ansMap = items.map(function (it) { return it.t + ' → ' + (groups[it.g] || ''); }).join(' · ');
+          hs += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요!</div><div class="fb-d">정답은 ' + esc(ansMap) + '. ' + esc(p.explain || '') + '</div></div></div>';
+        }
+      }
+      return hs;
+    }
+
+    var chosen = lec.pracChosen;
+    var locked = lec.pracState === 'good' || lec.pracState === 'bad';
+    var okay = lec.pracState === 'good';
+    var letters = optLetters();
+    var sentenceHtml = esc(p.sentence || '');
+    if (type === 'replaceNoun' && p.noun) {
+      var nounEsc = esc(p.noun);
+      try { sentenceHtml = sentenceHtml.replace(new RegExp(escRe(nounEsc) + '(?![A-Za-z])'), '<u>' + nounEsc + '</u>'); } catch (e) {}
+    }
+    if (type === 'blank' || type === 'replaceNoun' || type === 'reviewPrev') {
+      if (sentenceHtml.indexOf('___') !== -1) {
+        var fill = (chosen !== null && chosen !== undefined) ? esc(p.options[chosen]) : '___';
+        var bcls = locked ? (okay ? 'blank-slot good' : 'blank-slot bad') : 'blank-slot';
+        sentenceHtml = sentenceHtml.replace('___', '<span class="' + bcls + '">' + fill + '</span>');
+      }
+    }
+    var h2 = '<h3 class="h-step">3. ' + esc(pTitle) + '</h3>' +
+      '<div class="tag-chip">' + esc(pTitle) + ' &nbsp;|&nbsp; ' + (pIdx + 1) + ' / ' + total + '</div>' +
+      (type === 'reviewPrev' ? '<div class="prev-badge">🔁 ' + (p.fromLesson ? p.fromLesson + '강' : '이전 강') + ' 복습</div>' : '') +
+      (type === 'replaceNoun' ? '<div class="prev-badge">✏️ 밑줄 친 명사 → 대명사</div>' : '') +
+      '<p class="prompt">' + esc(p.q) + '</p>' +
+      '<div class="sentence-box"><span>' + sentenceHtml + '</span></div>' +
+      '<div class="quiz-options">';
+    p.options.forEach(function (opt, i) {
+      var cls = 'opt';
+      if (locked) {
+        if (i === p.answer) cls += ' correct';
+        else if (i === chosen) cls += ' wrong';
+      }
+      h2 += '<button class="' + cls + '" data-act="p-opt" data-i="' + i + '"' + (locked ? ' disabled' : '') + '>' +
+        '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
+    });
+    h2 += '</div>';
+    if (locked) {
+      if (okay) {
+        h2 += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">' + esc(p.explain || '') + '</div></div></div>';
+      } else {
+        h2 += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요!</div><div class="fb-d">정답은 ' + letters[p.answer] + ' \'' + esc(p.options[p.answer]) + '\'이에요. ' + esc(p.explain || '') + '</div></div></div>';
+      }
+    }
+    return h2;
+  }
+
+  function quizStepHTML(l, lec) {
+    var qi = lec.quizIdx;
+    var q = l.quiz[qi];
+    var type = quizType(q);
+    var letters = optLetters();
+    var locked = lec.quizLocked;
+    var chosen = lec.quizChosen;
+    var correct;
+    if (type === 'arrange') {
+      correct = locked && lec.quizPlaced.length === q.tokens.length && lec.quizPlaced.every(function (v, i) { return v === i; });
+    } else {
+      correct = locked && chosen === q.answer;
+    }
+    var totalRun = (lec.quizList && lec.quizList.length) ? lec.quizList.length : l.quiz.length;
+    var posRun = (lec.quizList && lec.quizList.length) ? lec.quizPos + 1 : qi + 1;
+    var tagLabel = lec.quizRetry ? '틀린 문제 다시 풀기' : esc(l.quizTag);
+
+    var h = '<h3 class="h-step">4. 퀴즈로 확인하기</h3>' +
+      '<div class="tag-chip">' + tagLabel + ' &nbsp;|&nbsp; ' + posRun + ' / ' + totalRun + '</div>' +
+      '<div class="quiz-progress-dots">' + l.quiz.map(function (_, i) {
+        var r = lec.quizResults[i];
+        var cls = r ? (r.correct ? 'on' : 'miss') : (i === qi ? 'on' : '');
+        return '<i class="' + cls + '"></i>';
+      }).join('') + '</div>' +
+      '<p class="prompt">' + esc(q.q) + '</p>';
+
+    if (type === 'arrange') {
+      var built = lec.quizPlaced.map(function (bi) { return q.tokens[bi]; }).join(' ');
+      h += '<div class="sentence-box' + (lec.quizPlaced.length ? '' : ' empty') + '">' + (lec.quizPlaced.length ? esc(built) : '아래 단어를 순서대로 눌러 보세요') + '</div>';
+      if (lec.quizPlaced.length) {
+        h += '<div class="slots">' + lec.quizPlaced.map(function (bi, pos) {
+          return '<button class="slot-chip" data-act="q-placed" data-pos="' + pos + '"' + (locked ? ' disabled' : '') + '>' + esc(q.tokens[bi]) + '</button>';
+        }).join('') + '</div>';
+      } else {
+        h += '<div class="slots"><span class="placeholder-line">— 탭해서 단어를 고르세요 —</span></div>';
+      }
+      if (!locked) {
+        h += '<div class="bank">' + (lec.quizBankOrder || []).map(function (bi) {
+          var used = lec.quizPlaced.indexOf(bi) !== -1;
+          return '<button class="bank-chip' + (used ? ' used' : '') + '" data-act="q-token" data-i="' + bi + '">' + esc(q.tokens[bi]) + '</button>';
+        }).join('') + '</div>';
+      }
+      if (q.kr) h += '<p class="prompt" style="font-size:14px;font-weight:600;color:var(--muted);margin-top:12px">뜻: ' + esc(q.kr) + '</p>';
+    } else if (type === 'blank') {
+      var fill = (chosen !== null && chosen !== undefined) ? esc(q.options[chosen]) : '___';
+      var bcls = locked ? (correct ? 'blank-slot good' : 'blank-slot bad') : 'blank-slot';
+      var sent = esc(q.sentence).replace('___', '<span class="' + bcls + '">' + fill + '</span>');
+      h += '<div class="sentence-box"><span>' + sent + '</span></div>' +
+        '<div class="quiz-options">';
+      q.options.forEach(function (opt, i) {
+        var cls = 'opt';
+        if (locked) {
+          if (i === q.answer) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+        }
+        h += '<button class="' + cls + '" data-act="q-opt" data-i="' + i + '"' + (locked ? ' disabled' : '') + '>' +
+          '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="sentence-box"><span>' + quizSentenceHTML(q) + '</span></div>' +
+        '<div class="quiz-options">';
+      q.options.forEach(function (opt, i) {
+        var cls = 'opt';
+        if (locked) {
+          if (i === q.answer) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+        }
+        h += '<button class="' + cls + '" data-act="q-opt" data-i="' + i + '"' + (locked ? ' disabled' : '') + '>' +
+          '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
+      });
+      h += '</div>';
+    }
+
+    if (locked) {
+      if (correct) {
+        h += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">' + esc(q.explain) + '</div></div></div>';
+      } else if (type === 'arrange') {
+        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요!</div><div class="fb-d">정답은 \'' + esc(q.tokens.join(' ')) + '\'이에요. ' + esc(q.explain) + '</div></div></div>';
+      } else {
+        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요!</div><div class="fb-d">정답은 ' + letters[q.answer] + ' \'' + esc(q.options[q.answer]) + '\'이에요. ' + esc(q.explain) + '</div></div></div>';
+      }
+    }
+    return h;
+  }
+
+  function lectureDockHTML(l, lec) {
+    var btn;
+    var qs = quizStepIndex(l);
+    if (lec.step === 0) {
+      // 오늘의 이야기: 재생 버튼만 보이고, 끝까지 들으면 '다음'이 더해진다 (음성이 없는 강은 '다음'만)
+      if (!storyAudioSrc(lec)) {
+        return '<div class="cta-dock"><button class="btn primary" data-act="lecture-next">다음 <span class="arrow">→</span></button></div>';
+      }
+      var playBtn = '<button class="btn ' + (lec.storyFinished ? 'outline' : 'primary') + '" id="dockPlay" data-act="audio-toggle">' +
+        (lec.audioPlaying ? '일시정지 ⏸' : '강의 재생하기 ▶') + '</button>';
+      if (lec.storyFinished) {
+        btn = '<div class="cta-row">' + playBtn +
+          '<button class="btn primary" data-act="lecture-next">다음 <span class="arrow">→</span></button></div>';
+      } else {
+        btn = playBtn;
+      }
+    } else if (lec.step === 1) {
+      btn = '<button class="btn primary" data-act="lecture-next">단어시험 보기 <span class="arrow">›</span></button>';
+    } else if (lec.step === 2) {
+      if (!lec.wordTestLocked) btn = '<button class="btn primary" disabled>보기를 선택해 주세요</button>';
+      else if (lec.wordTestIdx < lec.wordTestList.length - 1) btn = '<button class="btn primary" data-act="wt-next">다음 문제 <span class="arrow">›</span></button>';
+      else btn = '<button class="btn primary" data-act="lecture-next">연습 문제로 <span class="arrow">›</span></button>';
+    } else if (lec.step >= 3 && lec.step < qs) {
+      var p = l.practice[lec.step - 3];
+      var ptype = p.type || 'order';
+      if (ptype === 'order') {
+        if (lec.pracState === 'good') btn = '<button class="btn primary" data-act="lecture-next">다음 <span class="arrow">›</span></button>';
+        else if (lec.pracState === 'bad') btn = '<button class="btn primary" data-act="p-reset">다시 해 보기</button>';
+        else btn = '<button class="btn primary" data-act="p-check">확인 <span class="arrow">›</span></button>';
+      } else if (ptype === 'sort') {
+        if (lec.pracState === 'good') btn = '<button class="btn primary" data-act="lecture-next">' + (lec.step < qs - 1 ? '다음 문제' : '퀴즈로 가기') + ' <span class="arrow">›</span></button>';
+        else if (lec.pracState === 'bad') btn = '<button class="btn primary" data-act="p-reset">다시 해 보기</button>';
+        else btn = '<button class="btn primary" disabled>분류 버튼을 눌러 주세요</button>';
+      } else {
+        if (lec.pracState === 'good') btn = '<button class="btn primary" data-act="lecture-next">' + (lec.step < qs - 1 ? '다음 문제' : '퀴즈로 가기') + ' <span class="arrow">›</span></button>';
+        else if (lec.pracState === 'bad') btn = '<button class="btn primary" data-act="p-reset">다시 해 보기</button>';
+        else btn = '<button class="btn primary" disabled>보기를 선택해 주세요</button>';
+      }
+    } else {
+      var q = l.quiz[lec.quizIdx]; var qt = quizType(q);
+      if (!lec.quizLocked) btn = '<button class="btn primary" disabled>' + (qt === 'arrange' ? '단어를 순서대로 눌러 주세요' : '보기를 선택해 주세요') + '</button>';
+      else if (lec.quizList && lec.quizPos < lec.quizList.length - 1) btn = '<button class="btn primary" data-act="q-next">다음 문제 <span class="arrow">›</span></button>';
+      else btn = '<button class="btn primary" data-act="q-next">결과 보기 <span class="arrow">›</span></button>';
+    }
+    return '<div class="cta-dock">' + btn + '</div>';
+  }
+
+  function viewLecture() {
+    var lec = state.lec;
+    if (!lec) { setRoute('home'); return viewHome(); }
+    var l = lec.lesson;
+    var qs = quizStepIndex(l);
+    var body;
+    if (lec.step === 0) body = storyStepHTML(l, lec);
+    else if (lec.step === 1) body = wordsStepHTML(l, lec);
+    else if (lec.step === 2) body = wordTestStepHTML(l, lec);
+    else if (lec.step < qs) body = practiceStepHTML(l, lec);
+    else body = quizStepHTML(l, lec);
+
+    return '<div class="screen lecture-screen anim-in">' +
+      '<div class="lec-header">' +
+      '<button class="icon-btn" data-act="lecture-close" aria-label="닫기">' + I.x + '</button>' +
+      '<div class="lec-title"><div class="w">' + l.weekId + '주차 ' + l.no + '강</div><div class="t">' + l.title + '</div></div>' +
+      '<button class="icon-btn" data-act="lecture-menu" aria-label="메뉴">' + I.menu + '</button>' +
+      '</div>' +
+      stepsBarHTML(lec.step, practiceCount(l)) +
+      '<div class="lec-body">' + body + '</div>' +
+      lectureDockHTML(l, lec) +
+      '</div>';
+  }
+
+  function viewDone() {
+    var d = state.doneInfo;
+    if (!d) { setRoute('home'); return viewHome(); }
+    var l = LESSONS[d.lessonId];
+    var pct = Math.round(d.score / d.total * 100);
+    var nextL = nextLessonAfter(l);
+    var pTitle = practiceTitle(l);
+    var colors = ['#F5B93F', '#7FB3F0', '#E88C8C', '#8CD9A8', '#C5A8F0', '#FFD86B', '#59B6E8'];
+    var conf = '';
+    for (var i = 0; i < 22; i++) {
+      var left = 4 + ((i * 37) % 92);
+      var w = 6 + (i % 3) * 2, hh = 8 + (i % 4) * 2;
+      var delay = ((i * 13) % 20) / 10;
+      var dur = 2.4 + ((i * 7) % 10) / 10;
+      var dx = ((i % 5) - 2) * 18;
+      var rot = 180 + (i % 4) * 120;
+      conf += '<i style="left:' + left + '%;width:' + w + 'px;height:' + hh + 'px;background:' + colors[i % colors.length] + ';--dx:' + dx + 'px;--rot:' + rot + 'deg;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></i>';
+    }
+    return '<div class="screen done-screen anim-in">' +
+      '<div class="confetti">' + conf + '</div>' +
+      '<div class="done-hero">' +
+      '<div class="trophy-ring"><span class="emoji">🏆</span></div>' +
+      '<h1 class="done-title">' + l.no + '강 완료!</h1>' +
+      '<p class="done-sub">수고했어요! 🎉</p>' +
+      '</div>' +
+      '<div class="checklist">' +
+      '<div class="check-row"><span class="check-dot">' + I.check + '</span><span class="t">강의 학습 완료</span></div>' +
+      (d.wordTotal ? '<div class="check-row"><span class="check-dot">' + I.check + '</span><span class="t">단어시험</span><span class="v">' + d.wordScore + ' / ' + d.wordTotal + '</span></div>' : '') +
+      '<div class="check-row"><span class="check-dot">' + I.check + '</span><span class="t">퀴즈 정답률</span><span class="v">' + pct + '% (' + d.score + ' / ' + d.total + ')</span></div>' +
+      '<div class="check-row"><span class="check-dot">' + I.check + '</span><span class="t">' + esc(pTitle) + ' 완료</span></div>' +
+      '</div>' +
+      (l.weekMission ? '<div class="week-mission-card"><div class="wm-head">' + l.weekId + '주차 완료 미션</div>' +
+        l.weekMission.map(function (m) { return '<div class="wm-row"><span class="check-dot">' + I.check + '</span><span>' + esc(m) + '</span></div>'; }).join('') +
+        (l.nextTeaser ? '<div class="wm-next">' + esc(l.nextTeaser) + '</div>' : '') + '</div>' : '') +
+      '<div class="reward-row"><div class="xp-hex">XP</div><div class="reward-txt">' +
+      '<div class="l">획득한 보상</div><div class="v">+ ' + d.gained + ' XP</div>' +
+      (d.firstTime ? '' : '<div class="note">이미 완료한 강의라 보상은 처음 한 번만 받아요</div>') +
+      '</div></div>' +
+      '<div class="done-actions">' +
+      (nextL ? '<button class="btn primary" data-act="next-lesson" data-id="' + nextL.id + '">다음 강의로 진행하기 <span class="arrow">→</span></button>'
+        : '<button class="btn primary" data-act="go-home">홈으로 가기 <span class="arrow">→</span></button>') +
+      '<button class="btn outline" data-act="to-lectures">강의 목록으로 이동</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function wrongExplainHTML(it) {
+    if (it.type === 'arrange') {
+      return '<div class="wrong-card">' +
+        '<div class="tagline">' + wrongTagsHTML(it) + '</div>' +
+        '<div class="q">' + esc(it.q) + '</div>' +
+        '<div class="sent">' + esc(it.answerText || '') + '</div>' +
+        '<div class="ans"><span class="bad">내가 만든 문장: ' + esc(it.chosenText || '끝까지 만들지 못했어요') + '</span>' +
+        '<span class="good">정답: ' + esc(it.answerText || '') + '</span></div>' +
+        '<div class="exp">' + esc(it.explain) + '</div>' + relatedWordsHTML(it) + '</div>';
+    }
+    var letters = optLetters();
+    var sent = it.sentence || '';
+    if (/(주어|동사|목적어)/.test(it.q || '') && !/대명사|밑줄 친 말|글자/.test(it.q || '')) sent = sent.replace(/<\/?u>/gi, '');
+    var chosenTxt = (it.chosen !== undefined && it.chosen >= 0 && it.options) ? (letters[it.chosen] + ' ' + it.options[it.chosen]) : '고르지 못했어요';
+    var ansTxt = (it.options && it.answer !== undefined) ? (letters[it.answer] + ' ' + it.options[it.answer]) : '';
+    return '<div class="wrong-card">' +
+      '<div class="tagline">' + wrongTagsHTML(it) + '</div>' +
+      '<div class="q">' + esc(it.q) + '</div>' +
+      (sent ? '<div class="sent">' + sent + '</div>' : '') +
+      '<div class="ans"><span class="bad">내가 고른 답: ' + esc(chosenTxt) + '</span>' +
+      '<span class="good">정답: ' + esc(ansTxt) + '</span></div>' +
+      '<div class="exp">' + esc(it.explain) + '</div>' + relatedWordsHTML(it) + '</div>';
+  }
+
+  function viewResult() {
+    var info = state.quizInfo;
+    if (!info) { setRoute('home'); return viewHome(); }
+    var l = LESSONS[info.lessonId];
+    var lec = state.lec;
+    var mid = info.band === 'mid';
+    var h = '<div class="screen result-screen anim-in">' +
+      '<div class="sub-header"><button class="icon-btn" data-act="result-close" aria-label="닫기">' + I.x + '</button><h2 style="flex:1">퀴즈 결과</h2></div>' +
+      '<div class="page-pad" style="padding-top:4px">' +
+      '<div class="result-hero">' +
+      '<div class="score-ring ' + (mid ? 'mid' : 'low') + '"><span class="pct">' + info.pct + '%</span><span class="raw">' + info.score + ' / ' + info.total + '</span></div>' +
+      '<h1 class="result-title">' + (mid ? '조금만 더! 80% 이상이면 통과예요' : '핵심 개념을 한 번 더 보고 와요') + '</h1>' +
+      '<p class="result-desc">' + (mid
+        ? '5문제 중 ' + info.score + '개를 맞혔어요. 80% 이상(4~5개)이어야 강의가 완료되고 다음 강의가 열려요. 틀린 문제만 다시 풀어 봐요!'
+        : '5문제 중 ' + info.score + '개를 맞혔어요. 60% 미만이면 선생님 설명과 핵심 요약을 다시 본 뒤 도전해요!') + '</p>' +
+      '</div>' +
+      '<div class="rule-card"><b>통과 기준</b> · 80% 이상(4~5개) 통과 · +100 XP / 60~79%(3개) 틀린 문제 다시 풀기 / 60% 미만(0~2개) 핵심 개념 다시 보기</div>' +
+      '<div class="section-title"><span>틀린 문제와 해설</span><span class="more">' + info.wrong.length + '문제</span></div>';
+    info.wrong.forEach(function (qi) {
+      var q = l.quiz[qi];
+      var it = { q: q.q, sentence: q.sentence, type: quizType(q), explain: q.explain, tag: (q.reviewTag || l.quizTag) + ' · ' + (qi + 1) + '번 문제', topic: l.quizTag, reviewTag: q.reviewTag || '', relatedWords: q.relatedWords || [] };
+      if (it.type === 'arrange') {
+        it.tokens = q.tokens; it.answerText = q.tokens.join(' ');
+        it.chosenText = (lec && lec.quizResults[qi] && lec.quizResults[qi].chosenText) || '';
+      } else {
+        it.options = q.options; it.answer = q.answer;
+        it.chosen = (lec && lec.quizResults[qi] && lec.quizResults[qi].chosen !== undefined) ? lec.quizResults[qi].chosen : -1;
+      }
+      h += wrongExplainHTML(it);
+    });
+    h += '</div>' +
+      '<div class="cta-dock" style="display:flex;flex-direction:column;gap:10px">' +
+      (mid ? '<button class="btn primary" data-act="retry-wrong">틀린 문제 다시 풀기</button>'
+        : '<button class="btn primary" data-act="review-concept">핵심 개념 다시 보기</button>') +
+      '<button class="btn outline" data-act="to-lectures">강의 목록으로 이동</button>' +
+      '</div></div>';
+    return h;
+  }
+
+  function viewReview() {
+    var lec = state.lec;
+    if (!lec) { setRoute('home'); return viewHome(); }
+    var l = lec.lesson;
+    return '<div class="screen anim-in" style="background:linear-gradient(180deg,#EEF3FB 0%,var(--bg) 16%)">' +
+      '<div class="lec-header">' +
+      '<button class="icon-btn" data-act="review-back" aria-label="뒤로">' + I.chevL + '</button>' +
+      '<div class="lec-title"><div class="w">' + l.weekId + '주차 ' + l.no + '강</div><div class="t">핵심 개념 다시 보기</div></div>' +
+      '<span style="width:42px"></span></div>' +
+      '<div class="lec-body" style="padding-bottom:130px">' +
+      '<h3 class="h-step">' + esc(l.title) + '</h3>' +
+      '<p class="h-sub">선생님 설명을 다시 듣고, 핵심 요약을 확인한 뒤 도전해요.</p>' +
+      '<div class="story-img"><img src="' + l.img + '" alt=""></div>' +
+      '<div class="review-lines">' + l.story.lines.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
+      (l.story.tip ? '<div class="story-tip"><span class="tip-ic">💡</span><span>' + l.story.tip + '</span></div>' : '') +
+      '<div class="audio-card" style="margin-top:16px"><button class="audio-play" data-act="review-audio" aria-label="선생님 설명 듣기"><span class="i-play">' + I.play + '</span></button>' +
+      '<div style="flex:1;min-width:0;font-size:13.5px;font-weight:700;color:#223247">선생님 설명 다시 듣기</div></div>' +
+      '<div class="section-title"><span>핵심 요약</span></div>' +
+      '<div class="card summary-card">' + (l.summary || []).map(function (s) { return '<div class="summary-row"><span class="dot">✓</span><span>' + esc(s) + '</span></div>'; }).join('') + '</div>' +
+      examplesHTML(l) +
+      '</div>' +
+      '<div class="cta-dock"><button class="btn primary" data-act="retry-all">다시 도전하기 <span class="arrow">→</span></button></div>' +
+      '</div>';
+  }
+
+  function viewWrong() {
+    var items = wrongItems();
+    var h = '<div class="screen anim-in" style="background:linear-gradient(180deg,#EEF3FB 0%,var(--bg) 18%)">' +
+      '<div class="sub-header" style="padding-left:8px;padding-right:18px">' +
+      '<button class="icon-btn" data-act="back" aria-label="뒤로">' + I.chevL + '</button>' +
+      '<h2 style="flex:1">오답 노트</h2>' +
+      (items.length ? '<span class="tag-chip" style="margin-top:0">' + items.length + '문제</span>' : '') +
+      '</div><div class="page-pad" style="padding-top:6px">';
+    if (!items.length) {
+      h += '<div class="empty"><div class="art"><img src="assets/img/books.jpg" alt=""></div>' +
+        '<div class="t">아직 틀린 문제가 없어요!</div>' +
+        '<div class="d">퀴즈를 풀다 틀린 문제는<br>여기에 모여서 다시 복습할 수 있어요.</div>' +
+        '<div style="margin-top:18px"><button class="btn primary" data-act="quick" data-q="lectures">강의 보러 가기</button></div>' +
+        '</div>';
+    } else {
+      h += '<p style="font-size:13.5px;color:var(--muted);font-weight:600;margin:2px 4px 14px;line-height:1.5">틀린 문제를 다시 풀고 맞히면 오답 노트에서 사라져요.</p>';
+      items.forEach(function (it) {
+        var l = LESSONS[it.lessonId] || { no: '', weekId: '' };
+        var letters = optLetters();
+        var open = !!state.wrongOpen[it.key];
+        var rv = state.review[it.key];
+        var isArr = it.type === 'arrange';
+        var isSort = it.type === 'sort';
+        var sent = it.sentence || '';
+        if (/(주어|동사|목적어)/.test(it.q || '') && !/대명사|밑줄 친 말|글자/.test(it.q || '')) sent = sent.replace(/<\/?u>/gi, '');
+        h += '<div class="wrong-card">' +
+          '<div class="tagline"><span class="tg-wrap"><span class="tg">' + l.weekId + '주차 ' + l.no + '강 · ' + esc(it.tag || it.reviewTag || '') + '</span>' +
+          (it.topic && it.topic !== it.tag ? '<span class="tg soft">' + esc(it.topic) + '</span>' : '') + '</span>' +
+          '<button class="btn ghost small" data-act="wrong-review" data-key="' + it.key + '">' + (open ? '닫기' : '다시 풀기') + '</button></div>' +
+          '<div class="q">' + esc(it.q) + '</div>';
+        if (isSort) {
+          var sGroups = it.groups || [], sItems = it.items || [], sChosen = it.sortAssign || [];
+          var mySort = sItems.map(function (x, i) { return x.t + '→' + (sGroups[sChosen[i]] || '?'); }).join(', ');
+          var okSort = sItems.map(function (x) { return x.t + '→' + (sGroups[x.g] || '?'); }).join(', ');
+          h += '<div class="ans"><span class="bad">내 분류: ' + esc(mySort) + '</span>' +
+            '<span class="good">정답: ' + esc(okSort) + '</span></div>' +
+            '<div class="exp">' + esc(it.explain) + '</div>' + relatedWordsHTML(it);
+          if (open) {
+            var srv = state.review[it.key] || { sIdx: 0, sAssign: [], ok: false, bad: false };
+            state.review[it.key] = srv;
+            if (srv.ok) {
+              h += '<div class="feedback good" style="margin-top:10px"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">오답 노트에서 지웠어요.</div></div></div>';
+            } else {
+              if (srv.bad) h += '<div class="feedback bad" style="margin-top:10px"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아직 아니에요</div><div class="fb-d">처음부터 다시 분류해 보세요.</div></div></div>';
+              if (srv.sIdx < sItems.length) {
+                h += '<div class="sort-card small"><div class="sort-item">' + esc(sItems[srv.sIdx].t) + '</div></div>' +
+                  '<div class="sort-groups">' + sGroups.map(function (g, gi) {
+                    return '<button class="sort-group" data-act="wrong-sort-pick" data-key="' + it.key + '" data-g="' + gi + '">' + esc(g) + '</button>';
+                  }).join('') + '</div>';
+              }
+            }
+          }
+        } else if (isArr) {
+          h += '<div class="sent">' + esc(it.answerText || '') + '</div>' +
+            '<div class="ans"><span class="bad">내가 만든 문장: ' + esc(it.chosenText || '끝까지 만들지 못했어요') + '</span>' +
+            '<span class="good">정답: ' + esc(it.answerText || '') + '</span></div>' +
+            '<div class="exp">' + esc(it.explain) + '</div>' + relatedWordsHTML(it);
+          if (open) {
+            var placed = (rv && rv.placed) ? rv.placed : [];
+            var order = shuffleTokens(it.tokens, (it.qIndex + 3) * 31 + 7);
+            var built = placed.map(function (bi) { return it.tokens[bi]; }).join(' ');
+            var doneOk = rv && rv.ok;
+            h += '<div class="sentence-box' + (placed.length ? '' : ' empty') + '" style="margin-top:10px">' + (placed.length ? esc(built) : '단어를 순서대로 눌러 다시 만들어 보세요') + '</div>';
+            if (placed.length) {
+              h += '<div class="slots">' + placed.map(function (bi, pos) {
+                return '<button class="slot-chip" data-act="wrong-arr-placed" data-key="' + it.key + '" data-pos="' + pos + '"' + (doneOk ? ' disabled' : '') + '>' + esc(it.tokens[bi]) + '</button>';
+              }).join('') + '</div>';
+            }
+            if (!doneOk) {
+              h += '<div class="bank">' + order.map(function (bi) {
+                var used = placed.indexOf(bi) !== -1;
+                return '<button class="bank-chip' + (used ? ' used' : '') + '" data-act="wrong-arr-token" data-key="' + it.key + '" data-i="' + bi + '">' + esc(it.tokens[bi]) + '</button>';
+              }).join('') + '</div>';
+            }
+            if (rv && rv.ok) h += '<div class="feedback good" style="margin-top:10px"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">오답 노트에서 지웠어요.</div></div></div>';
+            if (rv && rv.bad) h += '<div class="feedback bad" style="margin-top:10px"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아직 아니에요</div><div class="fb-d">단어를 다시 순서대로 놓아 보세요.</div></div></div>';
+          }
+        } else {
+          var chosenTxt = (it.chosen !== undefined && it.chosen >= 0 && it.options) ? (letters[it.chosen] + ' ' + it.options[it.chosen]) : '고르지 못했어요';
+          h += (sent ? '<div class="sent">' + sent + '</div>' : '') +
+            '<div class="ans"><span class="bad">내가 고른 답: ' + esc(chosenTxt) + '</span>' +
+            '<span class="good">정답: ' + letters[it.answer] + ' ' + esc(it.options[it.answer]) + '</span></div>' +
+            '<div class="exp">' + esc(it.explain) + '</div>' + relatedWordsHTML(it);
+          if (open) {
+            h += '<div class="review-opts">';
+            it.options.forEach(function (opt, i) {
+              var cls = 'opt';
+              if (rv) { if (i === it.answer) cls += ' correct'; else if (i === rv.chosen) cls += ' wrong'; }
+              h += '<button class="' + cls + '" data-act="wrong-opt" data-key="' + it.key + '" data-i="' + i + '"' + (rv && rv.ok ? ' disabled' : '') + '>' +
+                '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span></button>';
+            });
+            h += '</div>';
+            if (rv && rv.ok) h += '<div class="feedback good" style="margin-top:10px"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">오답 노트에서 지웠어요.</div></div></div>';
+            if (rv && !rv.ok) h += '<div class="feedback bad" style="margin-top:10px"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아직 아니에요</div><div class="fb-d">정답을 다시 생각해 보고 골라 보세요.</div></div></div>';
+          }
+        }
+        h += '</div>';
+      });
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function statsHTML() {
+    var xp = getXp(), li = levelInfo(xp);
+    var dc = doneCount();
+    var scores = [];
+    ALL.forEach(function (l) { var r = getQuizRecord(l.id); if (r) scores.push(r.best !== undefined ? r.best : r.score); });
+    var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length / 5 * 100) : 0;
+    var badges = computeBadges();
+    var earned = badges.filter(function (b) { return b.earned; }).length;
+    var wc = wrongCount();
+
+    var h = '<div class="stat-grid">' +
+      '<div class="stat hero-stat"><div class="hex-thumb" style="width:52px;height:58px"><img src="assets/img/login-hero.jpg" alt=""></div>' +
+      '<div style="flex:1;min-width:0"><div class="k">' + esc(getNickname()) + ' · 나의 레벨</div><div class="v">Lv. ' + li.level + ' <small>' + li.cur + ' / ' + li.max + ' XP</small></div>' +
+      '<div class="bar" style="background:rgba(255,255,255,.25)"><i style="width:' + li.pct + '%;background:#fff"></i></div></div></div>' +
+      '<div class="stat"><div class="k">완료 강의</div><div class="v">' + dc + ' <small>/ 40강</small></div></div>' +
+      '<div class="stat"><div class="k">평균 퀴즈 정답률</div><div class="v">' + avg + '<small>%</small></div></div>' +
+      '<div class="stat"><div class="k">오답 노트</div><div class="v">' + wc + ' <small>문제</small></div></div>' +
+      '<div class="stat"><div class="k">획득 배지</div><div class="v">' + earned + ' <small>/ ' + badges.length + '개</small></div></div>' +
+      '</div>';
+
+    h += '<div class="section-title"><span>주차별 학습 현황</span></div><div class="card" style="padding:8px 16px">';
+    WEEKS.forEach(function (w) {
+      var c = weekDoneCount(w);
+      h += '<div class="week-report-row"><div class="top"><div class="nm"><span>' + w.id + '주차</span>' + w.title + '</div><div class="ct">' + c + ' / ' + w.lessons.length + '강</div></div>' +
+        '<div class="bar"><i style="width:' + (c / w.lessons.length * 100) + '%"></i></div></div>';
+    });
+    h += '</div>';
+
+    var doneLessons = ALL.filter(function (l) { return isDone(l.id); }).sort(function (a, b) { return doneAt(b.id) > doneAt(a.id) ? 1 : -1; });
+    h += '<div class="section-title"><span>최근 학습한 강의</span>' + (doneLessons.length ? '' : '') + '</div>';
+    if (!doneLessons.length) {
+      h += '<div class="card"><div class="empty" style="padding:18px 8px"><div class="t" style="font-size:15px">아직 학습 기록이 없어요</div><div class="d">첫 강의를 시작하면 성장 기록이 여기에 쌓여요.</div></div></div>';
+    } else {
+      h += '<div class="card" style="padding:6px 16px">';
+      doneLessons.slice(0, 6).forEach(function (l) {
+        var r = getQuizRecord(l.id);
+        h += '<div class="recent-row"><span class="check-dot" style="width:26px;height:26px">' + I.check + '</span>' +
+          '<div class="t">' + l.no + '강 ' + l.title + '<small>' + l.weekId + '주차 · ' + l.sub + '</small></div>' +
+          (r ? '<span class="score">' + Math.round(r.score / r.total * 100) + '%</span>' : '') + '</div>';
+      });
+      h += '</div>';
+    }
+    return h;
+  }
+
+  function viewReport() {
+    var guardian = state.role === 'guardian';
+    if (guardian) {
+      return '<div class="screen anim-in" style="background:linear-gradient(180deg,#E9F0FB 0%,var(--bg) 26%)">' +
+        '<div class="home-header" style="padding-left:20px"><div class="brand">English Adventure World</div>' +
+        '<button class="icon-btn" data-act="logout" aria-label="로그아웃" style="width:auto;padding:0 10px;border-radius:14px;font-size:13px;font-weight:700;gap:4px;display:inline-flex;align-items:center">' + I.logout + ' 로그아웃</button></div>' +
+        '<div class="pad" style="padding-top:8px"><span class="guardian-chip">' + I.shield + ' 보호자 모드</span>' +
+        '<h1 class="page-title" style="font-size:25px;margin-top:10px">학습 리포트</h1>' +
+        '<p style="font-size:13.5px;color:var(--muted);font-weight:600;margin-top:6px">' + esc(getNickname()) + ' · 예비중1 · 중학교 영어 첫걸음</p></div>' +
+        '<div class="page-pad" style="padding-top:14px">' + statsHTML() +
+        '<div class="guardian-note">' + I.shield + '&nbsp; 학습 기록은 이 기기의 미니앱에 저장돼요. 아이가 같은 기기에서 학습하면 이 화면에 바로 반영돼요.</div>' +
+        '<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">' +
+        '<button class="btn outline" data-act="switch-student">학생 화면으로 전환</button>' +
+        '<button class="btn outline" data-act="logout">로그아웃</button>' +
+        '</div></div></div>';
+    }
+    return '<div class="screen anim-in" style="background:linear-gradient(180deg,#EEF3FB 0%,var(--bg) 16%)">' +
+      '<div class="home-header" style="padding-left:20px"><div class="brand">학습 기록</div>' +
+      '<button class="icon-btn" data-act="open-notices" aria-label="알림">' + I.bell + '</button></div>' +
+      '<div class="pad" style="padding-top:8px"><h1 class="page-title" style="font-size:25px">학습 리포트</h1>' +
+      '<p style="font-size:13.5px;color:var(--muted);font-weight:600;margin-top:6px">나의 성장을 한눈에 확인해요</p></div>' +
+      '<div class="page-pad" style="padding-top:14px">' + statsHTML() +
+      '<div class="section-title"><span>더 알아보기</span></div>' +
+      '<div class="quick-grid" style="margin:0">' +
+      '<button class="quick-card" data-act="quick" data-q="wrong"><span class="q-icon">' + I.note + '</span><span class="q-text"><span class="t" style="display:block">오답 노트</span><span class="s" style="display:block">틀린 문제 복습</span></span>' + (wrongCount() ? '<span class="q-badge">' + wrongCount() + '</span>' : '') + '</button>' +
+      '<button class="quick-card" data-act="quick" data-q="badges"><span class="q-icon">' + I.medal + '</span><span class="q-text"><span class="t" style="display:block">보상 &amp; 배지</span><span class="s" style="display:block">획득한 보상</span></span></button>' +
+      '</div></div></div>';
+  }
+
+  function viewBadges() {
+    var badges = computeBadges();
+    var earned = badges.filter(function (b) { return b.earned; }).length;
+    var li = levelInfo();
+    var h = '<div class="screen anim-in" style="background:linear-gradient(180deg,#EEF3FB 0%,var(--bg) 18%)">' +
+      '<div class="sub-header"><button class="icon-btn" data-act="back" aria-label="뒤로">' + I.chevL + '</button><h2 style="flex:1">보상 &amp; 배지</h2></div>' +
+      '<div class="page-pad" style="padding-top:4px">' +
+      '<div class="card" style="display:flex;align-items:center;gap:14px">' +
+      '<div class="hex-thumb"><img src="assets/img/login-hero.jpg" alt=""></div>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:12.5px;color:var(--muted);font-weight:700">나의 레벨</div>' +
+      '<div class="level-line"><span class="lv">Lv. ' + li.level + '</span><span class="xp">' + li.cur + ' / ' + li.max + ' XP</span></div>' +
+      '<div class="bar"><i style="width:' + li.pct + '%"></i></div></div></div>' +
+      '<div class="section-title"><span>배지</span><span class="more">' + earned + ' / ' + badges.length + ' 획득</span></div>' +
+      '<div class="badge-grid">';
+    badges.forEach(function (b) {
+      h += '<div class="badge ' + (b.earned ? 'earned' : 'locked') + '">' +
+        (b.earned ? '<span class="got">' + I.check + '</span>' : '') +
+        '<div class="ic">' + b.emoji + '</div><div class="nm">' + b.name + '</div><div class="cd">' + (b.earned ? '획득 완료!' : b.cond) + '</div></div>';
+    });
+    h += '</div>' +
+      '<div class="section-title"><span>보상 안내</span></div>' +
+      '<div class="card" style="padding:6px 16px">' +
+      '<div class="check-row"><span class="xp-hex" style="width:38px;height:42px;font-size:12px">XP</span><span class="t">강의를 완료하면 <b>+ 100 XP</b></span></div>' +
+      '<div class="check-row"><span class="check-dot">' + I.check + '</span><span class="t">퀴즈를 만점 받으면 <b>만점 탐험가</b> 배지</span></div>' +
+      '<div class="check-row"><span class="check-dot">' + I.check + '</span><span class="t">500 XP마다 레벨 업!</span></div>' +
+      '</div></div></div>';
+    return h;
+  }
+
+  function viewProfile() {
+    var nick = getNickname();
+    var li = levelInfo();
+    var h = '<div class="screen anim-in" style="background:linear-gradient(180deg,#EEF3FB 0%,var(--bg) 16%)">' +
+      '<div class="home-header" style="padding-left:20px"><div class="brand">내 정보</div>' +
+      '<button class="icon-btn" data-act="open-notices" aria-label="알림">' + I.bell + '</button></div>' +
+      '<div class="page-pad" style="padding-top:10px">' +
+      '<div class="card"><div class="profile-card">' +
+      '<div class="avatar">' + (nick ? esc(nick.slice(0, 1)) : '🧭') + '</div>' +
+      '<div style="flex:1;min-width:0"><div class="nm">' + esc(nick) + '</div><div class="ds">예비중1 · 중학교 영어 첫걸음</div>' +
+      '<div class="ds" style="margin-top:4px">Lv. ' + li.level + ' · ' + li.total + ' XP · 완료 ' + doneCount() + ' / 40강</div></div>' +
+      '</div>';
+    if (state.editingName) {
+      h += '<div class="nickname-edit"><input id="nickInput" type="text" maxlength="12" value="' + esc(nick) + '" placeholder="이름 (최대 12자)" autocomplete="off">' +
+        '<button class="btn primary" style="width:auto;height:44px;padding:0 16px;font-size:14px;border-radius:12px" data-act="save-name">저장</button></div>';
+    }
+    h += '</div>' +
+      '<div class="menu-list">' +
+      '<button class="menu-row" data-act="edit-name"><span class="mi">' + I.edit + '</span><span class="mt">내 이름 바꾸기<small>공부 기록에 표시되는 이름</small></span><span class="chev">' + I.chevR + '</span></button>' +
+      '<button class="menu-row" data-act="quick" data-q="report"><span class="mi">' + I.chart + '</span><span class="mt">학습 리포트<small>나의 성장 확인</small></span><span class="chev">' + I.chevR + '</span></button>' +
+      '<button class="menu-row" data-act="quick" data-q="wrong"><span class="mi">' + I.note + '</span><span class="mt">오답 노트<small>' + wrongCount() + '문제 복습하기</small></span><span class="chev">' + I.chevR + '</span></button>' +
+      '<button class="menu-row" data-act="quick" data-q="badges"><span class="mi">' + I.medal + '</span><span class="mt">보상 &amp; 배지<small>획득한 보상</small></span><span class="chev">' + I.chevR + '</span></button>' +
+      '<button class="menu-row" data-act="switch-guardian"><span class="mi">' + I.users + '</span><span class="mt">보호자 화면 보기<small>학습 리포트를 보호자 모드로</small></span><span class="chev">' + I.chevR + '</span></button>' +
+      '<button class="menu-row danger" data-act="reset-data"><span class="mi">' + I.trash + '</span><span class="mt">학습 데이터 초기화<small>XP · 완료 강의 · 오답 노트 모두 지우기</small></span></button>' +
+      '<button class="menu-row" data-act="logout"><span class="mi">' + I.logout + '</span><span class="mt">로그아웃</span></button>' +
+      '</div>' +
+      '<div class="app-foot">English Adventure World<br>8주 40강 · 강의당 +100 XP · 500 XP마다 레벨 업<br>학습 기록은 이 미니앱(기기)에 저장돼요</div>' +
+      '</div></div>';
+    return h;
+  }
+
+  /* ================= RENDER ================= */
+  function render() {
+    if (state.route !== 'lecture') { stopAudio(); releaseAudio(); }
+    var screen = document.getElementById('screen');
+    var tabbar = document.getElementById('tabbar');
+    if (!screen) return;
+
+    var html;
+    switch (state.route) {
+      case 'login': html = viewLogin(); break;
+      case 'home': html = viewHome(); break;
+      case 'lectures': html = viewLectures(); break;
+      case 'week': html = viewWeek(); break;
+      case 'lecture': html = viewLecture(); break;
+      case 'done': html = viewDone(); break;
+      case 'result': html = viewResult(); break;
+      case 'review': html = viewReview(); break;
+      case 'wrong': html = viewWrong(); break;
+      case 'report': html = viewReport(); break;
+      case 'badges': html = viewBadges(); break;
+      case 'profile': html = viewProfile(); break;
+      default: html = viewHome();
+    }
+    screen.innerHTML = html;
+    screen.scrollTop = 0;
+    if (tabbar) {
+      var tb = tabbarHTML();
+      tabbar.innerHTML = tb;
+      tabbar.classList.toggle('hidden', !tb);
+    }
+    if (state.route === 'lecture') {
+      // sync audio UI after re-render
+      audioUpdateUI();
+      if (state.lec && state.lec.step !== 0) stopAudio();
+    }
+    if (state.route === 'profile' && state.editingName) {
+      var inp = document.getElementById('nickInput');
+      if (inp) setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 30);
+    }
+  }
+
+  /* ================= notices & sheets ================= */
+  function openNoticesSheet() {
+    var items = [];
+    var next = nextLesson();
+    if (next) items.push({ ic: '📘', t: '오늘의 학습: ' + next.weekId + '주차 ' + next.no + '강 ' + next.title, d: '약 ' + LESSON_MINUTES + '분 · 이어서 시작해 보세요', target: 'next' });
+    var wc = wrongCount();
+    if (wc > 0) items.push({ ic: '✏️', t: '복습할 오답이 ' + wc + '개 있어요', d: '오답 노트에서 다시 풀어 보면 기억에 오래 남아요', target: 'wrong' });
+    var badges = computeBadges();
+    var nextB = badges.filter(function (b) { return !b.earned; })[0];
+    if (nextB) items.push({ ic: nextB.emoji, t: '다음 배지: ' + nextB.name, d: nextB.cond, target: 'badges' });
+    if (!next) items.push({ ic: '🏆', t: '40강을 모두 완료했어요!', d: '정말 멋진 탐험가예요', target: 'report' });
+    if (!items.length) items.push({ ic: '🧭', t: '새로운 소식이 없어요', d: '오늘도 천천히 영어 탐험을 시작해 봐요', target: 'home' });
+    var html = sheetHead('알림', '나의 학습 소식') + '<div>';
+    items.forEach(function (it) {
+      html += '<button class="notice-item" data-act="notice-go" data-target="' + it.target + '"><span class="ni">' + it.ic + '</span>' +
+        '<span><span class="nt" style="display:block">' + esc(it.t) + '</span><span class="nd" style="display:block">' + esc(it.d) + '</span></span></button>';
+    });
+    html += '</div><div class="sheet-actions"><button class="btn outline" data-act="sheet-close">닫기</button></div>';
+    openSheet(html);
+  }
+
+  function openTocSheet() {
+    var lec = state.lec; if (!lec) return;
+    var l = lec.lesson;
+    var steps = [
+      { n: '1', t: '오늘의 이야기', step: 0 },
+      { n: '2', t: '오늘의 단어', step: 1 },
+      { n: '시', t: '단어시험', step: 2 },
+      { n: '3', t: practiceTitle(l), step: 3 },
+      { n: '4', t: '퀴즈로 확인하기', step: quizStepIndex(l) }
+    ];
+    var html = sheetHead('강의 목차', l.weekId + '주차 ' + l.no + '강 · ' + l.title) + '<div style="margin-top:8px">';
+    steps.forEach(function (s) {
+      var qs = quizStepIndex(l);
+      var cur = (s.step === qs && lec.step === qs) || (s.step === 0 && lec.step === 0) || (s.step === 1 && lec.step === 1) || (s.step === 2 && lec.step === 2) || (s.step === 3 && lec.step >= 3 && lec.step < qs);
+      html += '<button class="toc-item' + (cur ? ' cur' : '') + '" style="width:100%;text-align:left" data-act="toc-jump" data-step="' + s.step + '">' +
+        '<span class="n">' + s.n + '</span><span style="flex:1">' + s.t + '</span>' + (cur ? '<span style="font-size:11.5px;font-weight:800">지금 여기</span>' : '') + '</button>';
+    });
+    html += '</div><div class="sheet-actions" style="flex-direction:column">' +
+      '<button class="btn primary" data-act="sheet-close">계속 학습하기</button>' +
+      '<button class="btn outline" data-act="toc-to-list">강의 목록으로 이동</button>' +
+      '<button class="btn danger" style="background:var(--red-bg);color:#B33A3A" data-act="lecture-close">학습 그만하기</button>' +
+      '</div>';
+    openSheet(html);
+  }
+
+  function openLeaveSheet() {
+    openSheet(sheetHead('학습을 그만할까요?', '지금 나가면 이번 시간에 푼 내용은 저장되지 않아요. 완료한 강의는 기록에 남아요.') +
+      '<div class="sheet-actions"><button class="btn outline" data-act="sheet-close">계속 학습</button>' +
+      '<button class="btn primary" data-act="confirm-leave">나가기</button></div>');
+  }
+  function openLogoutSheet() {
+    openSheet(sheetHead('로그아웃할까요?', '학습 기록은 그대로 남아 있어요.') +
+      '<div class="sheet-actions"><button class="btn outline" data-act="sheet-close">취소</button>' +
+      '<button class="btn primary" data-act="confirm-logout">로그아웃</button></div>');
+  }
+  function openResetSheet() {
+    openSheet(sheetHead('학습 데이터를 초기화할까요?', 'XP, 완료한 강의, 퀴즈 기록, 오답 노트가 모두 지워지고 되돌릴 수 없어요.') +
+      '<div class="sheet-actions"><button class="btn outline" data-act="sheet-close">취소</button>' +
+      '<button class="btn danger" style="background:var(--red);color:#fff" data-act="confirm-reset">초기화</button></div>');
+  }
+
+  /* ================= events ================= */
+  document.addEventListener('click', function (e) {
+    // close sheet when tapping the backdrop only
+    if (e.target && e.target.classList && e.target.classList.contains('sheet-backdrop')) { closeSheet(); return; }
+    var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    var lec = state.lec;
+
+    switch (act) {
+      case 'login-student': loginAs('student'); break;
+      case 'login-guardian': loginAs('guardian'); break;
+      case 'open-signup': openSignupSheet(); break;
+      case 'signup-student': loginAs('student'); break;
+      case 'signup-guardian': loginAs('guardian'); break;
+      case 'sheet-close': closeSheet(); break;
+      case 'tab': closeSheet(); switchTab(el.getAttribute('data-tab')); break;
+      case 'quick': {
+        closeSheet();
+        var q = el.getAttribute('data-q');
+        if (q === 'lectures') switchTab('lectures');
+        else if (q === 'report') switchTab('record');
+        else if (q === 'wrong') pushAndRoute('wrong');
+        else if (q === 'badges') pushAndRoute('badges');
+        break;
+      }
+      case 'open-week': pushAndRoute('week', { weekId: parseInt(el.getAttribute('data-week'), 10) }); break;
+      case 'back': closeSheet(); back(); break;
+      case 'seg': state.lectureSeg = el.getAttribute('data-seg'); render(); break;
+      case 'chip-week': state.lectureWeek = parseInt(el.getAttribute('data-week'), 10); render(); break;
+      case 'open-lesson': startLecture(el.getAttribute('data-id')); break;
+      case 'lecture-close': openLeaveSheet(); break;
+      case 'confirm-leave': closeSheet(); stopAudio(); back(); break;
+      case 'lecture-menu': openTocSheet(); break;
+      case 'toc-jump': {
+        closeSheet();
+        var st = parseInt(el.getAttribute('data-step'), 10);
+        if (!lec) break;
+        stopAudio();
+        var qsToc = quizStepIndex(lec.lesson);
+        if (st === 0) lec.step = 0;
+        else if (st === 1) lec.step = 1;
+        else if (st === 2) enterWordTest(0);
+        else if (st === 3) enterPractice(0);
+        else if (st === qsToc) { state.quizInfo = null; lec.quizResults = []; enterQuiz(null, false); }
+        render();
+        break;
+      }
+      case 'toc-to-list': closeSheet(); stopAudio(); switchTab('lectures'); break;
+      case 'lecture-next': lectureNext(); break;
+      case 'audio-toggle': toggleAudio(); break;
+      case 'audio-speed': cycleAudioSpeed(); break;
+      case 'audio-seek': seekAudio(e.clientX); break;
+      case 'word-prev':
+        if (lec && lec.wordIdx > 0) { lec.wordIdx--; lec.wordAnim = 'r'; render(); }
+        break;
+      case 'word-next':
+        if (lec && lec.wordIdx < deckWords(lec.lesson).length - 1) { lec.wordIdx++; lec.wordAnim = 'l'; render(); }
+        break;
+      case 'speak-word':
+        if (lec) { var ww = deckWords(lec.lesson)[lec.wordIdx]; if (ww) speakText(ww.en, el); }
+        break;
+      case 'speak-example':
+        if (lec) { var we = deckWords(lec.lesson)[lec.wordIdx]; if (we) speakText(we.ex, el); }
+        break;
+      case 'speak-story-ex': {
+        var ei = parseInt(el.getAttribute('data-i'), 10);
+        if (lec && lec.lesson.examples && lec.lesson.examples[ei]) speakText(lec.lesson.examples[ei].en, el);
+        break;
+      }
+      case 'speak-analysis':
+        speakText(el.getAttribute('data-text') || '', el);
+        break;
+      case 'speak-speaking': {
+        var spi = parseInt(el.getAttribute('data-i'), 10);
+        if (lec && lec.lesson.speaking && lec.lesson.speaking.sentences && lec.lesson.speaking.sentences[spi]) speakText(lec.lesson.speaking.sentences[spi], el);
+        break;
+      }
+      case 'speak-follow':
+        followSpeaking(parseInt(el.getAttribute('data-i'), 10));
+        break;
+      case 'speak-rel':
+        speakText(el.getAttribute('data-text') || '', el.querySelector ? (el.querySelector('.rw-ic') || el) : el);
+        break;
+      case 'mc-opt':
+        answerMiniCheck(parseInt(el.getAttribute('data-mc'), 10) || 0,
+                        parseInt(el.getAttribute('data-q'), 10),
+                        parseInt(el.getAttribute('data-i'), 10));
+        break;
+      case 'wt-speak':
+        if (lec && lec.wordTestList) speakText(lec.wordTestList[lec.wordTestIdx].en, el);
+        break;
+      case 'wt-opt': answerWordTest(parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'wt-next': wordTestNext(); break;
+      case 'p-token': if (lec) placeToken(parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'p-built': if (lec) removePlaced(parseInt(el.getAttribute('data-pos'), 10)); break;
+      case 'p-check': checkPractice(); break;
+      case 'p-reset': resetPractice(); break;
+      case 'p-opt': answerPractice(parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'p-sort': answerSort(parseInt(el.getAttribute('data-g'), 10)); break;
+      case 'q-opt': answerQuiz(parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'q-token': placeQuizToken(parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'q-placed': removeQuizPlaced(parseInt(el.getAttribute('data-pos'), 10)); break;
+      case 'q-next': quizNext(); break;
+      case 'result-close': switchTab('lectures'); break;
+      case 'retry-wrong': {
+        if (!lec || !state.quizInfo) break;
+        var wrongIdx = state.quizInfo.wrong.slice();
+        wrongIdx.forEach(function (qi) { delete lec.quizResults[qi]; });
+        state.quizInfo = null;
+        enterQuiz(wrongIdx, true);
+        setRoute('lecture');
+        render();
+        var sc1 = document.getElementById('screen'); if (sc1) sc1.scrollTop = 0;
+        break;
+      }
+      case 'review-concept':
+        setRoute('review');
+        render();
+        var sc2 = document.getElementById('screen'); if (sc2) sc2.scrollTop = 0;
+        break;
+      case 'review-back':
+        if (state.quizInfo) setRoute('result'); else setRoute('lecture');
+        render();
+        break;
+      case 'retry-all':
+        if (!lec) break;
+        lec.quizResults = [];
+        state.quizInfo = null;
+        enterQuiz(null, false);
+        setRoute('lecture');
+        render();
+        var sc3 = document.getElementById('screen'); if (sc3) sc3.scrollTop = 0;
+        break;
+      case 'review-audio': {
+        if (!lec) break;
+        speechSpeak(lec.lesson.story.script, 'ko-KR', 1);
+        toast('선생님 설명을 들려드려요');
+        break;
+      }
+      case 'next-lesson':
+        startLecture(el.getAttribute('data-id'), true);
+        break;
+      case 'go-home': switchTab('home'); break;
+      case 'to-lectures': switchTab('lectures'); break;
+      case 'wrong-review': {
+        var key = el.getAttribute('data-key');
+        state.wrongOpen[key] = !state.wrongOpen[key];
+        if (!state.wrongOpen[key]) delete state.review[key];
+        render();
+        break;
+      }
+      case 'wrong-opt': {
+        var wk = el.getAttribute('data-key'), wi = parseInt(el.getAttribute('data-i'), 10);
+        var items = wrongItems();
+        var it = items.filter(function (x) { return x.key === wk; })[0];
+        if (!it) break;
+        if (state.review[wk] && state.review[wk].ok) break;
+        var ok = wi === it.answer;
+        state.review[wk] = { chosen: wi, ok: ok };
+        render();
+        if (ok) {
+          setTimeout(function () {
+            store.del(wk);
+            delete state.review[wk]; delete state.wrongOpen[wk];
+            render();
+            toast('오답 노트에서 지웠어요!');
+          }, 900);
+        }
+        break;
+      }
+      case 'wrong-arr-token': {
+        var wak = el.getAttribute('data-key'), wai = parseInt(el.getAttribute('data-i'), 10);
+        var wit = wrongItems().filter(function (x) { return x.key === wak; })[0];
+        if (!wit) break;
+        var wrv = state.review[wak] || { placed: [], ok: false, bad: false };
+        if (wrv.ok) break;
+        if (wrv.placed.indexOf(wai) !== -1) break;
+        wrv.bad = false;
+        wrv.placed.push(wai);
+        state.review[wak] = wrv;
+        if (wrv.placed.length === wit.tokens.length) {
+          var aok = wrv.placed.every(function (v, i) { return v === i; });
+          if (aok) {
+            wrv.ok = true;
+            render();
+            setTimeout(function () {
+              store.del(wak);
+              delete state.review[wak]; delete state.wrongOpen[wak];
+              render();
+              toast('오답 노트에서 지웠어요!');
+            }, 900);
+          } else {
+            wrv.bad = true; wrv.placed = [];
+            render();
+          }
+        } else {
+          render();
+        }
+        break;
+      }
+      case 'wrong-arr-placed': {
+        var wpk = el.getAttribute('data-key'), wpp = parseInt(el.getAttribute('data-pos'), 10);
+        var wprv = state.review[wpk];
+        if (!wprv || wprv.ok) break;
+        wprv.placed.splice(wpp, 1);
+        render();
+        break;
+      }
+      case 'wrong-sort-pick': {
+        var wsk = el.getAttribute('data-key'), wsg = parseInt(el.getAttribute('data-g'), 10);
+        var sit = wrongItems().filter(function (x) { return x.key === wsk; })[0];
+        if (!sit) break;
+        var srv = state.review[wsk] || { sIdx: 0, sAssign: [], ok: false, bad: false };
+        if (srv.ok) break;
+        srv.bad = false;
+        srv.sAssign.push(wsg); srv.sIdx = srv.sAssign.length;
+        state.review[wsk] = srv;
+        if (srv.sIdx >= sit.items.length) {
+          var sok = sit.items.every(function (x, i) { return x.g === srv.sAssign[i]; });
+          if (sok) {
+            srv.ok = true;
+            render();
+            setTimeout(function () {
+              store.del(wsk);
+              delete state.review[wsk]; delete state.wrongOpen[wsk];
+              render();
+              toast('오답 노트에서 지웠어요!');
+            }, 900);
+          } else {
+            srv.bad = true; srv.sAssign = []; srv.sIdx = 0;
+            render();
+          }
+        } else {
+          render();
+        }
+        break;
+      }
+      case 'edit-name': state.editingName = !state.editingName; render(); break;
+      case 'save-name': {
+        var inp = document.getElementById('nickInput');
+        var v = inp ? inp.value.trim() : '';
+        if (v.length > 12) v = v.slice(0, 12);
+        if (v) { store.set(P + 'nickname', v); toast('이름을 저장했어요'); }
+        state.editingName = false; render();
+        break;
+      }
+      case 'switch-guardian':
+        state.role = 'guardian'; store.set(roleKey(), 'guardian'); navStack = []; closeSheet(); stopAudio();
+        setRoute('report'); render(); break;
+      case 'switch-student':
+        state.role = 'student'; store.set(roleKey(), 'student'); navStack = []; closeSheet();
+        switchTab('home'); break;
+      case 'logout': openLogoutSheet(); break;
+      case 'confirm-logout':
+        closeSheet(); stopAudio(); store.del(roleKey()); state.role = null; navStack = []; state.lec = null; state.quizInfo = null; state.doneInfo = null;
+        setRoute('login'); render(); break;
+      case 'reset-data': openResetSheet(); break;
+      case 'confirm-reset':
+        closeSheet();
+        ['xp', 'nickname'].concat(store.keys(P + 'done_'), store.keys(P + 'quiz_'), store.keys(P + 'wrong_'), store.keys(P + 'practice_'), store.keys(P + 'speak_')).forEach(function (k) {
+          store.del(k.indexOf(P) === 0 ? k : P + k);
+        });
+        toast('학습 데이터를 초기화했어요');
+        state.quizInfo = null; state.review = {}; state.wrongOpen = {};
+        switchTab('home');
+        break;
+      case 'open-notices': openNoticesSheet(); break;
+      case 'notice-go': {
+        var tg = el.getAttribute('data-target');
+        closeSheet();
+        if (tg === 'next') { var nl = nextLesson(); if (nl) startLecture(nl.id); }
+        else if (tg === 'wrong') pushAndRoute('wrong');
+        else if (tg === 'badges') pushAndRoute('badges');
+        else if (tg === 'report') switchTab('record');
+        else switchTab('home');
+        break;
+      }
+    }
+  });
+
+  // flashcard swipe (left/right) on the words step
+  var touchX = null, touchY = null;
+  document.addEventListener('touchstart', function (e) {
+    if (state.route === 'lecture' && state.lec && state.lec.step === 1 && e.touches.length === 1) {
+      touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    } else { touchX = null; }
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    touchX = null; touchY = null;
+    if (state.route !== 'lecture' || !state.lec || state.lec.step !== 1) return;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      var swDeck = deckWords(state.lec.lesson);
+      if (dx < 0 && state.lec.wordIdx < swDeck.length - 1) { state.lec.wordIdx++; state.lec.wordAnim = 'l'; render(); }
+      else if (dx > 0 && state.lec.wordIdx > 0) { state.lec.wordIdx--; state.lec.wordAnim = 'r'; render(); }
+    }
+  }, { passive: true });
+
+  // keyboard: Enter saves nickname
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && state.editingName && e.target && e.target.id === 'nickInput') {
+      var btn = document.querySelector('[data-act="save-name"]');
+      if (btn) btn.click();
+    }
+  });
+
+  // speech voice warm-up
+  if (speechSupported && window.speechSynthesis.getVoices) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+  if (speechSupported) { try { window.speechSynthesis.onvoiceschanged = function () {}; } catch (e) {} }
+
+  /* ================= boot ================= */
+  function boot() {
+    var role = store.get(roleKey(), '');
+    if (role === 'student' || role === 'guardian') {
+      state.role = role;
+      if (role === 'guardian') setRoute('report');
+      else {
+        var t = 'home';
+        try { t = sessionStorage.getItem('eaw_tab') || 'home'; } catch (e) {}
+        state.tab = ['home', 'lectures', 'record', 'profile'].indexOf(t) !== -1 ? t : 'home';
+        setRoute(state.tab === 'home' ? 'home' : state.tab === 'lectures' ? 'lectures' : state.tab === 'record' ? 'report' : 'profile');
+      }
+    } else {
+      setRoute('login');
+    }
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
