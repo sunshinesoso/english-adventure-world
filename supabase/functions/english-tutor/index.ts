@@ -15,7 +15,8 @@
  *
  * 환경 변수
  *  GEMINI_API_KEY  (필수)  Google AI Studio 키
- *  GEMINI_MODEL    (선택)  기본 gemini-2.5-flash
+ *  GEMINI_MODEL    (선택)  기본 gemini-3.5-flash-lite
+ *  GEMINI_FALLBACK_MODEL (선택) 기본 gemini-3-flash-preview — 기본 모델이 404·5xx면 한 번 더 시도
  *  SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY  (Edge Function 런타임이 자동 주입)
  */
 
@@ -26,7 +27,8 @@ const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Max-Age': '86400',
 };
 
-const GEMINI_MODEL = Deno.env.get('GEMINI_MODEL')?.trim() || 'gemini-2.5-flash';
+const GEMINI_MODEL = Deno.env.get('GEMINI_MODEL')?.trim() || 'gemini-3.5-flash-lite';
+const GEMINI_FALLBACK_MODEL = Deno.env.get('GEMINI_FALLBACK_MODEL')?.trim() || 'gemini-3-flash-preview';
 const DAILY_LIMIT = 20;
 const USAGE_KEY = 'eaw_ai_tutor_usage';       // 앱의 eaw_progress 블롭 안에서 일일 사용량 키
 const PROGRESS_RPC_GET = 'get_eaw_progress';
@@ -201,22 +203,19 @@ async function bumpUsage(familyKey: string): Promise<Usage | null> {
 
 type GeminiResult = { reply: string; status: number };
 
-async function askGemini(apiKey: string, question: string, lessonContext: string): Promise<GeminiResult> {
-  const userText = lessonContext
-    ? `[지금 학습 중인 내용] ${lessonContext}\n\n[학생 질문] ${question}`
-    : question;
+/** 모델별 생성 설정 — 짧은 답이라 생각(thinking)을 최소로 둔다. */
+function genConfigFor(model: string): Record<string, unknown> {
+  const cfg: Record<string, unknown> = { temperature: 0.45, topP: 0.95, maxOutputTokens: 800 };
+  if (model.includes('2.5')) cfg.thinkingConfig = { thinkingBudget: 0 };
+  else cfg.thinkingConfig = { thinkingLevel: 'minimal' };
+  return cfg;
+}
 
-  const generationConfig: Record<string, unknown> = {
-    temperature: 0.45,
-    topP: 0.95,
-    maxOutputTokens: 800,
-  };
-  if (GEMINI_MODEL.includes('2.5')) {
-    generationConfig.thinkingConfig = { thinkingBudget: 0 };   // 짧은 답이라 생각 토큰을 끈다
-  }
+type ModelResult = { reply: string; status: number; retryable: boolean };
 
+async function callGeminiModel(apiKey: string, model: string, userText: string): Promise<ModelResult> {
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: 'POST',
       headers: {
@@ -226,7 +225,7 @@ async function askGemini(apiKey: string, question: string, lessonContext: string
       body: JSON.stringify({
         system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: [{ role: 'user', parts: [{ text: userText }] }],
-        generationConfig,
+        generationConfig: genConfigFor(model),
         safetySettings: [
           { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
           { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
@@ -238,10 +237,11 @@ async function askGemini(apiKey: string, question: string, lessonContext: string
     },
   );
 
-  if (res.status === 429) return { reply: LIMIT_REPLY, status: 429 };
+  if (res.status === 429) return { reply: LIMIT_REPLY, status: 429, retryable: false };
   if (!res.ok) {
-    console.error('gemini http', res.status, (await res.text()).slice(0, 300));
-    return { reply: RETRY_REPLY, status: 502 };
+    console.error('gemini http', model, res.status, (await res.text()).slice(0, 300));
+    // 404(모델 종료)·5xx(과부하)는 다른 모델로 한 번 더 시도해 볼 수 있다.
+    return { reply: RETRY_REPLY, status: 502, retryable: res.status === 404 || res.status >= 500 };
   }
 
   const data = await res.json().catch(() => null) as any;
@@ -253,10 +253,31 @@ async function askGemini(apiKey: string, question: string, lessonContext: string
     .trim();
 
   if (!text) {
-    console.error('gemini empty', finish, JSON.stringify(data?.promptFeedback || {}).slice(0, 200));
-    return { reply: finish === 'SAFETY' ? OFF_TOPIC_REPLY : RETRY_REPLY, status: finish === 'SAFETY' ? 200 : 502 };
+    console.error('gemini empty', model, finish, JSON.stringify(data?.promptFeedback || {}).slice(0, 200));
+    return {
+      reply: finish === 'SAFETY' ? OFF_TOPIC_REPLY : RETRY_REPLY,
+      status: finish === 'SAFETY' ? 200 : 502,
+      retryable: finish !== 'SAFETY',
+    };
   }
-  return { reply: text, status: 200 };
+  return { reply: text, status: 200, retryable: false };
+}
+
+async function askGemini(apiKey: string, question: string, lessonContext: string): Promise<GeminiResult> {
+  const userText = lessonContext
+    ? `[지금 학습 중인 내용] ${lessonContext}\n\n[학생 질문] ${question}`
+    : question;
+
+  const models = GEMINI_FALLBACK_MODEL && GEMINI_FALLBACK_MODEL !== GEMINI_MODEL
+    ? [GEMINI_MODEL, GEMINI_FALLBACK_MODEL]
+    : [GEMINI_MODEL];
+
+  let out: ModelResult = { reply: RETRY_REPLY, status: 502, retryable: false };
+  for (const model of models) {
+    out = await callGeminiModel(apiKey, model, userText);
+    if (out.status === 200 || out.status === 429 || !out.retryable) break;
+  }
+  return { reply: out.reply, status: out.status };
 }
 
 /* ---------------- handler ---------------- */

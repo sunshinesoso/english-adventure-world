@@ -1,7 +1,7 @@
 # english-tutor — 영어 전용 AI 튜터 Edge Function
 
 `English Adventure World` 학생 홈·강의 화면의 **🤖 영어 질문** 창이 호출하는 서버입니다.
-영어 공부 질문에만 답하고, 하루 20회 한도를 지키며, Gemini(`gemini-2.5-flash`)를 부릅니다.
+영어 공부 질문에만 답하고, 하루 20회 한도를 지키며, Gemini(`gemini-3.5-flash-lite`)를 부릅니다.
 
 ## 배포
 
@@ -46,5 +46,5 @@ curl -s -X POST 'https://bjmysmhlddbykcxntgfa.supabase.co/functions/v1/english-t
 | 이름 | 필수 | 설명 |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | ✅ | Google AI Studio API 키 |
-| `GEMINI_MODEL` | | 기본 `gemini-2.5-flash` (`gemini-2.0-flash` 로 바꿀 수 있음) |
+| `GEMINI_MODEL` | | 기본 `gemini-3.5-flash-lite` (`gemini-3.5-flash` 등으로 바꿀 수 있음. `gemini-2.5-flash`는 신규 키에서 404) |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | | 런타임이 자동 주입 |
