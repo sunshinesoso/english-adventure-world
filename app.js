@@ -575,7 +575,6 @@
     return '<div class="sync-card">' +
       '<div class="sc-row"><span class="sc-ic">' + I.cloud + '</span><span class="sc-t">가족 진도 연동</span><span class="' + bcls + '">' + syncLabel() + '</span></div>' +
       '<p class="sc-sub">' + sub + '</p>' +
-      '<p class="sc-sub">' + (on ? '같은 코드를 넣은 기기끼리 학습 진도·점수·오답이 저절로 맞춰져요.' : '') + '</p>' +
       '<div class="sc-btns">' +
       (on ? '<button class="sc-btn" data-act="sync-now">새로고침</button>' : '') +
       '<button class="sc-btn" data-act="sync-open">' + (on ? '코드 관리' : '연동하기') + '</button>' +

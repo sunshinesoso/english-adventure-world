@@ -980,7 +980,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .audio-card.prep .ac-prep-d { flex: 1 1 100%; font-size: 12px; font-weight: 600; color: var(--muted); }
 
 /* ---------- ☁️ 가족 진도 연동 ---------- */
-.hh-actions { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.hh-actions { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; margin-left: 8px; }
 .home-header .brand { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sync-chip {
   display: inline-flex; align-items: center; gap: 4px; height: 27px; padding: 0 9px 0 8px; border-radius: 14px;
