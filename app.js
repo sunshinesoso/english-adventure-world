@@ -272,6 +272,48 @@
   var SYNC_PUSH_DELAY = 1300;
   var SYNC_TIMEOUT = 9000;
 
+  /* ================= 🤖 영어 전용 AI 튜터 ================= */
+  var TUTOR_FN_URL = SYNC_URL + '/functions/v1/english-tutor';
+  var TUTOR_USAGE_KEY = P + 'ai_tutor_usage';   // {"d":"2026-12-17","n":3} — eaw_progress 블롭으로 함께 동기화된다
+  var TUTOR_LIMIT = 20;
+  var TUTOR_TIMEOUT = 18000;
+  var TUTOR_MAX_Q = 300;
+  var TUTOR_LIMIT_MSG = '오늘은 더 이상 대답할 수 없어! 내일 다시 질문해 줘 😊';
+  var TUTOR_OFFLINE_MSG = 'AI 튜터 연결 준비 중이에요! 웹앱에서 곧 사용할 수 있어요.';
+  var TUTOR_ERROR_MSG = '지금 튜터가 잠깐 쉬고 있어요. 조금 뒤에 다시 물어봐 줘!';
+  var TUTOR_GREETING = '안녕! 나는 English Adventure World의 영어 튜터야 🤖 영어 단어·문법·발음, 그리고 오늘 배우는 강의 내용이 궁금하면 뭐든 물어봐!';
+  var TUTOR_CHIPS = ['이 단어 뜻이 뭐야?', '현재형과 과거형 차이', '이 문장 해석해 줘'];
+  var tutorState = { msgs: [], busy: false, dirty: false };
+
+  function tutorToday() {
+    var d = new Date();
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+  }
+  function tutorParse(raw) {
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return null;
+      var d = String(o.d || ''), n = Number(o.n);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !isFinite(n) || n < 0) return null;
+      return { d: d, n: Math.floor(n) };
+    } catch (e) { return null; }
+  }
+  function tutorUsage() {
+    var u = tutorParse(store.get(TUTOR_USAGE_KEY, ''));
+    var today = tutorToday();
+    if (!u || u.d !== today) return { d: today, n: 0 };
+    return u;
+  }
+  function tutorSetUsage(n) {
+    var v = Math.max(0, Math.min(999, Math.floor(n)));
+    tutorState.dirty = true;
+    store.set(TUTOR_USAGE_KEY, JSON.stringify({ d: tutorToday(), n: v }));
+  }
+  function tutorLeft() { return Math.max(0, TUTOR_LIMIT - tutorUsage().n); }
+  function tutorCountText() { return '오늘 남은 질문: ' + tutorLeft() + '/' + TUTOR_LIMIT + '회'; }
+
   var syncState = {
     key: '', idx: {}, at: 0, err: '', disabled: false, auto: false,
     job: null, pushTimer: null, applying: false
@@ -387,6 +429,25 @@
         var entry = syncState.idx[k];
         var lt = entry ? (Number(entry.t) || 0) : 0;
         var lv = store.get(k, null);
+        // AI 튜터 사용량은 '더 최근'이 아니라 '더 많이 쓴 쪽'이 맞다 — 같은 날이면 큰 값을 남긴다
+        if (k === TUTOR_USAGE_KEY) {
+          var lu = tutorParse(lv);
+          var cu = tutorParse(c.v === null || c.v === undefined ? '' : String(c.v));
+          if (lu && cu && lu.d === cu.d) {
+            var keepBig = JSON.stringify(lu.n >= cu.n ? lu : cu);
+            if (keepBig !== lv) { store.set(k, keepBig); changed++; }
+            syncState.idx[k] = { t: Math.max(ct, lt) };
+            return;
+          }
+          if (lu && cu) {
+            var keepNew = JSON.stringify(lu.d > cu.d ? lu : cu);
+            if (keepNew !== lv) { store.set(k, keepNew); changed++; }
+            syncState.idx[k] = { t: Math.max(ct, lt) };
+            return;
+          }
+          if (cu && !lu) { store.set(k, JSON.stringify(cu)); changed++; syncState.idx[k] = { t: ct }; return; }
+          if (lu && !cu) { syncState.idx[k] = { t: lt }; return; }
+        }
         if (c.v === null || c.v === undefined) {
           if (lv !== null && ct >= lt) { store.del(k); changed++; }
           if (lv === null || ct >= lt) syncState.idx[k] = { t: Math.max(ct, lt), d: 1 };
@@ -624,6 +685,201 @@
   window.addEventListener('online', function () { syncKick(); });
 
   function roleKey() { return P + 'logged_in_role'; }
+
+  /* ---------------- 🤖 영어 튜터: 창 · 대화 · 하루 20회 ---------------- */
+  function tutorStepName(l, step) {
+    var qs = quizStepIndex(l);
+    if (step === 0) return '오늘의 이야기';
+    if (step === 1) return '오늘의 단어';
+    if (step === 2) return '단어시험';
+    if (step < qs) return practiceTitle(l) || '연습 문제';
+    return '퀴즈로 확인하기';
+  }
+  // 지금 보고 있는 화면을 서버에 짧게 알려 준다 (영어 학습 맥락만)
+  function tutorContext() {
+    var parts = [];
+    if (state.route === 'lecture' && state.lec) {
+      var l = state.lec.lesson;
+      parts.push(l.weekId + '주차 ' + l.no + '강 "' + l.title + '" 학습 중');
+      parts.push('지금 단계: ' + tutorStepName(l, state.lec.step));
+      var ws = deckWords(l).slice(0, 3).map(function (w) { return w.en + '(' + (w.kr || '') + ')'; });
+      if (ws.length) parts.push('오늘의 단어: ' + ws.join(', '));
+    } else {
+      var n = nextLesson();
+      if (n) parts.push('다음 학습: ' + n.weekId + '주차 ' + n.no + '강 "' + n.title + '"');
+      else parts.push('40강을 모두 마친 상태');
+    }
+    return parts.join(' · ').slice(0, 300);
+  }
+  function tutorBubbleHTML(m) {
+    if (m.typing) {
+      return '<div class="tmsg bot typing"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>';
+    }
+    var me = m.who === 'me';
+    return '<div class="tmsg ' + (me ? 'me' : 'bot') + '">' +
+      (me ? '' : '<span class="tm-ic">🤖</span>') +
+      '<div class="tm-b">' + esc(m.text).replace(/\r?\n/g, '<br>') + '</div></div>';
+  }
+  function tutorSheetHTML() {
+    var chips = TUTOR_CHIPS.map(function (q) {
+      return '<button class="tchip" data-act="tutor-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>';
+    }).join('');
+    return '<div class="sheet-grip"></div>' +
+      '<div class="tutor-head">' +
+      '<span class="th-bot">🤖</span>' +
+      '<div class="th-txt"><div class="th-t">영어 튜터</div>' +
+      '<div class="th-s">영어 단어·문법·강의 내용만 물어볼 수 있어요!</div></div>' +
+      '<button class="th-x" data-act="tutor-close" aria-label="튜터 닫기">' + I.x + '</button>' +
+      '</div>' +
+      '<div class="tutor-quota" id="tutorQuota"></div>' +
+      '<div class="tutor-msgs" id="tutorMsgs"></div>' +
+      '<div class="tutor-chips" id="tutorChips">' + chips + '</div>' +
+      '<div class="tutor-input">' +
+      '<input id="tutorInput" type="text" autocomplete="off" enterkeyhint="send" maxlength="' + TUTOR_MAX_Q + '" placeholder="영어에 대해 궁금한 것을 물어봐!">' +
+      '<button class="tutor-send" id="tutorSend" data-act="tutor-send">보내기</button>' +
+      '</div>';
+  }
+  function tutorPaint() {
+    var box = document.getElementById('tutorMsgs');
+    if (box) box.innerHTML = tutorState.msgs.map(tutorBubbleHTML).join('');
+    var out = tutorLeft() <= 0;
+    var q = document.getElementById('tutorQuota');
+    if (q) {
+      q.textContent = out ? '오늘 질문을 모두 썼어요 · 내일 다시 만나요 😊' : tutorCountText();
+      q.classList.toggle('out', out);
+    }
+    var inp = document.getElementById('tutorInput');
+    if (inp) {
+      inp.disabled = out || tutorState.busy;
+      inp.placeholder = out ? '내일 다시 만나요 😊' : (tutorState.busy ? '튜터가 답을 쓰고 있어요…' : '영어에 대해 궁금한 것을 물어봐!');
+    }
+    var send = document.getElementById('tutorSend');
+    if (send) {
+      send.disabled = out || tutorState.busy;
+      send.textContent = tutorState.busy ? '…' : '보내기';
+    }
+    tutorRefreshEntry();
+  }
+  function tutorScrollEnd() {
+    setTimeout(function () {
+      var box = document.getElementById('tutorMsgs');
+      if (box) box.scrollTop = box.scrollHeight;
+    }, 20);
+  }
+  // 시트 뒤의 홈 카드에 남은 횟수를 다시 쓴다 (전체 다시 그리지 않아 스크롤이 튀지 않게)
+  function tutorRefreshEntry() {
+    var c = document.querySelector('.tutor-card .tc-cnt');
+    if (c) c.textContent = tutorLeft() > 0 ? '오늘 ' + tutorLeft() + '회' : '내일 또';
+  }
+  function openTutorSheet() {
+    if (state.role !== 'student') return;
+    if (!tutorState.msgs.length) tutorState.msgs.push({ who: 'bot', text: TUTOR_GREETING });
+    var root = document.getElementById('sheet-root');
+    if (!root) return;
+    root.innerHTML = '<div class="sheet-backdrop"><div class="sheet tutor-sheet" role="dialog" aria-label="영어 튜터">' + tutorSheetHTML() + '</div></div>';
+    tutorPaint();
+    tutorScrollEnd();
+    if (tutorLeft() > 0) {
+      var inp = document.getElementById('tutorInput');
+      if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+    }
+  }
+  function closeTutorSheet() {
+    closeSheet();
+    tutorRefreshEntry();
+    tutorState.dirty = false;
+  }
+  // 시트는 살아 있는 채로 대화만 갱신한다
+  function tutorLock() {
+    tutorState.busy = false;
+    tutorState.msgs = tutorState.msgs.filter(function (m) { return !m.typing; });
+    if (tutorLeft() > 0) tutorSetUsage(TUTOR_LIMIT);   // 서버가 한도라고 했다면 오늘은 닫는다
+    var last = tutorState.msgs[tutorState.msgs.length - 1];
+    if (!last || last.text !== TUTOR_LIMIT_MSG) tutorState.msgs.push({ who: 'bot', text: TUTOR_LIMIT_MSG });
+    tutorPaint();
+    tutorScrollEnd();
+  }
+  function tutorAsk(q) {
+    if (typeof window.fetch !== 'function') return Promise.reject(new Error('no-fetch'));
+    var payload = {
+      question: q,
+      lessonContext: tutorContext(),
+      familyKey: syncState.key || SYNC_DEFAULT_KEY
+    };
+    var opts = {
+      method: 'POST',
+      headers: {
+        'apikey': SYNC_API_KEY,
+        'Authorization': 'Bearer ' + SYNC_API_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    };
+    var timer = null;
+    try {
+      if (window.AbortController) {
+        var ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, TUTOR_TIMEOUT);
+      }
+    } catch (e) {}
+    var p;
+    try { p = window.fetch(TUTOR_FN_URL, opts); } catch (e) { if (timer) clearTimeout(timer); return Promise.reject(e); }
+    return p.then(function (res) {
+      return res.text().then(function (txt) {
+        if (timer) clearTimeout(timer);
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+        return { status: res.status, ok: res.ok, data: data };
+      });
+    }, function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+  function tutorReceive(r) {
+    tutorState.busy = false;
+    tutorState.msgs = tutorState.msgs.filter(function (m) { return !m.typing; });
+    var d = r && r.data;
+    // 하루 한도 (서버 429 또는 { error: 'rate_limit' } / { limitReached: true })
+    if (r && (r.status === 429 || (d && (d.limitReached || d.error === 'rate_limit')))) { tutorLock(); return; }
+    // 아직 배포 전(404)이거나 네트워크가 막힌 화면(미니앱) — 오류가 아니라 준비 중 안내
+    var offline = !r || r.status === 0 || r.status === 404 ||
+      (d && (d.error === 'not_found' || d.code === 'NOT_FOUND' || d.error === 'server_config'));
+    if (offline) {
+      tutorState.msgs.push({ who: 'bot', text: TUTOR_OFFLINE_MSG });
+    } else if (r.ok && d && typeof d.reply === 'string' && d.reply) {
+      tutorState.msgs.push({ who: 'bot', text: d.reply });
+      // 서버가 센 횟수를 그대로 받아 간다 (없으면 이 기기에서 +1)
+      var cur = tutorUsage().n;
+      var u = d.usage;
+      tutorSetUsage(u && typeof u.count === 'number' ? Math.max(cur + 1, u.count) : cur + 1);
+      if (tutorLeft() <= 0) { tutorPaint(); tutorScrollEnd(); setTimeout(tutorLock, 260); return; }
+    } else if (d && typeof d.reply === 'string' && d.reply) {
+      tutorState.msgs.push({ who: 'bot', text: d.reply });
+    } else {
+      tutorState.msgs.push({ who: 'bot', text: TUTOR_ERROR_MSG });
+    }
+    tutorPaint();
+    tutorScrollEnd();
+  }
+  function tutorSend(text) {
+    if (tutorState.busy) return;
+    var inp = document.getElementById('tutorInput');
+    var q = String(text === undefined || text === null ? (inp ? inp.value : '') : text).replace(/\s+/g, ' ').trim();
+    if (!q) return;
+    if (tutorLeft() <= 0) { tutorLock(); return; }
+    if (q.length > TUTOR_MAX_Q) q = q.slice(0, TUTOR_MAX_Q);
+    if (inp) inp.value = '';
+    var chips = document.getElementById('tutorChips');
+    if (chips) chips.style.display = 'none';
+    tutorState.msgs.push({ who: 'me', text: q });
+    tutorState.busy = true;
+    tutorState.msgs.push({ who: 'bot', typing: true });
+    tutorPaint();
+    tutorScrollEnd();
+    tutorAsk(q).then(tutorReceive, function () { tutorReceive({ status: 0, ok: false, data: null }); });
+  }
 
   /* ---------------- routing ---------------- */
   function setRoute(route, params) {
@@ -1446,6 +1702,14 @@
     }
     h += '</div>';
 
+    if (state.role !== 'guardian') {
+      h += '<button class="tutor-card" data-act="tutor-open">' +
+        '<span class="tc-ic">🤖</span>' +
+        '<span class="tc-tx"><span class="tc-t" style="display:block">영어 질문하기</span>' +
+        '<span class="tc-s" style="display:block">단어·문법·발음, 튜터에게 물어봐!</span></span>' +
+        '<span class="tc-cnt">' + (tutorLeft() > 0 ? '오늘 ' + tutorLeft() + '회' : '내일 또') + '</span></button>';
+    }
+
     h += '<div class="quick-grid">' +
       '<button class="quick-card" data-act="quick" data-q="lectures"><span class="q-icon">' + I.list + '</span><span class="q-text"><span class="t" style="display:block">강의 목록</span><span class="s" style="display:block">전체 40강</span></span></button>' +
       '<button class="quick-card" data-act="quick" data-q="wrong"><span class="q-icon">' + I.note + '</span><span class="q-text"><span class="t" style="display:block">오답 노트</span><span class="s" style="display:block">복습하기</span></span>' + (wc > 0 ? '<span class="q-badge">' + wc + '</span>' : '') + '</button>' +
@@ -1960,6 +2224,7 @@
       '<div class="lec-header">' +
       '<button class="icon-btn" data-act="lecture-close" aria-label="닫기">' + I.x + '</button>' +
       '<div class="lec-title"><div class="w">' + l.weekId + '주차 ' + l.no + '강</div><div class="t">' + l.title + '</div></div>' +
+      '<button class="icon-btn tutor-btn" data-act="tutor-open" aria-label="영어 질문">🤖</button>' +
       '<button class="icon-btn" data-act="lecture-menu" aria-label="메뉴">' + I.menu + '</button>' +
       '</div>' +
       stepsBarHTML(lec.step, practiceCount(l)) +
@@ -2448,7 +2713,10 @@
   /* ================= events ================= */
   document.addEventListener('click', function (e) {
     // close sheet when tapping the backdrop only
-    if (e.target && e.target.classList && e.target.classList.contains('sheet-backdrop')) { closeSheet(); return; }
+    if (e.target && e.target.classList && e.target.classList.contains('sheet-backdrop')) {
+      if (document.getElementById('tutorMsgs')) closeTutorSheet(); else closeSheet();
+      return;
+    }
     var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
     if (!el) return;
     var act = el.getAttribute('data-act');
@@ -2457,6 +2725,10 @@
     switch (act) {
       case 'login-student': loginAs('student'); break;
       case 'login-guardian': loginAs('guardian'); break;
+      case 'tutor-open': openTutorSheet(); break;
+      case 'tutor-send': tutorSend(); break;
+      case 'tutor-chip': tutorSend(el.getAttribute('data-q')); break;
+      case 'tutor-close': closeTutorSheet(); break;
       case 'sync-open': openSyncSheet(); break;
       case 'sync-connect': {
         var syncInp = document.getElementById('syncCode');
@@ -2764,6 +3036,10 @@
     } else if (e.target.id === 'syncCode') {
       var sbtn = document.querySelector('[data-act="sync-connect"]');
       if (sbtn) sbtn.click();
+    } else if (e.target.id === 'tutorInput') {
+      e.preventDefault();
+      var tbtn = document.querySelector('[data-act="tutor-send"]');
+      if (tbtn) tbtn.click();
     }
   });
 
