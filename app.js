@@ -21,8 +21,8 @@
   /* ---------------- storage ---------------- */
   var store = {
     get: function (k, def) { try { var v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } },
-    set: function (k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} },
-    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    set: function (k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} syncTouch(k, false); },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} syncTouch(k, true); },
     keys: function (prefix) {
       var out = [];
       try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) {}
@@ -241,6 +241,7 @@
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 5 6v5.4c0 4.2 2.8 7.6 7 9.4 4.2-1.8 7-5.2 7-9.4V6l-7-2.8z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg>',
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.3 7V4.8h5.4V7"/><path d="M6.5 7l.9 12.2h9.2L17.5 7"/><path d="M10.2 11v4.5M13.8 11v4.5"/></svg>',
     logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10"/><path d="M9.5 12h10.5M16 7.8l4.2 4.2L16 16.2"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 18.3h9.7a3.8 3.8 0 0 0 .3-7.6 5.6 5.6 0 0 0-10.7-1.1A3.6 3.6 0 0 0 7.4 18.3z"/></svg>',
     compass: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 7.5v4M32 52.5v4M7.5 32h4M52.5 32h4M14.7 14.7l2.8 2.8M46.5 46.5l2.8 2.8M49.3 14.7l-2.8 2.8M17.5 46.5l-2.8 2.8"/><path d="M22.5 41.5l7.2-16.6 16.6-7.2-7.2 16.6-16.6 7.2z" fill="currentColor" fill-opacity=".14"/><path d="M29.7 24.9l9.4 9.4"/><path d="M22.5 41.5l4.4-4.4M37.3 26.9l4.4-4.4"/></svg>'
   };
 
@@ -260,6 +261,367 @@
   };
   var navStack = [];
   var toastTimer = null;
+
+  /* ================= ☁️ 가족 진도 연동 (Supabase) ================= */
+  var SYNC_URL = 'https://bjmysmhlddbykcxntgfa.supabase.co';
+  var SYNC_API_KEY = 'sb_publishable_P6lpue29XGT6hrsu2elDsA_OGwzkMLk';
+  var SYNC_DEFAULT_KEY = 'YANGFAM';
+  var SYNC_CFG_KEY = P + 'family_key';        // 기기 로컬: 가족 코드
+  var SYNC_META_KEY = P + 'family_meta';      // 기기 로컬: 키별 수정 시각·마지막 동기화 상태
+  var SYNC_OFF_KEY = P + 'family_disabled';   // 기기 로컬: 사용자가 직접 '연동 해제'했는지
+  var SYNC_PUSH_DELAY = 1300;
+  var SYNC_TIMEOUT = 9000;
+
+  var syncState = {
+    key: '', idx: {}, at: 0, err: '', disabled: false, auto: false,
+    job: null, pushTimer: null, applying: false
+  };
+
+  // 진도로 취급해 클라우드에 올릴 키인지 (학생/보호자 모드·가족 코드 설정은 기기 로컬 전용)
+  function syncIsSynced(k) {
+    if (!k || k.indexOf(P) !== 0) return false;
+    if (k === roleKey()) return false;
+    if (k.indexOf(P + 'family_') === 0) return false;
+    return true;
+  }
+  function syncCode(raw) {
+    return String(raw === null || raw === undefined ? '' : raw).replace(/\s+/g, '').toUpperCase();
+  }
+  function syncLoad() {
+    var stored = store.get(SYNC_CFG_KEY, null);
+    var off = !!store.get(SYNC_OFF_KEY, '');
+    syncState.disabled = off;
+    syncState.auto = false;
+    if (stored) syncState.key = syncCode(stored);
+    else if (!off) { syncState.key = SYNC_DEFAULT_KEY; syncState.auto = true; }
+    else syncState.key = '';
+    var m = null;
+    try { m = JSON.parse(store.get(SYNC_META_KEY, 'null')); } catch (e) { m = null; }
+    m = (m && typeof m === 'object') ? m : {};
+    syncState.idx = (m.idx && typeof m.idx === 'object') ? m.idx : {};
+    syncState.at = Number(m.at) || 0;
+    syncState.err = m.err ? String(m.err) : '';
+  }
+  function syncSaveMeta() {
+    store.set(SYNC_META_KEY, JSON.stringify({ idx: syncState.idx, at: syncState.at, err: syncState.err }));
+  }
+  // 앱이 진도를 바꿀 때마다 그 키의 수정 시각을 남긴다 (병합 기준)
+  function syncTouch(k, deleted) {
+    if (!syncState.key || syncState.applying || !syncIsSynced(k)) return;
+    syncState.idx[k] = { t: Date.now(), d: deleted ? 1 : 0 };
+    syncSaveMeta();
+    syncSchedule();
+  }
+  function syncEnv() {
+    var keys = {};
+    store.keys(P).forEach(function (k) {
+      if (!syncIsSynced(k)) return;
+      var e = syncState.idx[k] || {};
+      keys[k] = { v: store.get(k, null), t: Number(e.t) || 0 };
+    });
+    Object.keys(syncState.idx).forEach(function (k) {
+      if (!syncIsSynced(k) || keys[k]) return;
+      var e = syncState.idx[k] || {};
+      if (!e.d) return;
+      keys[k] = { v: null, t: Number(e.t) || 0 };   // 지운 항목이 되살아나지 않게 흔적을 남긴다
+    });
+    return { app: 'eaw', v: 1, at: Date.now(), keys: keys };
+  }
+  // 서버 응답 → { key: {v, t} }. jsonb 그대로, [{data:…}], 평평한 맵까지 모두 받아들인다
+  function syncEnvFrom(body) {
+    var c = body;
+    if (Array.isArray(c)) c = c.length ? c[0] : null;
+    else if (c && typeof c === 'object' && 'data' in c && c.data !== undefined) c = c.data;
+    if (typeof c === 'string') { try { c = JSON.parse(c); } catch (e) { return null; } }
+    if (c && typeof c === 'object' && c.p_data !== undefined) c = c.p_data;
+    if (typeof c === 'string') { try { c = JSON.parse(c); } catch (e) { return null; } }
+    if (!c || typeof c !== 'object') return null;
+    var src = (c.keys && typeof c.keys === 'object') ? c.keys : null;
+    var out = {}, any = false;
+    if (src) {
+      Object.keys(src).forEach(function (k) {
+        if (!syncIsSynced(k)) return;
+        var e = src[k];
+        if (e && typeof e === 'object') {
+          out[k] = { v: (e.v === null || e.v === undefined) ? null : String(e.v), t: Number(e.t) || 0 };
+        } else {
+          out[k] = { v: (e === null || e === undefined) ? null : String(e), t: 0 };
+        }
+        any = true;
+      });
+    } else {
+      Object.keys(c).forEach(function (k) {
+        if (!syncIsSynced(k)) return;
+        var v = c[k];
+        out[k] = { v: (v === null || v === undefined) ? null : String(v), t: 0 };
+        any = true;
+      });
+    }
+    if (!any) return null;
+    return { app: 'eaw', v: 1, at: Number(c.at) || 0, keys: out };
+  }
+  function syncEnvSame(a, b) {
+    if (!a || !b || !a.keys || !b.keys) return false;
+    var ka = Object.keys(a.keys), kb = Object.keys(b.keys);
+    if (ka.length !== kb.length) return false;
+    for (var i = 0; i < ka.length; i++) {
+      var x = a.keys[ka[i]], y = b.keys[ka[i]];
+      if (!y) return false;
+      if ((x.v === null ? null : String(x.v)) !== (y.v === null ? null : String(y.v))) return false;
+      if ((Number(x.t) || 0) !== (Number(y.t) || 0)) return false;
+    }
+    return true;
+  }
+  // 클라우드 → 로컬 병합. 키마다 더 최근에 바뀐 쪽을 남긴다. 바뀐 로컬 키 수를 돌려준다
+  function syncMerge(cloud) {
+    if (!cloud || !cloud.keys) return 0;
+    var changed = 0;
+    syncState.applying = true;
+    try {
+      Object.keys(cloud.keys).forEach(function (k) {
+        if (!syncIsSynced(k)) return;
+        var c = cloud.keys[k];
+        if (!c) return;
+        var ct = Number(c.t) || 0;
+        var entry = syncState.idx[k];
+        var lt = entry ? (Number(entry.t) || 0) : 0;
+        var lv = store.get(k, null);
+        if (c.v === null || c.v === undefined) {
+          if (lv !== null && ct >= lt) { store.del(k); changed++; }
+          if (lv === null || ct >= lt) syncState.idx[k] = { t: Math.max(ct, lt), d: 1 };
+          return;
+        }
+        var sv = String(c.v);
+        if (lv === null) {
+          if (entry && entry.d && lt > ct) return;   // 이 기기에서 더 최근에 지운 항목
+          store.set(k, sv); changed++;
+        } else if (ct > lt && lv !== sv) {
+          store.set(k, sv); changed++;
+        }
+        if (ct >= lt) syncState.idx[k] = { t: ct };
+      });
+    } finally {
+      syncState.applying = false;
+    }
+    syncSaveMeta();
+    return changed;
+  }
+  function syncErrText(e) {
+    var s = String((e && e.message) || e || 'error');
+    return s.slice(0, 80);
+  }
+  function syncRpc(name, payload) {
+    if (typeof window.fetch !== 'function') return Promise.reject(new Error('no-fetch'));
+    var opts = {
+      method: 'POST',
+      headers: {
+        'apikey': SYNC_API_KEY,
+        'Authorization': 'Bearer ' + SYNC_API_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    };
+    var timer = null;
+    try {
+      if (window.AbortController) {
+        var ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, SYNC_TIMEOUT);
+      }
+    } catch (e) {}
+    var p;
+    try {
+      p = window.fetch(SYNC_URL + '/rest/v1/rpc/' + name, opts);
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+      return Promise.reject(e);
+    }
+    return p.then(function (res) {
+      return res.text().then(function (txt) {
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error('http ' + res.status + ' ' + String(txt || '').slice(0, 100));
+        if (!txt) return null;
+        try { return JSON.parse(txt); } catch (e) { return null; }
+      });
+    }, function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+  // 한 번의 동기화 = 읽기 → 병합 → (로컬이 더 최신일 때만) 저장. 빈 로컬이 클라우드를 덮어쓰지 않는다
+  function syncNow() {
+    if (!syncState.key) return Promise.resolve(null);
+    if (syncState.job) return syncState.job;
+    var key = syncState.key;
+    var job = syncRpc('get_eaw_progress', { p_key: key }).then(function (body) {
+      var cloud = syncEnvFrom(body);
+      var changed = cloud ? syncMerge(cloud) : 0;
+      var env = syncEnv();
+      var n = Object.keys(env.keys).length;
+      var same = syncEnvSame(env, cloud);
+      syncState.at = Date.now();
+      syncState.err = '';
+      syncSaveMeta();
+      if ((!n && !cloud) || same) return { changed: changed, pushed: false, error: '' };
+      return syncRpc('save_eaw_progress', { p_key: key, p_data: env }).then(function () {
+        syncState.at = Date.now(); syncState.err = ''; syncSaveMeta();
+        return { changed: changed, pushed: true, error: '' };
+      }, function (e) {
+        syncState.err = syncErrText(e); syncSaveMeta();
+        return { changed: changed, pushed: false, error: syncState.err };
+      });
+    }, function (e) {
+      syncState.err = syncErrText(e); syncSaveMeta();
+      return { changed: 0, pushed: false, error: syncState.err };
+    });
+    syncState.job = job.then(function (r) { syncState.job = null; return r; }, function (e) {
+      syncState.job = null;
+      return { changed: 0, pushed: false, error: syncErrText(e) };
+    });
+    return syncState.job;
+  }
+  function syncSchedule() {
+    if (!syncState.key) return;
+    if (syncState.pushTimer) clearTimeout(syncState.pushTimer);
+    syncState.pushTimer = setTimeout(function () {
+      syncState.pushTimer = null;
+      syncNow();
+    }, SYNC_PUSH_DELAY);
+  }
+  function syncRender() {
+    if (state.route === 'lecture') return;   // 학습 중 화면은 건드리지 않는다
+    try { render(); } catch (e) {}
+  }
+  function syncKick() {
+    if (!syncState.key) return Promise.resolve(null);
+    return syncNow().then(function (r) {
+      if (r && r.changed > 0) syncRender();
+      return r;
+    });
+  }
+  function syncConnect(raw) {
+    var code = syncCode(raw);
+    if (code.length < 4 || code.length > 24 || !/^[A-Z0-9]+$/.test(code)) {
+      toast('가족 코드는 영문·숫자 4자리 이상으로 정해 주세요.');
+      return;
+    }
+    var changed = code !== syncState.key;
+    syncState.key = code;
+    syncState.disabled = false;
+    store.set(SYNC_CFG_KEY, code);
+    store.del(SYNC_OFF_KEY);
+    closeSheet();
+    if (changed) { syncState.at = 0; syncState.err = ''; syncSaveMeta(); }
+    toast('☁️ 가족 진도를 확인하는 중…');
+    syncNow().then(function (r) {
+      if (!r || r.error) toast('지금은 연결이 안 돼요. 기기에 저장해 두고 다시 시도할게요.');
+      else if (r.changed > 0) toast('가족 진도를 불러왔어요');
+      else if (r.pushed) toast('이 기기의 진도를 가족 코드에 올렸어요');
+      else toast('가족 진도와 맞췄어요');
+      syncRender();
+    });
+  }
+  function syncDisconnect() {
+    syncState.key = '';
+    syncState.at = 0;
+    syncState.err = '';
+    syncState.disabled = true;
+    syncState.auto = false;
+    if (syncState.pushTimer) { clearTimeout(syncState.pushTimer); syncState.pushTimer = null; }
+    store.del(SYNC_CFG_KEY);
+    store.set(SYNC_OFF_KEY, '1');
+    syncSaveMeta();
+    closeSheet();
+    syncRender();
+    toast('연동을 해제했어요. 기록은 이 기기에 그대로 있어요.');
+  }
+  function syncNowManual() {
+    if (!syncState.key) { openSyncSheet(); return; }
+    toast('☁️ 가족 진도를 확인하는 중…');
+    syncNow().then(function (r) {
+      if (!r || r.error) toast('연결이 안 돼요. 이 기기 기록은 그대로예요.');
+      else if (r.changed > 0) toast('최신 진도로 맞췄어요');
+      else if (r.pushed) toast('이 기기의 진도를 올렸어요');
+      else toast('이미 최신이에요');
+      if (document.getElementById('syncCode')) openSyncSheet();
+      syncRender();
+    });
+  }
+  function syncLabel() {
+    if (!syncState.key) return '연동 안 됨';
+    if (syncState.err) return '오프라인';
+    if (!syncState.at) return '연결 대기';
+    return '연동됨';
+  }
+  function syncTimeText() {
+    if (!syncState.at) return '';
+    var d = new Date(syncState.at), n = new Date();
+    var hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    if (d.toDateString() === n.toDateString()) return hm;
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hm;
+  }
+  function syncChipHTML() {
+    var on = !!syncState.key;
+    var cls = 'sync-chip' + (on ? ' on' : '') + (syncState.err ? ' warn' : '');
+    var label = !on ? '가족 연동' : (syncState.err ? '오프라인' : (syncState.at ? '연동됨' : '연결 중'));
+    return '<button class="' + cls + '" data-act="sync-open" aria-label="가족 진도 연동">' + I.cloud + '<span>' + label + '</span></button>';
+  }
+  function syncCardHTML() {
+    var on = !!syncState.key;
+    var bcls = 'sc-badge' + (on && !syncState.err ? ' on' : '') + (syncState.err ? ' warn' : '');
+    var sub = on
+      ? '가족 코드 <b>' + esc(syncState.key) + '</b> · ' + (syncState.at ? '마지막 동기화 ' + syncTimeText() : '연결 대기 중')
+      : '가족 코드를 넣으면 다른 기기에서도 같은 진도를 볼 수 있어요.';
+    return '<div class="sync-card">' +
+      '<div class="sc-row"><span class="sc-ic">' + I.cloud + '</span><span class="sc-t">가족 진도 연동</span><span class="' + bcls + '">' + syncLabel() + '</span></div>' +
+      '<p class="sc-sub">' + sub + '</p>' +
+      '<p class="sc-sub">' + (on ? '같은 코드를 넣은 기기끼리 학습 진도·점수·오답이 저절로 맞춰져요.' : '') + '</p>' +
+      '<div class="sc-btns">' +
+      (on ? '<button class="sc-btn" data-act="sync-now">새로고침</button>' : '') +
+      '<button class="sc-btn" data-act="sync-open">' + (on ? '코드 관리' : '연동하기') + '</button>' +
+      '</div></div>';
+  }
+  function openSyncSheet() {
+    var on = !!syncState.key;
+    var status = '';
+    if (on) {
+      status = '<div class="sync-state-card">' +
+        '<div class="sl">가족 코드</div><div class="sv" style="letter-spacing:.08em">' + esc(syncState.key) + '</div>' +
+        '<div class="sl" style="margin-top:8px">상태</div><div class="sv">' + syncLabel() + (syncState.at ? ' · 마지막 동기화 ' + syncTimeText() : '') + '</div>' +
+        '</div>';
+    }
+    openSheet(
+      sheetHead('☁️ 가족 진도 연동', '같은 가족 코드를 넣은 기기끼리 학습 진도·점수·오답이 저절로 맞춰져요.') +
+      status +
+      '<div class="sync-field"><label for="syncCode">가족 코드</label>' +
+      '<input id="syncCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="예: YANGFAM" value="' + esc(syncState.key) + '"></div>' +
+      '<div class="sheet-actions" style="flex-direction:column">' +
+      '<button class="btn primary" data-act="sync-connect">' + (on ? '이 코드로 연동하기' : '연동하기') + '</button>' +
+      (on ? '<button class="btn outline" data-act="sync-now">지금 새로고침</button>' : '') +
+      (on ? '<button class="btn" style="background:var(--red-bg);color:#B33A3A" data-act="sync-off">연동 해제</button>' : '') +
+      '<button class="btn outline" data-act="sheet-close">닫기</button>' +
+      '</div>' +
+      '<p class="sync-help">처음 여는 기기에는 가족 코드 <b>' + SYNC_DEFAULT_KEY + '</b>이 자동으로 들어 있어요. 다른 코드로 바꾸거나 연동을 끌 수 있어요. 가족 코드는 이 기기에만 저장돼요.<br>인터넷이 막힌 화면(피클 미니앱)에서는 연동이 안 될 수 있고, 브라우저로 연 웹앱에서는 그대로 동작해요.</p>'
+    );
+  }
+  function openSyncOffSheet() {
+    openSheet(sheetHead('연동을 해제할까요?', '이 기기의 학습 기록은 그대로 남아요. 다른 기기와 자동으로 맞추는 것만 멈춰요.') +
+      '<div class="sheet-actions"><button class="btn outline" data-act="sheet-close">취소</button>' +
+      '<button class="btn" style="background:var(--red);color:#fff" data-act="sync-off-confirm">해제</button></div>');
+  }
+  function syncBoot() {
+    if (!syncState.key) return;
+    setTimeout(function () { syncKick(); }, 500);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!syncState.key) return;
+    if (document.hidden) {
+      if (syncState.pushTimer) { clearTimeout(syncState.pushTimer); syncState.pushTimer = null; syncNow(); }
+      return;
+    }
+    syncKick();
+  });
+  window.addEventListener('online', function () { syncKick(); });
 
   function roleKey() { return P + 'logged_in_role'; }
 
@@ -630,6 +992,7 @@
     if (role === 'guardian') { setRoute('report'); }
     else { state.tab = 'home'; setRoute('home'); }
     render();
+    syncKick();
   }
   function openSignupSheet() {
     openSheet(
@@ -1044,6 +1407,7 @@
       '<button class="btn pill student" data-act="login-student">' + I.user + '<span>학생 로그인</span><span class="arrow">→</span></button>' +
       '<button class="btn pill guardian" data-act="login-guardian">' + I.users + '<span>보호자 로그인</span></button>' +
       '<button class="link-btn" data-act="open-signup">계정이 없나요?</button>' +
+      '<button class="link-btn sync-link" data-act="sync-open">' + I.cloud + ' 가족 진도 연동' + (syncState.key ? ' · ' + esc(syncState.key) : '') + '</button>' +
       '</div>' +
       '</div>';
   }
@@ -1054,7 +1418,8 @@
     var wc = wrongCount();
     var h = '<div class="screen home-screen anim-in">' +
       '<div class="home-header"><div class="brand">English Adventure World</div>' +
-      '<button class="icon-btn" data-act="open-notices" aria-label="알림">' + I.bell + '</button></div>' +
+      '<div class="hh-actions">' + syncChipHTML() +
+      '<button class="icon-btn" data-act="open-notices" aria-label="알림">' + I.bell + '</button></div></div>' +
       '<div class="home-greeting"><h1>오늘도<br>영어 탐험을 시작해요! <span class="wave">👋</span></h1></div>' +
       '<div class="level-card">' +
       '<div class="hex-thumb"><img src="assets/img/login-hero.jpg" alt=""></div>' +
@@ -1890,12 +2255,14 @@
     if (guardian) {
       return '<div class="screen anim-in" style="background:linear-gradient(180deg,#E9F0FB 0%,var(--bg) 26%)">' +
         '<div class="home-header" style="padding-left:20px"><div class="brand">English Adventure World</div>' +
-        '<button class="icon-btn" data-act="logout" aria-label="로그아웃" style="width:auto;padding:0 10px;border-radius:14px;font-size:13px;font-weight:700;gap:4px;display:inline-flex;align-items:center">' + I.logout + ' 로그아웃</button></div>' +
+        '<div class="hh-actions">' + syncChipHTML() +
+        '<button class="icon-btn" data-act="logout" aria-label="로그아웃" style="width:auto;padding:0 10px;border-radius:14px;font-size:13px;font-weight:700;gap:4px;display:inline-flex;align-items:center">' + I.logout + ' 로그아웃</button></div></div>' +
         '<div class="pad" style="padding-top:8px"><span class="guardian-chip">' + I.shield + ' 보호자 모드</span>' +
         '<h1 class="page-title" style="font-size:25px;margin-top:10px">학습 리포트</h1>' +
         '<p style="font-size:13.5px;color:var(--muted);font-weight:600;margin-top:6px">' + esc(getNickname()) + ' · 예비중1 · 중학교 영어 첫걸음</p></div>' +
         '<div class="page-pad" style="padding-top:14px">' + statsHTML() +
-        '<div class="guardian-note">' + I.shield + '&nbsp; 학습 기록은 이 기기의 미니앱에 저장돼요. 아이가 같은 기기에서 학습하면 이 화면에 바로 반영돼요.</div>' +
+        '<div class="guardian-note">' + I.shield + '&nbsp; ' + (syncState.key ? '같은 가족 코드를 넣은 기기끼리 학습 기록이 저절로 맞춰져요. 아이 기기에서 학습한 내용이 이 화면에도 나타나요.' : '학습 기록은 이 기기의 미니앱에 저장돼요. 아이가 같은 기기에서 학습하면 이 화면에 바로 반영돼요.') + '</div>' +
+        syncCardHTML() +
         '<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">' +
         '<button class="btn outline" data-act="switch-student">학생 화면으로 전환</button>' +
         '<button class="btn outline" data-act="logout">로그아웃</button>' +
@@ -1962,6 +2329,7 @@
     h += '</div>' +
       '<div class="menu-list">' +
       '<button class="menu-row" data-act="edit-name"><span class="mi">' + I.edit + '</span><span class="mt">내 이름 바꾸기<small>공부 기록에 표시되는 이름</small></span><span class="chev">' + I.chevR + '</span></button>' +
+      '<button class="menu-row" data-act="sync-open"><span class="mi">' + I.cloud + '</span><span class="mt">가족 진도 연동<small>' + (syncState.key ? esc(syncState.key) + ' · ' + syncLabel() : '다른 기기와 진도 맞추기') + '</small></span><span class="chev">' + I.chevR + '</span></button>' +
       '<button class="menu-row" data-act="quick" data-q="report"><span class="mi">' + I.chart + '</span><span class="mt">학습 리포트<small>나의 성장 확인</small></span><span class="chev">' + I.chevR + '</span></button>' +
       '<button class="menu-row" data-act="quick" data-q="wrong"><span class="mi">' + I.note + '</span><span class="mt">오답 노트<small>' + wrongCount() + '문제 복습하기</small></span><span class="chev">' + I.chevR + '</span></button>' +
       '<button class="menu-row" data-act="quick" data-q="badges"><span class="mi">' + I.medal + '</span><span class="mt">보상 &amp; 배지<small>획득한 보상</small></span><span class="chev">' + I.chevR + '</span></button>' +
@@ -1969,7 +2337,7 @@
       '<button class="menu-row danger" data-act="reset-data"><span class="mi">' + I.trash + '</span><span class="mt">학습 데이터 초기화<small>XP · 완료 강의 · 오답 노트 모두 지우기</small></span></button>' +
       '<button class="menu-row" data-act="logout"><span class="mi">' + I.logout + '</span><span class="mt">로그아웃</span></button>' +
       '</div>' +
-      '<div class="app-foot">English Adventure World<br>8주 40강 · 강의당 +100 XP · 500 XP마다 레벨 업<br>학습 기록은 이 미니앱(기기)에 저장돼요</div>' +
+      '<div class="app-foot">English Adventure World<br>8주 40강 · 강의당 +100 XP · 500 XP마다 레벨 업<br>학습 기록은 ' + (syncState.key ? '가족 코드(' + esc(syncState.key) + ')로 연동된 클라우드와 이 기기에 저장돼요' : '이 미니앱(기기)에 저장돼요') + '</div>' +
       '</div></div>';
     return h;
   }
@@ -2089,6 +2457,15 @@
     switch (act) {
       case 'login-student': loginAs('student'); break;
       case 'login-guardian': loginAs('guardian'); break;
+      case 'sync-open': openSyncSheet(); break;
+      case 'sync-connect': {
+        var syncInp = document.getElementById('syncCode');
+        syncConnect(syncInp ? syncInp.value : '');
+        break;
+      }
+      case 'sync-now': syncNowManual(); break;
+      case 'sync-off': openSyncOffSheet(); break;
+      case 'sync-off-confirm': closeSheet(); syncDisconnect(); break;
       case 'open-signup': openSignupSheet(); break;
       case 'signup-student': loginAs('student'); break;
       case 'signup-guardian': loginAs('guardian'); break;
@@ -2326,10 +2703,10 @@
       }
       case 'switch-guardian':
         state.role = 'guardian'; store.set(roleKey(), 'guardian'); navStack = []; closeSheet(); stopAudio();
-        setRoute('report'); render(); break;
+        setRoute('report'); render(); syncKick(); break;
       case 'switch-student':
         state.role = 'student'; store.set(roleKey(), 'student'); navStack = []; closeSheet();
-        switchTab('home'); break;
+        switchTab('home'); syncKick(); break;
       case 'logout': openLogoutSheet(); break;
       case 'confirm-logout':
         closeSheet(); stopAudio(); store.del(roleKey()); state.role = null; navStack = []; state.lec = null; state.quizInfo = null; state.doneInfo = null;
@@ -2378,11 +2755,15 @@
     }
   }, { passive: true });
 
-  // keyboard: Enter saves nickname
+  // keyboard: Enter saves nickname / submits family code
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && state.editingName && e.target && e.target.id === 'nickInput') {
+    if (e.key !== 'Enter' || !e.target || !e.target.id) return;
+    if (state.editingName && e.target.id === 'nickInput') {
       var btn = document.querySelector('[data-act="save-name"]');
       if (btn) btn.click();
+    } else if (e.target.id === 'syncCode') {
+      var sbtn = document.querySelector('[data-act="sync-connect"]');
+      if (sbtn) sbtn.click();
     }
   });
 
@@ -2392,6 +2773,7 @@
 
   /* ================= boot ================= */
   function boot() {
+    syncLoad();
     var role = store.get(roleKey(), '');
     if (role === 'student' || role === 'guardian') {
       state.role = role;
@@ -2406,6 +2788,7 @@
       setRoute('login');
     }
     render();
+    syncBoot();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
