@@ -24,3 +24,12 @@ GitHub Pages: <https://sunshinesoso.github.io/english-adventure-world/>
 | `en-audio.js` | 1주차 단어·예문 음성 데이터 |
 | `audio/` | 1주차 강의 음성(mp3) |
 | `assets/` | 이야기 삽화·단어 그림 |
+| `supabase/functions/english-tutor/` | 🤖 영어 전용 AI 튜터 Edge Function (영어 공부 질문만, 하루 20회, Gemini) — 웹 루트에는 배포하지 않음 |
+
+## 🤖 영어 튜터
+
+학생 홈의 **영어 질문하기** 카드와 강의 화면 오른쪽 위 🤖 버튼으로 엽니다.
+영어 단어·문법·발음·이 앱의 강의 내용만 물어볼 수 있고, 하루 20회까지입니다.
+답변은 Supabase Edge Function `english-tutor` 가 Gemini 로 만듭니다 — 배포 방법은
+`supabase/functions/english-tutor/README.md` 를 보세요. 함수가 아직 배포되지 않았거나
+네트워크가 막힌 화면(피클 미니앱)에서는 "AI 튜터 연결 준비 중이에요!" 안내만 나옵니다.
