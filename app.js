@@ -1895,11 +1895,15 @@
     });
     return h + '</div>';
   }
+  // 상단 일러스트: 웹앱에는 주차별 story-X-Y.png가 있고, 미니앱처럼 파일이 없으면 주차 썸네일로 대체한다.
+  function lessonImgHTML(l) {
+    var fb = 'assets/img/w' + (l.weekId || l.week || 1) + '.jpg';
+    return '<div class="story-img"><img src="' + l.img + '" alt="" onerror="this.onerror=null;this.src=&quot;' + fb + '&quot;"></div>';
+  }
   function storyStepHTML(l, lec) {
     var checks = allMiniChecks(l);
     var hasAudio = !!storyAudioSrc(lec);
-    var h = '<h3 class="h-step">1. 오늘의 이야기</h3>' +
-      '<div class="story-img"><img src="' + l.img + '" alt=""></div>';
+    var h = '<h3 class="h-step">1. 오늘의 이야기</h3>' + lessonImgHTML(l);
     if (l.story.sections && l.story.sections.length) {
       var base = 0;
       l.story.sections.forEach(function (sec) {
@@ -2405,7 +2409,7 @@
       '<div class="lec-body" style="padding-bottom:130px">' +
       '<h3 class="h-step">' + esc(l.title) + '</h3>' +
       '<p class="h-sub">선생님 설명을 다시 듣고, 핵심 요약을 확인한 뒤 도전해요.</p>' +
-      '<div class="story-img"><img src="' + l.img + '" alt=""></div>' +
+      lessonImgHTML(l) +
       '<div class="review-lines">' + l.story.lines.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
       (l.story.tip ? '<div class="story-tip"><span class="tip-ic">💡</span><span>' + l.story.tip + '</span></div>' : '') +
       '<div class="audio-card" style="margin-top:16px"><button class="audio-play" data-act="review-audio" aria-label="선생님 설명 듣기"><span class="i-play">' + I.play + '</span></button>' +
