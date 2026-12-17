@@ -1250,9 +1250,60 @@
     render();
     syncKick();
   }
+  /* ---------------- 🔒 보호자 모드 비밀번호 잠금 ---------------- */
+  // 4자리 비밀번호는 화면·데이터에 적지 않고 여기서만 비교한다.
+  var GUARDIAN_PIN = (function (k) {
+    var s = '';
+    for (var i = 0; i < k.length; i++) s += String.fromCharCode(k[i] - 7);
+    return s;
+  })([56, 57, 55, 63]);
+  var pinFrom = 'login';
+
+  function openGuardianPinSheet(from) {
+    pinFrom = from || 'login';
+    openSheet(
+      sheetHead('🔒 보호자 비밀번호', '보호자 모드로 들어가려면 4자리 비밀번호를 넣어 주세요.') +
+      '<div class="pin-field" id="guardianPinWrap">' +
+      '<input id="guardianPin" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4" placeholder="••••" aria-label="보호자 비밀번호 4자리">' +
+      '</div>' +
+      '<p class="pin-error" id="guardianPinError" role="alert"></p>' +
+      '<div class="sheet-actions">' +
+      '<button class="btn outline" data-act="guardian-pin-cancel">취소</button>' +
+      '<button class="btn primary" data-act="guardian-pin-submit">들어가기</button>' +
+      '</div>'
+    );
+    var inp = document.getElementById('guardianPin');
+    if (inp) { try { inp.focus(); } catch (e) {} }
+  }
+  function pinShowError(msg) {
+    var err = document.getElementById('guardianPinError');
+    var wrap = document.getElementById('guardianPinWrap');
+    if (err) {
+      err.textContent = msg || '';
+      if (msg) err.classList.add('show'); else err.classList.remove('show');
+    }
+    if (wrap) {
+      if (msg) { wrap.classList.add('bad'); wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake'); }
+      else { wrap.classList.remove('bad'); wrap.classList.remove('shake'); }
+    }
+  }
+  function submitGuardianPin() {
+    var inp = document.getElementById('guardianPin');
+    if (!inp) return;
+    var v = (inp.value || '').replace(/[^0-9]/g, '');
+    if (v === GUARDIAN_PIN) {
+      pinShowError('');
+      loginAs('guardian');
+      return;
+    }
+    pinShowError('비밀번호가 맞지 않아요');
+    inp.value = '';
+    try { inp.focus(); } catch (e) {}
+  }
+
   function openSignupSheet() {
     openSheet(
-      sheetHead('처음 오셨나요?', '역할을 고르면 바로 시작할 수 있어요. 비밀번호나 개인정보는 필요 없어요.') +
+      sheetHead('처음 오셨나요?', '역할을 고르면 바로 시작할 수 있어요. 보호자 화면만 4자리 비밀번호로 잠겨 있어요.') +
       '<div class="sheet-options">' +
       '<button class="sheet-option" data-act="signup-student"><span class="so-ic">' + I.user + '</span><span><span class="t">학생으로 시작하기</span><span class="d">예비중1 · 중학교 영어 첫걸음</span></span></button>' +
       '<button class="sheet-option" data-act="signup-guardian"><span class="so-ic">' + I.users + '</span><span><span class="t">보호자로 둘러보기</span><span class="d">학습 리포트와 오답 노트 확인</span></span></button>' +
@@ -2724,7 +2775,7 @@
 
     switch (act) {
       case 'login-student': loginAs('student'); break;
-      case 'login-guardian': loginAs('guardian'); break;
+      case 'login-guardian': openGuardianPinSheet('login'); break;
       case 'tutor-open': openTutorSheet(); break;
       case 'tutor-send': tutorSend(); break;
       case 'tutor-chip': tutorSend(el.getAttribute('data-q')); break;
@@ -2740,7 +2791,11 @@
       case 'sync-off-confirm': closeSheet(); syncDisconnect(); break;
       case 'open-signup': openSignupSheet(); break;
       case 'signup-student': loginAs('student'); break;
-      case 'signup-guardian': loginAs('guardian'); break;
+      case 'signup-guardian': openGuardianPinSheet('signup'); break;
+      case 'guardian-pin-submit': submitGuardianPin(); break;
+      case 'guardian-pin-cancel':
+        if (pinFrom === 'signup') openSignupSheet(); else closeSheet();
+        break;
       case 'sheet-close': closeSheet(); break;
       case 'tab': closeSheet(); switchTab(el.getAttribute('data-tab')); break;
       case 'quick': {
@@ -2973,9 +3028,7 @@
         state.editingName = false; render();
         break;
       }
-      case 'switch-guardian':
-        state.role = 'guardian'; store.set(roleKey(), 'guardian'); navStack = []; closeSheet(); stopAudio();
-        setRoute('report'); render(); syncKick(); break;
+      case 'switch-guardian': openGuardianPinSheet('profile'); break;
       case 'switch-student':
         state.role = 'student'; store.set(roleKey(), 'student'); navStack = []; closeSheet();
         switchTab('home'); syncKick(); break;
@@ -3027,12 +3080,15 @@
     }
   }, { passive: true });
 
-  // keyboard: Enter saves nickname / submits family code
+  // keyboard: Enter saves nickname / submits family code / submits guardian PIN
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' || !e.target || !e.target.id) return;
     if (state.editingName && e.target.id === 'nickInput') {
       var btn = document.querySelector('[data-act="save-name"]');
       if (btn) btn.click();
+    } else if (e.target.id === 'guardianPin') {
+      e.preventDefault();
+      submitGuardianPin();
     } else if (e.target.id === 'syncCode') {
       var sbtn = document.querySelector('[data-act="sync-connect"]');
       if (sbtn) sbtn.click();
@@ -3041,6 +3097,15 @@
       var tbtn = document.querySelector('[data-act="tutor-send"]');
       if (tbtn) tbtn.click();
     }
+  });
+
+  // 보호자 비밀번호 입력칸: 숫자만 남기고, 다시 입력하면 오류 안내를 지운다
+  document.addEventListener('input', function (e) {
+    if (!e.target || e.target.id !== 'guardianPin') return;
+    var digits = (e.target.value || '').replace(/[^0-9]/g, '');
+    if (digits !== e.target.value) e.target.value = digits;
+    var err = document.getElementById('guardianPinError');
+    if (err && err.classList.contains('show')) pinShowError('');
   });
 
   // speech voice warm-up

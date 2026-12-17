@@ -737,6 +737,33 @@ ul { margin: 0; padding: 0; list-style: none; }
 .sheet-actions { display: flex; gap: 10px; margin-top: 16px; }
 .sheet-actions .btn { height: 48px; font-size: 15px; border-radius: 14px; }
 
+/* ---------- 🔒 보호자 비밀번호 ---------- */
+.pin-field { margin-top: 18px; }
+.pin-field input {
+  display: block; width: 100%; height: 62px; border-radius: 16px; border: 1.5px solid var(--line-2);
+  background: #fff; color: var(--ink); outline: none; text-align: center;
+  font: inherit; font-size: 30px; font-weight: 800; letter-spacing: .42em; text-indent: .42em;
+  transition: border-color .16s, box-shadow .16s;
+}
+.pin-field input::placeholder { color: #C3CEDA; letter-spacing: .18em; text-indent: .18em; font-size: 24px; }
+.pin-field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(46, 108, 192, .12); }
+.pin-field.bad input { border-color: var(--red); box-shadow: 0 0 0 3px rgba(214, 69, 69, .12); }
+.pin-field.shake { animation: pinShake .34s cubic-bezier(.36, .07, .19, .97); }
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-7px); }
+  36% { transform: translateX(7px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(5px); }
+  88% { transform: translateX(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { .pin-field.shake { animation: none; } }
+.pin-error {
+  min-height: 18px; margin-top: 10px; text-align: center;
+  font-size: 13px; font-weight: 700; color: var(--red); opacity: 0; transition: opacity .16s;
+}
+.pin-error.show { opacity: 1; }
+
 .notice-item { display: flex; gap: 12px; width: 100%; text-align: left; padding: 13px 2px; border-bottom: 1px solid #EDF1F7; }
 .notice-item:last-child { border-bottom: 0; }
 .notice-item .ni { width: 36px; height: 36px; border-radius: 11px; background: var(--blue-soft); color: var(--blue-d); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: 17px; }
