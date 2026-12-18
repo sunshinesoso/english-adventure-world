@@ -187,7 +187,7 @@
           "en": "run",
           "ipa": "[rʌn]",
           "kr": "달리다",
-          "img": "assets/img/shoes.jpg",
+          "img": "assets/img/clay-run.jpg",
           "ex": "I run in the morning.",
           "exKr": "나는 아침에 달려요."
         },
@@ -211,7 +211,7 @@
           "en": "read",
           "ipa": "[riːd]",
           "kr": "읽다",
-          "img": "assets/img/books.jpg",
+          "img": "assets/img/clay-read.jpg",
           "ex": "She reads books.",
           "exKr": "그녀는 책을 읽어요."
         },
@@ -636,7 +636,7 @@
           "en": "student",
           "ipa": "[ˈstuːdnt]",
           "kr": "학생",
-          "img": "assets/img/backpack.jpg",
+          "img": "assets/img/clay-student.jpg",
           "ex": "The student reads books.",
           "exKr": "그 학생은 책을 읽어요."
         },
@@ -644,7 +644,7 @@
           "en": "dog",
           "ipa": "[dɔːɡ]",
           "kr": "개",
-          "img": "assets/img/story-park.jpg",
+          "img": "assets/img/clay-dog.jpg",
           "ex": "The dog likes water.",
           "exKr": "그 개는 물을 좋아해요."
         },
@@ -652,7 +652,7 @@
           "en": "school",
           "ipa": "[skuːl]",
           "kr": "학교",
-          "img": "assets/img/story-school.jpg",
+          "img": "assets/img/clay-school.jpg",
           "ex": "I like my school.",
           "exKr": "나는 우리 학교를 좋아해요."
         },
@@ -660,7 +660,7 @@
           "en": "friend",
           "ipa": "[frend]",
           "kr": "친구",
-          "img": "assets/img/heart.jpg",
+          "img": "assets/img/clay-friend.jpg",
           "ex": "I like my friends.",
           "exKr": "나는 내 친구들을 좋아해요."
         },
@@ -668,7 +668,7 @@
           "en": "class",
           "ipa": "[klæs]",
           "kr": "반 · 수업",
-          "img": "assets/img/story-classroom.jpg",
+          "img": "assets/img/clay-class.jpg",
           "ex": "We like our class.",
           "exKr": "우리는 우리 반을 좋아해요."
         },
@@ -676,7 +676,7 @@
           "en": "bike",
           "ipa": "[baɪk]",
           "kr": "자전거",
-          "img": "assets/img/bike.jpg",
+          "img": "assets/img/clay-bike.jpg",
           "ex": "I like my bike.",
           "exKr": "나는 내 자전거를 좋아해요."
         }
@@ -988,7 +988,7 @@
           "en": "run",
           "ipa": "[rʌn]",
           "kr": "달리다",
-          "img": "assets/img/shoes.jpg",
+          "img": "assets/img/clay-run.jpg",
           "ex": "I run in the morning.",
           "exKr": "나는 아침에 달려요.",
           "isReview": true,
@@ -1018,7 +1018,7 @@
           "en": "read",
           "ipa": "[riːd]",
           "kr": "읽다",
-          "img": "assets/img/books.jpg",
+          "img": "assets/img/clay-read.jpg",
           "ex": "She reads books.",
           "exKr": "그녀는 책을 읽어요.",
           "isReview": true,
@@ -1361,8 +1361,7 @@
           "explain": "He·She·It에는 is, You·We·They에는 are를 써요.",
           "reviewTag": "be동사",
           "relatedWords": [
-            "student",
-            "friend"
+            "kind"
           ]
         },
         {
@@ -2089,7 +2088,7 @@
           "en": "run",
           "ipa": "[rʌn]",
           "kr": "달리다",
-          "img": "assets/img/shoes.jpg",
+          "img": "assets/img/clay-run.jpg",
           "ex": "I run in the morning.",
           "exKr": "나는 아침에 달려요.",
           "isReview": true,
@@ -2557,18 +2556,17 @@
         },
         {
           "type": "mc",
-          "q": "다음 문장에서 주어는 무엇일까요?",
+          "q": "다음 문장에서 목적어는 무엇일까요?",
           "sentence": "Tom likes gifts.",
           "options": [
             "Tom",
             "likes",
             "gifts"
           ],
-          "answer": 0,
-          "explain": "동사 likes 앞에서 '누가'를 알려주는 Tom이 주어예요. likes는 동사, gifts는 목적어예요.",
-          "reviewTag": "주어",
+          "answer": 2,
+          "explain": "Tom(주어) + likes(동사) + gifts(목적어) 구조예요. '무엇을' 좋아하는지 알려주는 gifts가 목적어예요.",
+          "reviewTag": "목적어",
           "relatedWords": [
-            "like",
             "gift"
           ]
         },
