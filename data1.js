@@ -450,7 +450,7 @@
       "title": "명사와 대명사",
       "sub": "(명사 · 단수와 복수 · 대명사)",
       "img": "assets/story-1-2.png",
-      "goal": "명사가 무엇인지 알고 단수와 복수를 구분하며, I·you·he·she·it·we·they 대명사로 같은 이름이 반복되지 않게 말할 수 있어요.",
+      "goal": "명사의 단수·복수와 대명사를 구분하고, 같은 이름이 반복되지 않게 말할 수 있어요.",
       "goals": [
         "명사가 무엇인지 이해해요.",
         "단수와 복수를 구분하고 -s, -es를 붙여요.",
@@ -459,24 +459,21 @@
       "mission": "오늘의 미션: 교실에 있는 물건과 친구 이름(명사)을 세어 보고, 그 이름을 대신하는 말(대명사)로 바꿔 봐요!",
       "story": {
         "title": "이름을 나타내는 말, 명사와 대명사",
-        "tip": "대명사로 바꾸면 같은 이름을 반복하지 않아도 돼서 문장이 자연스러워져요. y로 끝나는 명사(baby → babies)와 불규칙 복수(men, children)는 7-1에서 배워요.",
+        "tip": "대명사로 바꾸면 같은 이름을 반복하지 않아도 돼서 문장이 자연스러워져요. y로 끝나는 명사(baby → babies)와 불규칙 복수(men, children)는 뒤에서 배워요.",
         "sections": [
           {
             "part": "A",
             "title": "명사와 단수·복수",
             "lines": [
-              "명사는 사람, 동물, 물건, 장소의 이름이에요. student(학생), dog(개), school(학교), friend(친구), class(반), bike(자전거) 모두 명사예요.",
-              "하나를 말할 때는 <b>단수</b>, 둘 이상을 말할 때는 <b>복수</b>라고 해요. a book(책 한 권)은 단수, two books(책 두 권)는 복수예요.",
-              "복수로 만들 때는 보통 이름 뒤에 <b>-s</b>를 붙여요. book → books, bike → bikes, student → students",
-              "끝소리가 s, x, ch, sh, ss로 끝나면 <b>-es</b>를 붙여요. class → classes, bus → buses",
-              "a와 an은 '하나'를 뜻해요. 뒤에 오는 말의 <b>소리</b>가 모음으로 시작하면 an을 써요. a book, a student / an apple, an egg",
-              "-o로 끝나는 말은 tomatoes처럼 -es를 붙이는 몇 개만 외우면 돼요. y로 끝나서 -ies가 되는 말(baby → babies)과 불규칙 복수(men, children)는 7-1에서 배워요."
+              "명사는 사람·동물·물건·장소의 <b>이름</b>이에요. (student, dog, school) 하나에는 <b>a</b>, 모음 소리로 시작하면 <b class=\"o\">an</b>을 써요. <b>a book · an apple</b>",
+              "하나는 <b>단수</b>, 둘 이상은 <b class=\"o\">복수</b>예요. 복수에는 보통 <b>-s</b>를 붙여요. <b>book → books</b>",
+              "<b>s · x · ch · sh · ss</b>로 끝나면 <b class=\"o\">-es</b>를 붙여요. <b>class → classes · box → boxes</b>"
             ],
             "miniCheck": {
-              "title": "파트 A 확인 · 명사와 복수",
+              "title": "파트 A 확인 · 복수형과 a·an",
               "questions": [
                 {
-                  "id": "a1",
+                  "id": "mc1",
                   "prompt": "다음 중 복수형을 바르게 만든 것은 무엇일까요?",
                   "options": [
                     "two book",
@@ -484,15 +481,15 @@
                     "two bookes"
                   ],
                   "answer": 1,
-                  "explain": "복수에는 보통 -s를 붙여요. two books",
-                  "reviewTag": "단수·복수",
+                  "explain": "복수에는 보통 -s를 붙여요. book → books",
+                  "reviewTag": "복수형",
                   "relatedWords": [
                     "book"
                   ]
                 },
                 {
-                  "id": "a2",
-                  "prompt": "다음 중 'an'을 쓰는 것은 무엇일까요?",
+                  "id": "mc2",
+                  "prompt": "다음 중 <b>an</b>을 쓰는 것은 무엇일까요?",
                   "options": [
                     "a book",
                     "an apple",
@@ -500,9 +497,10 @@
                   ],
                   "answer": 1,
                   "explain": "apple은 모음 소리로 시작해서 an apple이라고 해요. book, bike는 a를 써요.",
-                  "reviewTag": "a·an",
+                  "reviewTag": "단어",
                   "relatedWords": [
-                    "book"
+                    "book",
+                    "bike"
                   ]
                 }
               ]
@@ -512,16 +510,15 @@
             "part": "B",
             "title": "대명사",
             "lines": [
-              "같은 이름을 문장마다 계속 쓰면 듣는 사람이 지겨워져요. \"Tom plays soccer. Tom likes soccer.\"처럼 Tom이 두 번 나오면 어색해요.",
-              "이때 두 번째 Tom 대신 <b>he</b>를 써요. \"He plays soccer. He likes soccer.\" 이렇게 명사를 대신하는 말이 <b>대명사</b>예요.",
-              "I(나) · you(너, 너희) · he(그) · she(그녀) · it(그것) · we(우리) · they(그들, 그것들) — 이 일곱 개를 먼저 익혀요.",
-              "남자 한 명은 he, 여자 한 명은 she, 사물이나 동물 하나는 it, 여러 명이나 여러 개는 they를 써요."
+              "같은 이름을 자꾸 쓰면 어색해요. <b>Tom, Tom</b> 대신 <b class=\"s\">He</b>를 써요.",
+              "<b class=\"s\">I</b>(나) · <b class=\"s\">you</b>(너) · <b class=\"s\">he</b>(그) · <b class=\"s\">she</b>(그녀) · <b class=\"s\">it</b>(그것) · <b class=\"s\">we</b>(우리) · <b class=\"s\">they</b>(그들)",
+              "남자 한 명 <b>he</b> · 여자 한 명 <b>she</b> · 사물·동물 하나 <b>it</b> · 여러 명·여러 개 <b>they</b>"
             ],
             "miniCheck": {
               "title": "파트 B 확인 · 대명사",
               "questions": [
                 {
-                  "id": "b1",
+                  "id": "mc3",
                   "prompt": "Tom likes books. ___ likes books. 빈칸에 알맞은 말은 무엇일까요?",
                   "options": [
                     "He",
@@ -536,8 +533,8 @@
                   ]
                 },
                 {
-                  "id": "b2",
-                  "prompt": "My friends play soccer. ___ play soccer. 빈칸에 알맞은 말은 무엇일까요?",
+                  "id": "mc4",
+                  "prompt": "My friends like books. ___ like books. 빈칸에 알맞은 말은 무엇일까요?",
                   "options": [
                     "He",
                     "It",
@@ -547,28 +544,17 @@
                   "explain": "여러 명(My friends)은 They로 받아요.",
                   "reviewTag": "대명사",
                   "relatedWords": [
-                    "friend"
+                    "friend",
+                    "book"
                   ]
                 }
               ]
             }
           }
         ],
-        "script": "오늘은 명사와 대명사를 배워 볼 거예요. 두 가지를 파트로 나누어서 하나씩 확인해요. 먼저 파트 A, 명사와 단수·복수예요. 명사는 사람, 동물, 물건, 장소의 이름이에요. 영어로는 student, dog, school, friend, class, bike처럼 말해요. 하나를 말할 때는 단수, 둘 이상을 말할 때는 복수라고 해요. a book은 단수, two books는 복수예요. 복수로 만들 때는 보통 뒤에 s를 붙여요. book은 books, bike는 bikes, student는 students가 돼요. 끝소리가 s, x, ch, sh, ss로 끝나면 es를 붙여요. class는 classes, bus는 buses예요. a와 an은 '하나'를 뜻하고, 뒤에 오는 말의 소리로 골라요. a book, a student처럼 자음 소리로 시작하면 a를 쓰고, an apple, an egg처럼 모음 소리로 시작하면 an을 써요. 이제 파트 B, 대명사예요. 같은 이름을 문장마다 계속 쓰면 어색해요. Tom plays soccer. Tom likes soccer. 에서 두 번째 Tom 대신 he를 써요. 이렇게 명사를 대신하는 말이 대명사예요. I는 나, you는 너나 너희, he는 그, she는 그녀, it은 그것, we는 우리, they는 그들 또는 그것들이에요. 남자 한 명은 he, 여자 한 명은 she, 사물이나 동물 하나는 it, 여러 명이나 여러 개는 they를 써요. 오늘 배운 명사와 대명사를 문장에서 잘 찾아보세요. 수고했어요.",
-        "sec": 91,
-        "audioSrc": "audio/1-2.mp3",
-        "lines": [
-          "명사는 사람, 동물, 물건, 장소의 이름이에요. student(학생), dog(개), school(학교), friend(친구), class(반), bike(자전거) 모두 명사예요.",
-          "하나를 말할 때는 <b>단수</b>, 둘 이상을 말할 때는 <b>복수</b>라고 해요. a book(책 한 권)은 단수, two books(책 두 권)는 복수예요.",
-          "복수로 만들 때는 보통 이름 뒤에 <b>-s</b>를 붙여요. book → books, bike → bikes, student → students",
-          "끝소리가 s, x, ch, sh, ss로 끝나면 <b>-es</b>를 붙여요. class → classes, bus → buses",
-          "a와 an은 '하나'를 뜻해요. 뒤에 오는 말의 <b>소리</b>가 모음으로 시작하면 an을 써요. a book, a student / an apple, an egg",
-          "-o로 끝나는 말은 tomatoes처럼 -es를 붙이는 몇 개만 외우면 돼요. y로 끝나서 -ies가 되는 말(baby → babies)과 불규칙 복수(men, children)는 7-1에서 배워요.",
-          "같은 이름을 문장마다 계속 쓰면 듣는 사람이 지겨워져요. \"Tom plays soccer. Tom likes soccer.\"처럼 Tom이 두 번 나오면 어색해요.",
-          "이때 두 번째 Tom 대신 <b>he</b>를 써요. \"He plays soccer. He likes soccer.\" 이렇게 명사를 대신하는 말이 <b>대명사</b>예요.",
-          "I(나) · you(너, 너희) · he(그) · she(그녀) · it(그것) · we(우리) · they(그들, 그것들) — 이 일곱 개를 먼저 익혀요.",
-          "남자 한 명은 he, 여자 한 명은 she, 사물이나 동물 하나는 it, 여러 명이나 여러 개는 they를 써요."
-        ]
+        "script": "오늘은 명사와 대명사를 배워 볼 거예요. 먼저 파트 A, 명사와 단수·복수예요. 명사는 사람, 동물, 물건, 장소의 이름이에요. student, dog, school, friend, class, bike처럼 말해요. 하나에는 a를 쓰고, 모음 소리로 시작하면 an을 써요. a book, an apple처럼요. 하나는 단수, 둘 이상은 복수라고 해요. 복수로 만들 때는 보통 뒤에 s를 붙여요. book은 books, bike는 bikes, student는 students가 돼요. 끝소리가 s, x, ch, sh, ss로 끝나면 es를 붙여요. class는 classes, box는 boxes예요. 이제 파트 B, 대명사예요. 같은 이름을 자꾸 쓰면 어색해요. Tom, Tom 대신 He를 써요. 이렇게 명사를 대신하는 말이 대명사예요. I는 나, you는 너, he는 그, she는 그녀, it은 그것, we는 우리, they는 그들이에요. 남자 한 명은 he, 여자 한 명은 she, 사물이나 동물 하나는 it, 여러 명이나 여러 개는 they를 써요. 오늘 배운 명사와 대명사를 문장에서 잘 찾아보세요. 수고했어요.",
+        "sec": 85,
+        "audioSrc": "audio/1-2.mp3"
       },
       "examples": [
         {
@@ -608,15 +594,15 @@
           ]
         },
         {
-          "en": "We read books.",
-          "kr": "우리는 책을 읽어요.",
+          "en": "The students like books.",
+          "kr": "그 학생들은 책을 좋아해요.",
           "blocks": [
             {
-              "text": "We",
+              "text": "The students",
               "role": "subject"
             },
             {
-              "text": "read",
+              "text": "like",
               "role": "verb"
             },
             {
@@ -723,7 +709,7 @@
             }
           ],
           "explain": "하나는 단수, 둘 이상은 복수예요. 복수에는 -s를 붙이고, class처럼 s·x·ch·sh·ss로 끝나면 -es를 붙여요.",
-          "reviewTag": "단수·복수",
+          "reviewTag": "복수형",
           "relatedWords": [
             "book",
             "class",
@@ -741,7 +727,7 @@
           ],
           "answer": 0,
           "explain": "book은 자음 소리로 시작하니까 a를 써요. a book",
-          "reviewTag": "a·an",
+          "reviewTag": "단어",
           "relatedWords": [
             "book"
           ]
@@ -757,7 +743,7 @@
           ],
           "answer": 1,
           "explain": "book의 복수형은 books예요. -s를 붙여요.",
-          "reviewTag": "단수·복수",
+          "reviewTag": "복수형",
           "relatedWords": [
             "book"
           ]
@@ -766,13 +752,13 @@
           "type": "replaceNoun",
           "q": "밑줄 친 명사를 대명사로 바꿔 보세요.",
           "sentence": "Tom likes books. ___ likes books.",
-          "noun": "Tom",
           "options": [
             "He",
             "She",
             "They"
           ],
           "answer": 0,
+          "noun": "Tom",
           "explain": "남자 한 명(Tom)은 He로 받아요.",
           "reviewTag": "대명사",
           "relatedWords": [
@@ -781,37 +767,37 @@
         },
         {
           "type": "reviewPrev",
-          "q": "1-1 복습: Tom eats an apple.에서 목적어를 찾아보세요.",
-          "fromLesson": 1,
-          "sentence": "Tom eats an apple.",
+          "q": "1-1 복습: She reads books.에서 '책'을 뜻하는 단어는 무엇일까요?",
+          "sentence": "She reads books.",
           "options": [
-            "Tom",
-            "eats",
-            "an apple"
+            "read",
+            "books",
+            "apple"
           ],
-          "answer": 2,
-          "explain": "'무엇을 먹어요?'에 답하는 an apple이 목적어예요.",
-          "reviewTag": "목적어 찾기",
+          "answer": 1,
+          "explain": "'책'은 book이에요. 여러 권이면 books처럼 -s를 붙여요. She reads books. = 그녀는 책을 읽어요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "eat"
+            "read",
+            "book"
           ]
         }
       ],
       "quiz": [
         {
           "type": "mc",
-          "q": "명사를 대신하는 말은 무엇일까요?",
-          "sentence": "명사 대신 쓰는 말",
+          "q": "빈칸에 알맞은 대명사는 무엇일까요?",
+          "sentence": "Mina likes dogs. → ___ likes dogs.",
           "options": [
-            "동사",
-            "대명사",
-            "형용사"
+            "He",
+            "She",
+            "It"
           ],
           "answer": 1,
-          "explain": "명사를 대신하는 말이 대명사예요.",
+          "explain": "Mina는 여자 한 명이라 She로 받아요. She likes dogs. = 그녀는 개를 좋아해요.",
           "reviewTag": "대명사",
           "relatedWords": [
-            "friend"
+            "dog"
           ]
         },
         {
@@ -825,7 +811,7 @@
           ],
           "answer": 1,
           "explain": "복수에는 보통 -s를 붙여요. book → books",
-          "reviewTag": "단수·복수",
+          "reviewTag": "복수형",
           "relatedWords": [
             "book"
           ]
@@ -841,7 +827,7 @@
           ],
           "answer": 1,
           "explain": "ss로 끝나면 -es를 붙여요. class → classes",
-          "reviewTag": "단수·복수",
+          "reviewTag": "복수형",
           "relatedWords": [
             "class"
           ]
@@ -856,10 +842,11 @@
             "a student"
           ],
           "answer": 1,
-          "explain": "apple은 모음 소리로 시작해서 an apple이라고 해요.",
-          "reviewTag": "a·an",
+          "explain": "apple은 모음 소리로 시작해서 an apple이라고 해요. a class, a student는 a를 써요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "class"
+            "class",
+            "student"
           ]
         },
         {
@@ -872,7 +859,7 @@
             "they"
           ],
           "answer": 2,
-          "explain": "여러 사람이나 여러 사물은 they로 가리켜요.",
+          "explain": "여러 사람이나 여러 사물은 they로 가리켜요. it은 하나, I는 '나'예요.",
           "reviewTag": "대명사",
           "relatedWords": [
             "friend"
@@ -880,12 +867,11 @@
         }
       ],
       "summary": [
-        "명사는 사람·동물·물건·장소의 이름이에요. (student, dog, school, friend, class, bike)",
-        "하나는 단수, 둘 이상은 복수예요. 복수에는 보통 -s, s·x·ch·sh·ss로 끝나면 -es를 붙여요. (books, classes)",
-        "a와 an은 뒤에 오는 말의 소리로 골라요. (a book, an apple)",
-        "대명사는 명사를 대신해요. (I, you, he, she, it, we, they)"
+        "명사는 사람·동물·물건·장소의 이름이에요. (student · dog · school)",
+        "복수에는 보통 -s, s·x·ch·sh·ss로 끝나면 -es를 붙여요. (book → books · class → classes · box → boxes)",
+        "대명사는 명사를 대신해요. (Tom → He · friends → They)"
       ],
-      "audioScript": "오늘은 명사와 대명사를 배워 볼 거예요. 두 가지를 파트로 나누어서 하나씩 확인해요. 먼저 파트 A, 명사와 단수·복수예요. 명사는 사람, 동물, 물건, 장소의 이름이에요. 영어로는 student, dog, school, friend, class, bike처럼 말해요. 하나를 말할 때는 단수, 둘 이상을 말할 때는 복수라고 해요. a book은 단수, two books는 복수예요. 복수로 만들 때는 보통 뒤에 s를 붙여요. book은 books, bike는 bikes, student는 students가 돼요. 끝소리가 s, x, ch, sh, ss로 끝나면 es를 붙여요. class는 classes, bus는 buses예요. a와 an은 '하나'를 뜻하고, 뒤에 오는 말의 소리로 골라요. a book, a student처럼 자음 소리로 시작하면 a를 쓰고, an apple, an egg처럼 모음 소리로 시작하면 an을 써요. 이제 파트 B, 대명사예요. 같은 이름을 문장마다 계속 쓰면 어색해요. Tom plays soccer. Tom likes soccer. 에서 두 번째 Tom 대신 he를 써요. 이렇게 명사를 대신하는 말이 대명사예요. I는 나, you는 너나 너희, he는 그, she는 그녀, it은 그것, we는 우리, they는 그들 또는 그것들이에요. 남자 한 명은 he, 여자 한 명은 she, 사물이나 동물 하나는 it, 여러 명이나 여러 개는 they를 써요. 오늘 배운 명사와 대명사를 문장에서 잘 찾아보세요. 수고했어요.",
+      "audioScript": "오늘은 명사와 대명사를 배워 볼 거예요. 먼저 파트 A, 명사와 단수·복수예요. 명사는 사람, 동물, 물건, 장소의 이름이에요. student, dog, school, friend, class, bike처럼 말해요. 하나에는 a를 쓰고, 모음 소리로 시작하면 an을 써요. a book, an apple처럼요. 하나는 단수, 둘 이상은 복수라고 해요. 복수로 만들 때는 보통 뒤에 s를 붙여요. book은 books, bike는 bikes, student는 students가 돼요. 끝소리가 s, x, ch, sh, ss로 끝나면 es를 붙여요. class는 classes, box는 boxes예요. 이제 파트 B, 대명사예요. 같은 이름을 자꾸 쓰면 어색해요. Tom, Tom 대신 He를 써요. 이렇게 명사를 대신하는 말이 대명사예요. I는 나, you는 너, he는 그, she는 그녀, it은 그것, we는 우리, they는 그들이에요. 남자 한 명은 he, 여자 한 명은 she, 사물이나 동물 하나는 it, 여러 명이나 여러 개는 they를 써요. 오늘 배운 명사와 대명사를 문장에서 잘 찾아보세요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -944,7 +930,7 @@
                 "note": "사물·동물 하나"
               },
               {
-                "a": "Tom and Mina",
+                "a": "friends",
                 "b": "They",
                 "note": "여러 명"
               }
@@ -965,9 +951,25 @@
                 "note": "ss로 끝나면 -es"
               },
               {
-                "a": "a student",
-                "b": "three students",
+                "a": "a box",
+                "b": "two boxes",
+                "note": "x로 끝나면 -es"
+              },
+              {
+                "a": "a bike",
+                "b": "two bikes",
                 "note": "-s를 붙여요"
+              }
+            ]
+          },
+          {
+            "title": "a와 an",
+            "arrow": "↔",
+            "pairs": [
+              {
+                "a": "a book",
+                "b": "an apple",
+                "note": "자음 소리 a · 모음 소리 an"
               }
             ]
           }
@@ -1007,8 +1009,8 @@
           "ipa": "[laɪk]",
           "kr": "좋아하다",
           "img": "assets/img/heart.jpg",
-          "ex": "I like pizza.",
-          "exKr": "나는 피자를 좋아해요.",
+          "ex": "I like apples.",
+          "exKr": "나는 사과를 좋아해요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -1017,8 +1019,8 @@
           "ipa": "[riːd]",
           "kr": "읽다",
           "img": "assets/img/books.jpg",
-          "ex": "We read books.",
-          "exKr": "우리는 책을 읽어요.",
+          "ex": "She reads books.",
+          "exKr": "그녀는 책을 읽어요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -1027,8 +1029,8 @@
           "ipa": "[bʊk]",
           "kr": "책",
           "img": "assets/img/books.jpg",
-          "ex": "I read a book.",
-          "exKr": "나는 책을 읽어요.",
+          "ex": "I read this book.",
+          "exKr": "나는 이 책을 읽어요.",
           "isReview": true,
           "fromLesson": 1
         }
@@ -1043,48 +1045,71 @@
       "img": "assets/story-1-3.png",
       "goal": "be동사의 뜻을 이해하고, 주어에 맞게 am·are·is를 골라 쓸 수 있어요.",
       "goals": [
-        "be동사의 세 가지 뜻을 이해해요.",
+        "be동사가 '~이다'와 '~하다(어떠하다)'를 나타낸다는 것을 이해해요.",
         "주어에 맞는 be동사(am, are, is)를 골라요.",
-        "be동사로 상태를 설명하는 문장을 만들어요."
+        "be동사로 주어의 상태나 성질, 정체를 설명하는 문장을 만들어요."
       ],
       "mission": "오늘의 미션: 주어에 맞는 be동사 am, are, is를 골라 문장을 완성해 봐요!",
       "story": {
-        "title": "\"~이다, ~한 상태이다\"를 나타내는 be동사",
+        "title": "be동사는 ~이다 · ~하다(어떠하다)를 말해요",
         "lines": [
-          "오늘은 영어에서 아주 중요한 <b>be동사</b>를 배워요. be동사는 주로 \"~이다\", \"~에 있다\", \"~한 상태이다\"라는 뜻으로 써요.",
-          "\"I am a student.\" → 나는 학생이에요. 여기서 <b>am</b>이 be동사예요.",
-          "be동사는 주어에 따라 모양이 달라져요. I am · You are · He is · She is · It is · We are · They are",
-          "am은 I와, is는 he·she·it과, are는 you·we·they와 함께 써요.",
-          "I am happy. — 나는 행복해요. / She is kind. — 그녀는 친절해요. / They are students. — 그들은 학생들이에요.",
-          "be동사 뒤에는 형용사(happy, kind)나 명사(a student, students)가 와서 주어의 상태나 정체를 설명해요."
+          "be동사는 '~이다'나 '~하다(어떠하다)'를 나타내요. (am, are, is)",
+          "be동사 뒤에는 <b class=\"o\">상태나 성질을 나타내는 말</b>(happy, tired)이나 <b class=\"s\">명사</b>(a student, a teacher)가 와서 주어를 설명해요.",
+          "<b>He is a student.</b> = 그는 학생이에요. / <b>She is a teacher.</b> = 그녀는 선생님이에요.",
+          "<b>I</b>에는 <b class=\"v\">am</b>을 써요. <b>I am tired.</b> = 나는 피곤해요.",
+          "<b>He · She · It</b>에는 <b class=\"s\">is</b>를 써요. <b>She is kind.</b> = 그녀는 친절해요.",
+          "<b>You · We · They</b>에는 <b class=\"o\">are</b>를 써요. <b>They are friends.</b> = 그들은 친구예요."
         ],
         "tip": "I am, You are, He is를 소리 내어 세 번씩 읽으면 훨씬 잘 외워져요!",
-        "script": "오늘은 영어에서 아주 중요한 be동사를 배워 볼 거예요. be동사는 주로 '~이다', '~에 있다', '~한 상태이다'라는 뜻으로 써요. 예를 들어 I am a student. 는 나는 학생이에요. 라는 뜻이고, 여기서 am이 be동사예요. be동사는 주어에 따라 모양이 달라져요. I am, you are, he is, she is, it is, we are, they are. am은 I와, is는 he, she, it과, are는 you, we, they와 함께 써요. 문장으로 확인해 볼게요. I am happy. 는 나는 행복해요. She is kind. 는 그녀는 친절해요. They are students. 는 그들은 학생들이에요. be동사 뒤에는 happy, kind 같은 형용사나 a student, students 같은 명사가 와서 주어의 상태나 정체를 설명해요. 오늘은 I am, You are, He is를 소리 내어 세 번씩 읽어 보세요. 수고했어요.",
-        "sec": 61,
+        "script": "오늘은 be동사를 배워 볼 거예요. be동사는 '~이다'나 '~하다(어떠하다)'를 나타내요. am, are, is 세 가지가 있어요. be동사 뒤에는 상태나 성질을 나타내는 말이나 명사가 와서 주어를 설명해요. He is a student. 는 그는 학생이에요. She is a teacher. 는 그녀는 선생님이에요. 그리고 be동사는 주어에 따라 모양이 달라져요. I에는 am을 써요. I am tired. 는 나는 피곤해요. He, She, It에는 is를 써요. She is kind. 는 그녀는 친절해요. You, We, They에는 are를 써요. They are friends. 는 그들은 친구예요. I am, He is, She is, It is, You are, We are, They are. 주어와 be동사의 짝을 소리 내어 세 번씩 읽어 보세요. 수고했어요.",
+        "sec": 56,
         "audioSrc": "audio/1-3.mp3",
         "miniChecks": [
           {
-            "afterLine": 3,
-            "title": "중간 확인 · 주어에 맞는 be동사",
+            "afterLine": 2,
+            "title": "중간 확인 · 개념 ① be동사의 뜻",
             "questions": [
               {
                 "id": "mc1",
-                "prompt": "He ___ a student. 빈칸에 알맞은 be동사는 무엇일까요?",
+                "prompt": "<b>The teacher is kind.</b> 에서 be동사는 무엇일까요?",
                 "options": [
-                  "am",
+                  "The teacher",
                   "is",
-                  "are"
+                  "kind"
                 ],
                 "answer": 1,
-                "explain": "He·She·It에는 is를 써요. He is a student.",
+                "explain": "The teacher is kind.에서 상태를 설명하는 be동사는 is예요. The teacher는 주어, kind는 상태예요.",
                 "reviewTag": "be동사",
                 "relatedWords": [
-                  "student"
+                  "teacher",
+                  "kind"
                 ]
               },
               {
                 "id": "mc2",
-                "prompt": "They ___ friends. 빈칸에 알맞은 be동사는 무엇일까요?",
+                "prompt": "다음 중 <b>~하다(어떠하다)</b>를 나타내는 be동사가 들어 있는 문장은 무엇일까요?",
+                "options": [
+                  "I like my dog.",
+                  "He is happy.",
+                  "We like our class."
+                ],
+                "answer": 1,
+                "explain": "be동사 is가 들어 있어 '~하다(어떠하다)'를 나타내요. 나머지 두 문장에는 be동사가 없어요.",
+                "reviewTag": "be동사",
+                "relatedWords": [
+                  "happy",
+                  "dog"
+                ]
+              }
+            ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② 주어에 맞는 be동사",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "<b>They ___ friends.</b> 빈칸에 알맞은 be동사는 무엇일까요?",
                 "options": [
                   "am",
                   "is",
@@ -1094,6 +1119,22 @@
                 "explain": "You·We·They에는 are를 써요. They are friends.",
                 "reviewTag": "be동사",
                 "relatedWords": [
+                  "friend"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "주어와 be동사를 바르게 짝지은 것은 무엇일까요?",
+                "options": [
+                  "I – are",
+                  "He – is",
+                  "They – am"
+                ],
+                "answer": 1,
+                "explain": "He·She·It에는 is, I에는 am, They에는 are를 써요.",
+                "reviewTag": "주어",
+                "relatedWords": [
+                  "student",
                   "friend"
                 ]
               }
@@ -1139,8 +1180,8 @@
           ]
         },
         {
-          "en": "He is tall.",
-          "kr": "그는 키가 커요.",
+          "en": "He is a teacher.",
+          "kr": "그는 선생님이에요.",
           "blocks": [
             {
               "text": "He",
@@ -1151,17 +1192,17 @@
               "role": "verb"
             },
             {
-              "text": "tall.",
+              "text": "a teacher.",
               "role": "state"
             }
           ]
         },
         {
-          "en": "We are friends.",
-          "kr": "우리는 친구예요.",
+          "en": "They are friends.",
+          "kr": "그들은 친구예요.",
           "blocks": [
             {
-              "text": "We",
+              "text": "They",
               "role": "subject"
             },
             {
@@ -1181,7 +1222,7 @@
           "en": "happy",
           "ipa": "[ˈhæpi]",
           "kr": "행복한",
-          "img": "assets/img/star.jpg",
+          "img": "assets/img/clay-happy.jpg",
           "ex": "I am happy.",
           "exKr": "나는 행복해요."
         },
@@ -1189,15 +1230,15 @@
           "en": "sad",
           "ipa": "[sæd]",
           "kr": "슬픈",
-          "img": "assets/img/umbrella.jpg",
-          "ex": "She is sad.",
-          "exKr": "그녀는 슬퍼요."
+          "img": "assets/img/clay-sad.jpg",
+          "ex": "He is sad.",
+          "exKr": "그는 슬퍼요."
         },
         {
           "en": "tired",
           "ipa": "[ˈtaɪərd]",
           "kr": "피곤한",
-          "img": "assets/img/clock.jpg",
+          "img": "assets/img/clay-tired.jpg",
           "ex": "I am tired.",
           "exKr": "나는 피곤해요."
         },
@@ -1205,7 +1246,7 @@
           "en": "kind",
           "ipa": "[kaɪnd]",
           "kr": "친절한",
-          "img": "assets/img/heart.jpg",
+          "img": "assets/img/clay-kind.jpg",
           "ex": "He is kind.",
           "exKr": "그는 친절해요."
         },
@@ -1213,7 +1254,7 @@
           "en": "teacher",
           "ipa": "[ˈtiːtʃər]",
           "kr": "선생님",
-          "img": "assets/img/books.jpg",
+          "img": "assets/img/clay-teacher.jpg",
           "ex": "She is my teacher.",
           "exKr": "그녀는 나의 선생님이에요."
         },
@@ -1221,7 +1262,7 @@
           "en": "cute",
           "ipa": "[kjuːt]",
           "kr": "귀여운",
-          "img": "assets/img/flower.jpg",
+          "img": "assets/img/clay-cute.jpg",
           "ex": "The dog is cute.",
           "exKr": "그 개는 귀여워요."
         }
@@ -1229,24 +1270,56 @@
       "practiceLabel": "연습 문제",
       "practice": [
         {
+          "type": "choice",
+          "q": "주어와 be동사를 바르게 짝지은 것은 무엇일까요?",
+          "options": [
+            "I – are",
+            "He – is",
+            "They – am"
+          ],
+          "answer": 1,
+          "explain": "He·She·It에는 is, I에는 am, They에는 are를 써요.",
+          "reviewTag": "주어",
+          "relatedWords": [
+            "student",
+            "friend"
+          ]
+        },
+        {
           "type": "blank",
-          "q": "빈칸에 am, are, is 중 알맞은 말을 넣어 보세요.",
-          "sentence": "I ___ happy.",
+          "q": "빈칸에 알맞은 be동사는 무엇일까요?",
+          "sentence": "We ___ happy.",
           "options": [
             "am",
             "are",
             "is"
           ],
-          "answer": 0,
-          "explain": "'I'에는 am을 써요. I am happy.",
+          "answer": 1,
+          "explain": "'We'에는 are를 써요. We are happy. = 우리는 행복해요.",
           "reviewTag": "be동사",
           "relatedWords": [
             "happy"
           ]
         },
         {
+          "type": "order",
+          "q": "보기 단어를 순서대로 배열해 문장을 쓰세요.",
+          "tokens": [
+            "They",
+            "are",
+            "kind."
+          ],
+          "kr": "그들은 친절해요.",
+          "explain": "주어 They(여러 명)에는 are를 써요. 뜻: 그들은 친절해요. (배열 문제 — 순서가 맞으면 정답)",
+          "reviewTag": "순서",
+          "relatedWords": [
+            "friend",
+            "kind"
+          ]
+        },
+        {
           "type": "blank",
-          "q": "빈칸에 am, are, is 중 알맞은 말을 넣어 보세요.",
+          "q": "빈칸에 알맞은 be동사는 무엇일까요?",
           "sentence": "She ___ a student.",
           "options": [
             "am",
@@ -1258,22 +1331,6 @@
           "reviewTag": "be동사",
           "relatedWords": [
             "student"
-          ]
-        },
-        {
-          "type": "blank",
-          "q": "빈칸에 am, are, is 중 알맞은 말을 넣어 보세요.",
-          "sentence": "They ___ friends.",
-          "options": [
-            "am",
-            "are",
-            "is"
-          ],
-          "answer": 1,
-          "explain": "'They'에는 are를 써요. They are friends.",
-          "reviewTag": "be동사",
-          "relatedWords": [
-            "friend"
           ]
         },
         {
@@ -1310,37 +1367,18 @@
         },
         {
           "type": "reviewPrev",
-          "q": "1-2 복습: Mina is my friend.에서 Mina를 바꿀 수 있는 말은 무엇일까요?",
-          "fromLesson": 2,
-          "sentence": "Mina is my friend.",
+          "q": "1-2 복습: '친구'를 뜻하는 단어는 무엇일까요?",
+          "sentence": "I like my friends.",
           "options": [
-            "He",
-            "She",
-            "It"
-          ],
-          "answer": 1,
-          "explain": "여자 한 명(Mina)은 She로 받아요.",
-          "reviewTag": "대명사",
-          "relatedWords": [
-            "friend"
-          ]
-        },
-        {
-          "type": "replaceNoun",
-          "q": "밑줄 친 명사를 대명사로 바꿔 보세요.",
-          "sentence": "This is a dog. ___ is cute.",
-          "noun": "a dog",
-          "options": [
-            "It",
-            "He",
-            "They"
+            "friend",
+            "school",
+            "teacher"
           ],
           "answer": 0,
-          "explain": "사물이나 동물 하나는 It으로 받아요.",
-          "reviewTag": "대명사",
+          "explain": "'친구'는 friend예요. I like my friends. = 나는 내 친구들을 좋아해요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "dog",
-            "cute"
+            "friend"
           ]
         }
       ],
@@ -1371,67 +1409,67 @@
             "is"
           ],
           "answer": 2,
-          "explain": "'He'에는 is를 써요. He is my teacher.",
+          "explain": "'He'에는 is를 써요. He is my teacher. = 그는 나의 선생님이에요.",
           "reviewTag": "be동사",
           "relatedWords": [
             "teacher"
           ]
         },
         {
-          "type": "mc",
-          "q": "They와 함께 쓰는 be동사는 무엇일까요?",
-          "sentence": "They ___",
+          "type": "blank",
+          "q": "빈칸에 알맞은 be동사는 무엇일까요?",
+          "sentence": "It ___ cute.",
           "options": [
             "am",
             "are",
             "is"
           ],
-          "answer": 1,
-          "explain": "'They'에는 are를 써요.",
+          "answer": 2,
+          "explain": "'It'에는 is를 써요. It is cute. = 그것은 귀여워요.",
           "reviewTag": "be동사",
           "relatedWords": [
-            "friend"
+            "cute"
           ]
         },
         {
           "type": "mc",
           "q": "다음 중 바르게 만든 문장은 무엇일까요?",
-          "sentence": "I am happy. · She are kind. · They is friends.",
+          "sentence": "You are kind. · She are kind. · They is friends.",
           "options": [
-            "I am happy.",
             "She are kind.",
-            "They is friends."
+            "They is friends.",
+            "You are kind."
           ],
-          "answer": 0,
-          "explain": "'She'에는 kind를 붙여 She is kind., 'They'에는 are를 써요.",
+          "answer": 2,
+          "explain": "You에는 are를 써요(You are kind.). She에는 is(She is kind.), They에는 are(They are friends.)를 써요.",
           "reviewTag": "be동사",
           "relatedWords": [
-            "happy",
-            "kind"
+            "kind",
+            "friend"
           ]
         },
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "그들은 학생들이에요.",
           "tokens": [
             "They",
             "are",
             "students."
           ],
-          "explain": "주어 They(여러 명)에는 be동사 are를 써요.",
-          "reviewTag": "문장 구조",
+          "kr": "그들은 학생들이에요.",
+          "explain": "주어 They + be동사 are + 명사 students 순서예요. 뜻: 그들은 학생들이에요.",
+          "reviewTag": "순서",
           "relatedWords": [
             "student"
           ]
         }
       ],
       "summary": [
-        "be동사는 '~이다, ~에 있다, ~한 상태이다'를 나타내요. (am, are, is)",
-        "I am · You are · He/She/It is · We/They are",
-        "be동사 뒤에는 형용사(happy)나 명사(a student)가 와서 상태나 정체를 설명해요."
+        "be동사는 ~이다 · ~하다(어떠하다)를 나타내요. (am, are, is)",
+        "주어에 맞게 I am · He/She/It is · You/We/They are를 써요.",
+        "be동사 뒤에는 상태나 성질을 나타내는 말(happy)이나 명사(a teacher)가 와서 주어를 설명해요."
       ],
-      "audioScript": "오늘은 영어에서 아주 중요한 be동사를 배워 볼 거예요. be동사는 주로 '~이다', '~에 있다', '~한 상태이다'라는 뜻으로 써요. 예를 들어 I am a student. 는 나는 학생이에요. 라는 뜻이고, 여기서 am이 be동사예요. be동사는 주어에 따라 모양이 달라져요. I am, you are, he is, she is, it is, we are, they are. am은 I와, is는 he, she, it과, are는 you, we, they와 함께 써요. 문장으로 확인해 볼게요. I am happy. 는 나는 행복해요. She is kind. 는 그녀는 친절해요. They are students. 는 그들은 학생들이에요. be동사 뒤에는 happy, kind 같은 형용사나 a student, students 같은 명사가 와서 주어의 상태나 정체를 설명해요. 오늘은 I am, You are, He is를 소리 내어 세 번씩 읽어 보세요. 수고했어요.",
+      "audioScript": "오늘은 be동사를 배워 볼 거예요. be동사는 '~이다'나 '~하다(어떠하다)'를 나타내요. am, are, is 세 가지가 있어요. be동사 뒤에는 상태나 성질을 나타내는 말이나 명사가 와서 주어를 설명해요. He is a student. 는 그는 학생이에요. She is a teacher. 는 그녀는 선생님이에요. 그리고 be동사는 주어에 따라 모양이 달라져요. I에는 am을 써요. I am tired. 는 나는 피곤해요. He, She, It에는 is를 써요. She is kind. 는 그녀는 친절해요. You, We, They에는 are를 써요. They are friends. 는 그들은 친구예요. I am, He is, She is, It is, You are, We are, They are. 주어와 be동사의 짝을 소리 내어 세 번씩 읽어 보세요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -1448,7 +1486,7 @@
           {
             "role": "state",
             "label": "상태·설명",
-            "hint": "어떠다"
+            "hint": "어떠하다"
           }
         ],
         "sample": {
@@ -1506,7 +1544,7 @@
           "en": "student",
           "ipa": "[ˈstuːdnt]",
           "kr": "학생",
-          "img": "assets/img/backpack.jpg",
+          "img": "assets/img/clay-student.jpg",
           "ex": "The student reads books.",
           "exKr": "그 학생은 책을 읽어요.",
           "isReview": true,
@@ -1516,7 +1554,7 @@
           "en": "dog",
           "ipa": "[dɔːɡ]",
           "kr": "개",
-          "img": "assets/img/story-park.jpg",
+          "img": "assets/img/clay-dog.jpg",
           "ex": "The dog likes water.",
           "exKr": "그 개는 물을 좋아해요.",
           "isReview": true,
@@ -1526,7 +1564,7 @@
           "en": "school",
           "ipa": "[skuːl]",
           "kr": "학교",
-          "img": "assets/img/story-school.jpg",
+          "img": "assets/img/clay-school.jpg",
           "ex": "I like my school.",
           "exKr": "나는 우리 학교를 좋아해요.",
           "isReview": true,
@@ -1536,7 +1574,7 @@
           "en": "friend",
           "ipa": "[frend]",
           "kr": "친구",
-          "img": "assets/img/heart.jpg",
+          "img": "assets/img/clay-friend.jpg",
           "ex": "I like my friends.",
           "exKr": "나는 내 친구들을 좋아해요.",
           "isReview": true,
@@ -1555,57 +1593,93 @@
       "goals": [
         "일반동사가 행동을 나타낸다는 것을 이해해요.",
         "be동사와 일반동사의 차이를 구분해요.",
-        "한 문장에 동사는 하나만 쓴다는 것을 알아요."
+        "be동사와 일반동사를 나란히 쓰지 않는다는 것을 알아요."
       ],
-      "mission": "오늘의 미션: 행동을 나타내는 일반동사와 상태를 나타내는 be동사를 구별해 봐요!",
+      "mission": "오늘의 미션: 행동을 나타내는 일반동사와 상태나 정체를 설명하는 be동사를 구별해 봐요!",
       "story": {
-        "title": "행동을 나타내는 일반동사 vs 상태를 나타내는 be동사",
+        "title": "일반동사는 행동을, be동사는 상태나 정체를 설명해요",
         "lines": [
-          "지난 시간에 be동사는 \"~이다\", \"~한 상태이다\"처럼 상태나 존재를 설명할 때 쓴다고 배웠어요.",
-          "일반동사는 실제 행동이나 동작을 나타내는 말이에요. play(놀다) · study(공부하다) · sleep(자다) · sing(노래하다) · ride(타다) · go(가다)",
-          "\"I play soccer.\" → 나는 축구를 해요. 여기서 <b>play</b>가 일반동사예요.",
-          "\"I am happy.\" → 나는 행복해요. 여기서 <b>am</b>은 be동사예요.",
-          "일반동사는 행동을 나타내고, be동사는 상태나 존재를 설명해요. 두 동사는 한 문장에 같이 쓰지 않아요.",
-          "두 동사를 이어서 말하는 방법은 나중에 배워요. 오늘은 한 문장에 동사 하나만 써요."
+          "일반동사는 실제로 하는 <b>행동</b>이나 동작을 나타내는 말이에요. (play, study, sleep, sing, ride)",
+          "<b>I play soccer.</b> = 나는 축구를 해요. <b>play</b>가 일반동사예요.",
+          "일반동사 뒤에 남는 말이 있으면 '<b>무엇을?</b>'이라고 물어요. <b>play soccer</b>",
+          "be동사(am, are, is)는 <b class=\"s\">상태나 정체</b>를 설명해요. (He is happy. / He is a student.)",
+          "일반동사(play, study, sleep)는 <b class=\"v\">행동</b>을 나타내요. (He plays soccer.)",
+          "be동사와 일반동사는 <b>나란히 쓰지 않아요</b>. <span class=\"bad\">I am play soccer.</span> <span class=\"x\">✗</span> → <b>I play soccer.</b> <span class=\"ok\">○</span>"
         ],
-        "tip": "\"I am eat pizza.\"처럼 be동사와 일반동사를 이어 붙이면 안 돼요. 오늘은 두 동사의 역할이 다르다는 것만 기억하세요.",
-        "script": "오늘은 일반동사를 배워 볼 거예요. 지난 시간에 be동사는 '~이다', '~한 상태이다'처럼 상태나 존재를 설명할 때 쓴다고 배웠어요. 일반동사는 실제 행동이나 동작을 나타내는 말이에요. 예를 들어 play는 놀다, study는 공부하다, sleep은 자다, sing은 노래하다, ride는 타다, go는 가다라는 뜻이에요. 문장으로 확인해 볼게요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 반대로 I am happy. 는 나는 행복해요. 라는 뜻이고, 여기서 am은 be동사예요. 두 문장을 비교해 보면 차이가 보여요. 일반동사는 행동을 나타내고, be동사는 상태나 존재를 설명해요. 그래서 두 동사는 한 문장에 같이 쓰지 않아요. I am eat pizza 처럼 쓰면 안 되고, I eat pizza 처럼 동사 하나만 써요. 두 동사를 이어서 말하는 방법은 나중에 배워요. 오늘은 한 문장에 동사 하나만 쓰는 것부터 익혀 보세요. 수고했어요.",
-        "sec": 68,
+        "tip": "be동사와 일반동사는 나란히 쓰지 않아요. \"I am play soccer.\"처럼 쓰면 안 돼요. 오늘은 두 동사의 역할이 다르다는 것만 기억하세요.",
+        "script": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 실제로 하는 행동이나 동작을 나타내는 말이에요. play, study, sleep, sing, ride처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep은 행동을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 수고했어요.",
+        "sec": 57,
         "audioSrc": "audio/1-4.mp3",
         "miniChecks": [
           {
-            "afterLine": 3,
-            "title": "중간 확인 · 일반동사와 be동사",
+            "afterLine": 2,
+            "title": "중간 확인 · 개념 ① 일반동사란?",
             "questions": [
               {
                 "id": "mc1",
-                "prompt": "I play soccer.에서 동사는 무엇일까요?",
+                "prompt": "<b>They study English.</b> 에서 일반동사는 무엇일까요?",
                 "options": [
-                  "I",
-                  "play",
-                  "soccer"
+                  "They",
+                  "study",
+                  "English"
                 ],
                 "answer": 1,
-                "explain": "play는 '하다, 놀다'라는 행동을 나타내는 일반동사예요.",
+                "explain": "They study English.에서 행동을 나타내는 study가 일반동사예요.",
                 "reviewTag": "일반동사",
                 "relatedWords": [
-                  "play"
+                  "study"
                 ]
               },
               {
                 "id": "mc2",
-                "prompt": "다음 중 be동사가 들어 있는 문장은 무엇일까요?",
+                "prompt": "다음 중 행동을 나타내는 일반동사가 들어 있는 문장은 무엇일까요?",
                 "options": [
-                  "I play soccer.",
-                  "I am happy.",
-                  "We study English."
+                  "She is sad.",
+                  "He sleeps at night.",
+                  "They are students."
                 ],
                 "answer": 1,
-                "explain": "am은 상태를 설명하는 be동사예요.",
+                "explain": "sleeps는 '자다'라는 행동을 나타내는 일반동사예요. is·are는 be동사예요.",
+                "reviewTag": "일반동사",
+                "relatedWords": [
+                  "sleep"
+                ]
+              }
+            ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② be동사와 일반동사 구별",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "<b>She is a student.</b> 에서 be동사는 무엇일까요?",
+                "options": [
+                  "She",
+                  "is",
+                  "a student"
+                ],
+                "answer": 1,
+                "explain": "She is a student.에서 상태나 정체를 설명하는 be동사는 is예요.",
                 "reviewTag": "be동사",
                 "relatedWords": [
+                  "student"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "빈칸에 알맞은 말은 무엇일까요? <b>They ___ soccer.</b>",
+                "options": [
                   "play",
-                  "study"
+                  "is",
+                  "am"
+                ],
+                "answer": 0,
+                "explain": "축구를 하는 행동이니까 일반동사 play를 써요. be동사는 나란히 쓰지 않아요.",
+                "reviewTag": "일반동사",
+                "relatedWords": [
+                  "play",
+                  "soccer"
                 ]
               }
             ]
@@ -1632,24 +1706,6 @@
           ]
         },
         {
-          "en": "She sings at night.",
-          "kr": "그녀는 밤에 노래해요.",
-          "blocks": [
-            {
-              "text": "She",
-              "role": "subject"
-            },
-            {
-              "text": "sings",
-              "role": "verb"
-            },
-            {
-              "text": "at night.",
-              "role": "object"
-            }
-          ]
-        },
-        {
           "en": "We study English.",
           "kr": "우리는 영어를 공부해요.",
           "blocks": [
@@ -1668,11 +1724,29 @@
           ]
         },
         {
-          "en": "He is happy.",
-          "kr": "그는 행복해요.",
+          "en": "I ride a bike.",
+          "kr": "나는 자전거를 타요.",
           "blocks": [
             {
-              "text": "He",
+              "text": "I",
+              "role": "subject"
+            },
+            {
+              "text": "ride",
+              "role": "verb"
+            },
+            {
+              "text": "a bike.",
+              "role": "object"
+            }
+          ]
+        },
+        {
+          "en": "She is a student.",
+          "kr": "그녀는 학생이에요.",
+          "blocks": [
+            {
+              "text": "She",
               "role": "subject"
             },
             {
@@ -1680,7 +1754,7 @@
               "role": "verb"
             },
             {
-              "text": "happy.",
+              "text": "a student.",
               "role": "state"
             }
           ]
@@ -1692,7 +1766,7 @@
           "en": "play",
           "ipa": "[pleɪ]",
           "kr": "놀다 · 하다",
-          "img": "assets/img/soccer.jpg",
+          "img": "assets/img/clay-play.jpg",
           "ex": "I play soccer.",
           "exKr": "나는 축구를 해요."
         },
@@ -1700,7 +1774,7 @@
           "en": "study",
           "ipa": "[ˈstʌdi]",
           "kr": "공부하다",
-          "img": "assets/img/pencil.jpg",
+          "img": "assets/img/clay-study.jpg",
           "ex": "We study English.",
           "exKr": "우리는 영어를 공부해요."
         },
@@ -1708,7 +1782,7 @@
           "en": "sleep",
           "ipa": "[sliːp]",
           "kr": "자다",
-          "img": "assets/img/clock.jpg",
+          "img": "assets/img/clay-sleep.jpg",
           "ex": "I sleep at night.",
           "exKr": "나는 밤에 자요."
         },
@@ -1716,7 +1790,7 @@
           "en": "sing",
           "ipa": "[sɪŋ]",
           "kr": "노래하다",
-          "img": "assets/img/music.jpg",
+          "img": "assets/img/clay-sing.jpg",
           "ex": "We sing songs.",
           "exKr": "우리는 노래를 불러요."
         },
@@ -1724,17 +1798,17 @@
           "en": "ride",
           "ipa": "[raɪd]",
           "kr": "타다",
-          "img": "assets/img/bike.jpg",
+          "img": "assets/img/clay-ride.jpg",
           "ex": "I ride a bike.",
           "exKr": "나는 자전거를 타요."
         },
         {
-          "en": "go",
-          "ipa": "[ɡoʊ]",
-          "kr": "가다",
-          "img": "assets/img/map.jpg",
-          "ex": "We go to school.",
-          "exKr": "우리는 학교에 가요."
+          "en": "soccer",
+          "ipa": "[ˈsɑːkər]",
+          "kr": "축구",
+          "img": "assets/img/clay-soccer.jpg",
+          "ex": "I like soccer.",
+          "exKr": "나는 축구를 좋아해요."
         }
       ],
       "practiceLabel": "연습 문제",
@@ -1764,7 +1838,7 @@
               "g": 1
             }
           ],
-          "explain": "play·sing은 행동을 나타내는 일반동사, am·is는 상태를 나타내는 be동사예요.",
+          "explain": "play·sing은 행동을 나타내는 일반동사, am·is는 상태나 정체를 설명하는 be동사예요.",
           "reviewTag": "일반동사",
           "relatedWords": [
             "play",
@@ -1789,38 +1863,38 @@
         {
           "type": "choice",
           "q": "다음 문장의 중심 동사는 be동사일까요, 일반동사일까요?",
-          "sentence": "They go to school.",
+          "sentence": "They play soccer.",
           "options": [
             "be동사",
             "일반동사"
           ],
           "answer": 1,
-          "explain": "go는 '가다'라는 행동을 나타내는 일반동사예요.",
+          "explain": "play는 '놀다 · 하다'라는 행동을 나타내는 일반동사예요.",
           "reviewTag": "일반동사",
           "relatedWords": [
-            "go"
+            "play",
+            "soccer"
           ]
         },
         {
-          "type": "blank",
+          "type": "choice",
           "q": "빈칸에 알맞은 말은 무엇일까요?",
-          "sentence": "I ___ pizza.",
+          "sentence": "I like ___.",
           "options": [
-            "eat",
-            "am",
-            "is"
+            "soccer",
+            "study",
+            "sleep"
           ],
           "answer": 0,
-          "explain": "'먹는다'는 행동이니까 일반동사 eat을 써요. am, is 같은 be동사와 함께 쓰지 않아요.",
-          "reviewTag": "일반동사",
+          "explain": "'축구'는 soccer예요. I like soccer. = 나는 축구를 좋아해요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "eat"
+            "soccer"
           ]
         },
         {
           "type": "reviewPrev",
           "q": "1-3 복습: They ___ students. 빈칸에 알맞은 be동사는 무엇일까요?",
-          "fromLesson": 3,
           "sentence": "They ___ students.",
           "options": [
             "am",
@@ -1835,20 +1909,18 @@
           ]
         },
         {
-          "type": "replaceNoun",
-          "q": "밑줄 친 명사를 대명사로 바꿔 보세요.",
-          "sentence": "Tom and Mina play soccer. ___ play soccer.",
-          "noun": "Tom and Mina",
-          "options": [
-            "He",
+          "type": "order",
+          "q": "보기 단어를 순서대로 배열해 문장을 쓰세요.",
+          "tokens": [
             "They",
-            "It"
+            "ride",
+            "bikes."
           ],
-          "answer": 1,
-          "explain": "두 사람 이상(Tom and Mina)은 They로 받아요.",
-          "reviewTag": "대명사",
+          "kr": "그들은 자전거를 타요.",
+          "explain": "주어 They + 일반동사 ride + 목적어 bikes 순서예요. 뜻: 그들은 자전거를 타요. (배열 문제 — 순서가 맞으면 정답)",
+          "reviewTag": "순서",
           "relatedWords": [
-            "play"
+            "ride"
           ]
         }
       ],
@@ -1863,10 +1935,11 @@
             "student"
           ],
           "answer": 1,
-          "explain": "'play(놀다, 하다)'는 행동을 나타내는 일반동사예요.",
+          "explain": "play(놀다, 하다)는 행동을 나타내는 일반동사예요. happy는 상태나 성질을 나타내는 말, student는 명사예요.",
           "reviewTag": "일반동사",
           "relatedWords": [
-            "play"
+            "play",
+            "student"
           ]
         },
         {
@@ -1874,16 +1947,16 @@
           "q": "다음 중 be동사가 들어 있는 문장은 무엇일까요?",
           "sentence": "be동사 = am · is · are",
           "options": [
-            "I play soccer.",
+            "I like soccer.",
             "I read books.",
             "I am tired."
           ],
           "answer": 2,
-          "explain": "'I am tired.'의 am은 be동사예요.",
+          "explain": "'I am tired.'의 am은 be동사예요. 나머지 두 문장에는 일반동사 like, read가 들어 있어요.",
           "reviewTag": "be동사",
           "relatedWords": [
-            "read",
-            "play"
+            "like",
+            "read"
           ]
         },
         {
@@ -1899,49 +1972,49 @@
           "explain": "'He runs fast.'의 runs는 달리는 행동을 나타내는 일반동사예요.",
           "reviewTag": "일반동사",
           "relatedWords": [
-            "run"
+            "run",
+            "student"
           ]
         },
         {
           "type": "blank",
           "q": "빈칸에 알맞은 말은 무엇일까요?",
-          "sentence": "I ___ pizza.",
+          "sentence": "I ___ a book.",
           "options": [
-            "eat",
+            "read",
             "am",
             "is"
           ],
           "answer": 0,
-          "explain": "'먹는다'는 행동이니까 일반동사 eat을 써요. am, is 같은 be동사와 함께 쓰지 않아요.",
+          "explain": "'읽는다'는 행동이니까 일반동사 read를 써요. am, is는 be동사라서 나란히 쓰지 않아요.",
           "reviewTag": "일반동사",
           "relatedWords": [
-            "eat"
+            "read"
           ]
         },
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "우리는 함께 영어를 공부해요.",
           "tokens": [
             "We",
             "study",
             "English",
             "together."
           ],
-          "explain": "주어 We + 일반동사 study + 목적어 English 순서로 만들어요.",
-          "reviewTag": "문장 구조",
+          "kr": "우리는 함께 영어를 공부해요.",
+          "explain": "주어 We + 일반동사 study + 목적어 English + together 순서예요. 뜻: 우리는 함께 영어를 공부해요.",
+          "reviewTag": "순서",
           "relatedWords": [
             "study"
           ]
         }
       ],
       "summary": [
-        "일반동사는 행동을 나타내요. (play, study, sleep, sing, ride, go)",
-        "be동사는 상태나 존재를 설명해요. (am, are, is)",
-        "한 문장에 동사는 하나만 써요. (X: I am eat pizza. → O: I eat pizza.)",
-        "두 동사를 이어서 말하는 방법은 나중에 배워요."
+        "일반동사는 행동을 나타내요. (play · study · sleep · sing · ride)",
+        "be동사는 상태나 정체를 설명해요. (am · are · is)",
+        "be동사와 일반동사는 나란히 쓰지 않아요. (I am play soccer. ✗ → I play soccer. ○)"
       ],
-      "audioScript": "오늘은 일반동사를 배워 볼 거예요. 지난 시간에 be동사는 '~이다', '~한 상태이다'처럼 상태나 존재를 설명할 때 쓴다고 배웠어요. 일반동사는 실제 행동이나 동작을 나타내는 말이에요. 예를 들어 play는 놀다, study는 공부하다, sleep은 자다, sing은 노래하다, ride는 타다, go는 가다라는 뜻이에요. 문장으로 확인해 볼게요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 반대로 I am happy. 는 나는 행복해요. 라는 뜻이고, 여기서 am은 be동사예요. 두 문장을 비교해 보면 차이가 보여요. 일반동사는 행동을 나타내고, be동사는 상태나 존재를 설명해요. 그래서 두 동사는 한 문장에 같이 쓰지 않아요. I am eat pizza 처럼 쓰면 안 되고, I eat pizza 처럼 동사 하나만 써요. 두 동사를 이어서 말하는 방법은 나중에 배워요. 오늘은 한 문장에 동사 하나만 쓰는 것부터 익혀 보세요. 수고했어요.",
+      "audioScript": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 실제로 하는 행동이나 동작을 나타내는 말이에요. play, study, sleep, sing, ride처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep은 행동을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -1963,7 +2036,7 @@
           {
             "role": "state",
             "label": "상태·설명",
-            "hint": "어떠다"
+            "hint": "어떠하다"
           }
         ],
         "sample": {
@@ -1986,13 +2059,13 @@
         },
         "compare": [
           {
-            "title": "행동 vs 상태",
+            "title": "행동 vs 상태·정체",
             "arrow": "↔",
             "pairs": [
               {
                 "a": "I play soccer.",
                 "b": "I am happy.",
-                "note": "행동(일반동사) ↔ 상태(be동사)"
+                "note": "행동(일반동사) ↔ 상태·정체(be동사)"
               },
               {
                 "a": "She sings at night.",
@@ -2036,9 +2109,9 @@
           "en": "read",
           "ipa": "[riːd]",
           "kr": "읽다",
-          "img": "assets/img/books.jpg",
-          "ex": "We read books.",
-          "exKr": "우리는 책을 읽어요.",
+          "img": "assets/img/clay-read.jpg",
+          "ex": "She reads books.",
+          "exKr": "그녀는 책을 읽어요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -2046,9 +2119,9 @@
           "en": "like",
           "ipa": "[laɪk]",
           "kr": "좋아하다",
-          "img": "assets/img/heart.jpg",
-          "ex": "I like pizza.",
-          "exKr": "나는 피자를 좋아해요.",
+          "img": "assets/img/clay-like.jpg",
+          "ex": "I like apples.",
+          "exKr": "나는 사과를 좋아해요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -2056,7 +2129,7 @@
           "en": "student",
           "ipa": "[ˈstuːdnt]",
           "kr": "학생",
-          "img": "assets/img/backpack.jpg",
+          "img": "assets/img/clay-student.jpg",
           "ex": "The student reads books.",
           "exKr": "그 학생은 책을 읽어요.",
           "isReview": true,
@@ -2079,14 +2152,14 @@
       ],
       "mission": "오늘의 미션: 이번 주에 배운 문장 뼈대를 꺼내서 짧은 영어 문장 세 개를 스스로 분석해 봐요!",
       "story": {
-        "title": "배운 문장의 뼈대 세 가지를 한 번에 정리해요",
+        "title": "1주차에 배운 문장 뼈대는 세 가지예요",
         "lines": [
-          "이번 주 마지막 시간이에요. 지금까지 배운 내용을 한 번에 정리해 봐요.",
-          "문장을 읽을 때 가장 먼저 확인할 것은 주어와 동사예요.",
-          "① 주어 + 동사 — I run. (나는 달려요.) 목적어가 없어도 되는 문장이에요.",
-          "② 주어 + 동사 + 목적어 — I like apples. (나는 사과를 좋아해요.) 동사의 행동이 사과에게 향해요.",
-          "③ 주어 + be동사 + 상태 설명 — She is happy. (그녀는 행복해요.) 상태를 설명해서 목적어가 없어요.",
-          "세 가지 중 어느 뼈대인지 먼저 생각하면, 모르는 단어가 있어도 문장의 뜻을 절반은 잡을 수 있어요."
+          "① 주어 + 동사 — <b>I run.</b> (나는 달려요.) 목적어가 없어도 돼요.",
+          "② 주어 + 동사 + 목적어 — <b>I like apples.</b> (나는 사과를 좋아해요.)",
+          "③ 주어 + be동사 + 상태 설명 — <b>She is happy.</b> (그녀는 행복해요.)",
+          "동사 앞 덩어리에서 <b class=\"s\">누가</b>를 찾아 주어를 정해요. (Mina, My sister)",
+          "동사를 보고 <b>일반동사</b>인지 <b class=\"v\">be동사</b>인지 가려요.",
+          "동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. 남는 말이 없으면 목적어가 없어요."
         ],
         "tip": "문장을 볼 때 단어를 하나씩 해석하기 전에, 주어와 동사를 먼저 찾는 습관을 기억하세요!",
         "analysis": [
@@ -2146,42 +2219,81 @@
             ]
           }
         ],
-        "script": "이번 주 마지막 시간이에요. 지금까지 배운 내용을 한 번에 정리해 볼게요. 문장을 읽을 때 가장 먼저 확인할 것은 주어와 동사예요. 1주차에서 배운 문장 뼈대는 세 가지예요. 첫 번째, 주어와 동사만 있는 문장이에요. I run. 은 나는 달려요. 라는 뜻이고, 목적어가 없어도 되는 문장이에요. 두 번째, 주어와 동사 뒤에 목적어가 오는 문장이에요. I like apples. 는 나는 사과를 좋아해요. 라는 뜻이고, 동사의 행동이 사과에게 향해요. 세 번째, 주어 뒤에 be동사가 오고 상태를 설명하는 문장이에요. She is happy. 는 그녀는 행복해요. 라는 뜻이고, 상태를 설명해서 목적어가 없어요. 이렇게 세 가지 중 어느 뼈대인지 먼저 생각하면, 모르는 단어가 있어도 문장의 뜻을 절반은 잡을 수 있어요. 이제 직접 문장을 분석해 볼게요. I run. 은 I가 주어, run이 동사예요. I like apples. 는 I가 주어, like가 동사, apples가 목적어예요. She is happy. 는 She가 주어, is가 be동사, happy가 상태 설명이에요. 다음 주에는 긴 영어 단어를 소리로 읽는 방법과 문맥에서 뜻을 잡는 방법을 배워요. 오늘 수고했어요.",
-        "sec": 74,
+        "script": "이번 주 마지막 시간이에요. 1주차에서 배운 문장 뼈대 세 가지를 정리해 볼게요. 첫 번째, 주어와 동사만 있는 문장이에요. I run. 은 나는 달려요. 라는 뜻이고, 목적어가 없어도 돼요. 두 번째, 주어와 동사 뒤에 목적어가 오는 문장이에요. I like apples. 는 나는 사과를 좋아해요. 라는 뜻이에요. 세 번째, 주어와 be동사 뒤에 상태 설명이 오는 문장이에요. She is happy. 는 그녀는 행복해요. 라는 뜻이에요. 문장을 볼 때는 주어, 동사, 나머지 순서로 봐요. 동사 앞 덩어리에서 누가를 찾아 주어를 정하고, 동사를 보고 일반동사인지 be동사인지 가려요. 동사 뒤에 남는 말이 있으면 무엇을이라고 물어 목적어를 찾아요. 남는 말이 없으면 목적어가 없어요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 가 아니라 I play soccer. 라고 해요. 오늘 수고했어요.",
+        "sec": 61,
         "audioSrc": "audio/1-5.mp3",
         "miniChecks": [
           {
-            "afterLine": 4,
-            "title": "중간 확인 · 세 가지 뼈대",
+            "afterLine": 2,
+            "title": "중간 확인 · 개념 ① 세 가지 문장 뼈대",
             "questions": [
               {
                 "id": "mc1",
-                "prompt": "I like apples.에서 목적어는 무엇일까요?",
+                "prompt": "<b>She is happy.</b> 는 몇 번 뼈대일까요?",
                 "options": [
-                  "I",
-                  "like",
-                  "apples"
+                  "주어+동사",
+                  "주어+동사+목적어",
+                  "주어+be동사+상태"
                 ],
                 "answer": 2,
-                "explain": "'무엇을 좋아해요?'에 답하는 apples가 목적어예요.",
-                "reviewTag": "목적어 찾기",
+                "explain": "She(주어) + is(be동사) + happy(상태 설명) 순서라서 ③번 뼈대예요.",
+                "reviewTag": "뼈대",
                 "relatedWords": [
-                  "like"
+                  "happy"
                 ]
               },
               {
                 "id": "mc2",
-                "prompt": "She is happy.에서 be동사는 무엇일까요?",
+                "prompt": "<b>Mina likes flowers.</b> 는 몇 번 뼈대일까요?",
                 "options": [
-                  "She",
-                  "is",
-                  "happy"
+                  "주어+동사",
+                  "주어+동사+목적어",
+                  "주어+be동사+상태"
                 ],
                 "answer": 1,
-                "explain": "is는 be동사예요. happy는 She의 상태를 설명해요.",
-                "reviewTag": "be동사",
+                "explain": "likes 뒤에 목적어 flowers가 와서 ②번 뼈대예요.",
+                "reviewTag": "뼈대",
                 "relatedWords": [
-                  "happy"
+                  "like",
+                  "flower"
+                ]
+              }
+            ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② 주어·동사·목적어 찾기",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "<b>Mina reads a letter.</b> 에서 동사는 무엇일까요?",
+                "options": [
+                  "Mina",
+                  "reads",
+                  "a letter"
+                ],
+                "answer": 1,
+                "explain": "'읽다'라는 행동을 나타내는 reads가 동사예요. a letter는 목적어예요.",
+                "reviewTag": "동사",
+                "relatedWords": [
+                  "read",
+                  "letter"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "<b>They like gifts.</b> 에서 목적어는 무엇일까요?",
+                "options": [
+                  "They",
+                  "like",
+                  "gifts"
+                ],
+                "answer": 2,
+                "explain": "'무엇을 좋아해요?'에 답하는 gifts가 목적어예요.",
+                "reviewTag": "목적어",
+                "relatedWords": [
+                  "like",
+                  "gift"
                 ]
               }
             ]
@@ -2264,7 +2376,7 @@
           "en": "gift",
           "ipa": "[ɡɪft]",
           "kr": "선물",
-          "img": "assets/img/gift.jpg",
+          "img": "assets/img/clay-gift.jpg",
           "ex": "I like gifts.",
           "exKr": "나는 선물을 좋아해요."
         },
@@ -2272,7 +2384,7 @@
           "en": "letter",
           "ipa": "[ˈletər]",
           "kr": "편지",
-          "img": "assets/img/letter.jpg",
+          "img": "assets/img/clay-letter.jpg",
           "ex": "I read a letter.",
           "exKr": "나는 편지를 읽어요."
         },
@@ -2280,7 +2392,7 @@
           "en": "camera",
           "ipa": "[ˈkæmərə]",
           "kr": "카메라",
-          "img": "assets/img/camera.jpg",
+          "img": "assets/img/clay-camera.jpg",
           "ex": "I like my camera.",
           "exKr": "나는 내 카메라를 좋아해요."
         },
@@ -2288,7 +2400,7 @@
           "en": "flower",
           "ipa": "[ˈflaʊər]",
           "kr": "꽃",
-          "img": "assets/img/flower.jpg",
+          "img": "assets/img/clay-flower.jpg",
           "ex": "I like flowers.",
           "exKr": "나는 꽃을 좋아해요."
         },
@@ -2296,17 +2408,17 @@
           "en": "star",
           "ipa": "[stɑːr]",
           "kr": "별",
-          "img": "assets/img/star.jpg",
+          "img": "assets/img/clay-star.jpg",
           "ex": "I like stars.",
           "exKr": "나는 별을 좋아해요."
         },
         {
-          "en": "soccer",
-          "ipa": "[ˈsɑːkər]",
-          "kr": "축구",
-          "img": "assets/img/soccer.jpg",
-          "ex": "I play soccer.",
-          "exKr": "나는 축구를 해요."
+          "en": "park",
+          "ipa": "[pɑːrk]",
+          "kr": "공원",
+          "img": "assets/img/clay-park.jpg",
+          "ex": "I like parks.",
+          "exKr": "나는 공원을 좋아해요."
         }
       ],
       "practiceLabel": "연습 문제",
@@ -2322,7 +2434,7 @@
           ],
           "answer": 1,
           "explain": "likes 뒤에 목적어 music이 와서 ② 주어+동사+목적어 뼈대예요.",
-          "reviewTag": "문장 구조",
+          "reviewTag": "뼈대",
           "relatedWords": [
             "like"
           ]
@@ -2354,7 +2466,7 @@
             }
           ],
           "explain": "목적어가 없으면 ①, 목적어가 있으면 ②, be동사 뒤에 상태 설명이 오면 ③이에요.",
-          "reviewTag": "문장 구조",
+          "reviewTag": "뼈대",
           "relatedWords": [
             "like",
             "happy",
@@ -2362,9 +2474,24 @@
           ]
         },
         {
+          "type": "choice",
+          "q": "다음 중 세 가지 뼈대에 맞지 않는 문장은 무엇일까요?",
+          "options": [
+            "I run.",
+            "He is happy.",
+            "I am play soccer."
+          ],
+          "answer": 2,
+          "explain": "be동사와 일반동사는 나란히 쓰지 않아요. I play soccer.처럼 일반동사만 써요.",
+          "reviewTag": "동사",
+          "relatedWords": [
+            "play",
+            "happy"
+          ]
+        },
+        {
           "type": "reviewPrev",
           "q": "1-4 복습: I ___ soccer. 빈칸에 알맞은 말은 무엇일까요?",
-          "fromLesson": 4,
           "sentence": "I ___ soccer.",
           "options": [
             "play",
@@ -2372,8 +2499,8 @@
             "am"
           ],
           "answer": 0,
-          "explain": "축구를 하는 행동이니까 일반동사 play를 써요.",
-          "reviewTag": "일반동사",
+          "explain": "축구를 하는 행동이니까 일반동사 play를 써요. be동사는 나란히 쓰지 않아요.",
+          "reviewTag": "동사",
           "relatedWords": [
             "play"
           ]
@@ -2389,60 +2516,60 @@
           ],
           "answer": 0,
           "explain": "읽는 대상인 목적어에는 'a book'처럼 명사가 와요. is, am은 be동사라서 동사 read와 함께 쓰지 않아요.",
-          "reviewTag": "목적어 찾기",
+          "reviewTag": "목적어",
           "relatedWords": [
             "read"
           ]
         },
         {
-          "type": "replaceNoun",
-          "q": "밑줄 친 명사를 대명사로 바꿔 보세요.",
-          "sentence": "Tom likes apples. ___ likes apples.",
-          "noun": "Tom",
-          "options": [
-            "He",
-            "She",
-            "They"
+          "type": "order",
+          "q": "보기 단어를 순서대로 배열해 문장을 쓰세요.",
+          "tokens": [
+            "We",
+            "like",
+            "flowers."
           ],
-          "answer": 0,
-          "explain": "남자 한 명(Tom)은 He로 받아요.",
-          "reviewTag": "대명사",
+          "kr": "우리는 꽃을 좋아해요.",
+          "explain": "주어 We + 동사 like + 목적어 flowers 순서예요. 뜻: 우리는 꽃을 좋아해요. (배열 문제 — 순서가 맞으면 정답)",
+          "reviewTag": "순서",
           "relatedWords": [
-            "like"
+            "like",
+            "flower"
           ]
         }
       ],
       "quiz": [
         {
           "type": "mc",
-          "q": "주어의 역할은 무엇일까요?",
-          "sentence": "주어 = ?",
+          "q": "다음 문장은 몇 번 뼈대일까요?",
+          "sentence": "They play soccer.",
           "options": [
-            "행동이나 상태의 주체",
-            "행동을 나타내는 말",
-            "행동의 대상"
+            "① 주어+동사",
+            "② 주어+동사+목적어",
+            "③ 주어+be동사+상태"
           ],
-          "answer": 0,
-          "explain": "주어는 행동이나 상태의 주체, 즉 '누가'를 알려줘요.",
-          "reviewTag": "주어 찾기",
+          "answer": 1,
+          "explain": "They(주어) + play(동사) + soccer(목적어) 순서라서 ②번 뼈대예요.",
+          "reviewTag": "뼈대",
           "relatedWords": [
             "play"
           ]
         },
         {
           "type": "mc",
-          "q": "다음 문장에서 일반동사는 무엇일까요?",
-          "sentence": "They play soccer.",
+          "q": "다음 문장에서 주어는 무엇일까요?",
+          "sentence": "Tom likes gifts.",
           "options": [
-            "They",
-            "play",
-            "soccer"
+            "Tom",
+            "likes",
+            "gifts"
           ],
-          "answer": 1,
-          "explain": "'play'는 행동을 나타내는 일반동사예요.",
-          "reviewTag": "동사 찾기",
+          "answer": 0,
+          "explain": "동사 likes 앞에서 '누가'를 알려주는 Tom이 주어예요. likes는 동사, gifts는 목적어예요.",
+          "reviewTag": "주어",
           "relatedWords": [
-            "play"
+            "like",
+            "gift"
           ]
         },
         {
@@ -2455,8 +2582,8 @@
             "happy"
           ],
           "answer": 1,
-          "explain": "'is'는 be동사예요.",
-          "reviewTag": "be동사",
+          "explain": "'is'는 be동사예요. happy는 주어의 상태를 설명해요.",
+          "reviewTag": "동사",
           "relatedWords": [
             "happy"
           ]
@@ -2471,8 +2598,8 @@
             "am"
           ],
           "answer": 0,
-          "explain": "'먹는다'는 행동이니까 일반동사 eat을 써요.",
-          "reviewTag": "일반동사",
+          "explain": "'먹는다'는 행동이니까 일반동사 eat을 써요. is, am은 be동사라서 나란히 쓰지 않아요.",
+          "reviewTag": "동사",
           "relatedWords": [
             "eat"
           ]
@@ -2480,25 +2607,24 @@
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "나는 축구를 해요.",
           "tokens": [
-            "I",
-            "play",
-            "soccer."
+            "They",
+            "like",
+            "parks."
           ],
-          "explain": "주어 I + 동사 play + 목적어 soccer 순서예요.",
-          "reviewTag": "문장 구조",
+          "kr": "그들은 공원을 좋아해요.",
+          "explain": "주어 They + 동사 like + 목적어 parks 순서예요. 뜻: 그들은 공원을 좋아해요.",
+          "reviewTag": "순서",
           "relatedWords": [
-            "play",
-            "soccer"
+            "like",
+            "park"
           ]
         }
       ],
       "summary": [
-        "① 주어 + 동사 (I run.)",
-        "② 주어 + 동사 + 목적어 (I like apples.)",
-        "③ 주어 + be동사 + 상태 설명 (She is happy.)",
-        "be동사(is, am, are)와 일반동사(play, read, like)는 한 문장에 같이 쓰지 않아요."
+        "① 주어 + 동사 · ② 주어 + 동사 + 목적어 · ③ 주어 + be동사 + 상태 설명",
+        "I run. · I like apples. · She is happy. 세 가지 뼈대를 구분해요.",
+        "be동사와 일반동사는 나란히 쓰지 않아요. (I am play soccer. ✗ → I play soccer. ○)"
       ],
       "weekMission": [
         "주어와 동사를 구분할 수 있어요.",
@@ -2508,7 +2634,7 @@
         "세 가지 뼈대로 간단한 영어 문장을 분석할 수 있어요."
       ],
       "nextTeaser": "다음 주 예고: 긴 영어 단어를 소리로 읽는 방법과 문맥에서 뜻을 잡는 방법을 배워요!",
-      "audioScript": "이번 주 마지막 시간이에요. 지금까지 배운 내용을 한 번에 정리해 볼게요. 문장을 읽을 때 가장 먼저 확인할 것은 주어와 동사예요. 1주차에서 배운 문장 뼈대는 세 가지예요. 첫 번째, 주어와 동사만 있는 문장이에요. I run. 은 나는 달려요. 라는 뜻이고, 목적어가 없어도 되는 문장이에요. 두 번째, 주어와 동사 뒤에 목적어가 오는 문장이에요. I like apples. 는 나는 사과를 좋아해요. 라는 뜻이고, 동사의 행동이 사과에게 향해요. 세 번째, 주어 뒤에 be동사가 오고 상태를 설명하는 문장이에요. She is happy. 는 그녀는 행복해요. 라는 뜻이고, 상태를 설명해서 목적어가 없어요. 이렇게 세 가지 중 어느 뼈대인지 먼저 생각하면, 모르는 단어가 있어도 문장의 뜻을 절반은 잡을 수 있어요. 이제 직접 문장을 분석해 볼게요. I run. 은 I가 주어, run이 동사예요. I like apples. 는 I가 주어, like가 동사, apples가 목적어예요. She is happy. 는 She가 주어, is가 be동사, happy가 상태 설명이에요. 다음 주에는 긴 영어 단어를 소리로 읽는 방법과 문맥에서 뜻을 잡는 방법을 배워요. 오늘 수고했어요.",
+      "audioScript": "이번 주 마지막 시간이에요. 1주차에서 배운 문장 뼈대 세 가지를 정리해 볼게요. 첫 번째, 주어와 동사만 있는 문장이에요. I run. 은 나는 달려요. 라는 뜻이고, 목적어가 없어도 돼요. 두 번째, 주어와 동사 뒤에 목적어가 오는 문장이에요. I like apples. 는 나는 사과를 좋아해요. 라는 뜻이에요. 세 번째, 주어와 be동사 뒤에 상태 설명이 오는 문장이에요. She is happy. 는 그녀는 행복해요. 라는 뜻이에요. 문장을 볼 때는 주어, 동사, 나머지 순서로 봐요. 동사 앞 덩어리에서 누가를 찾아 주어를 정하고, 동사를 보고 일반동사인지 be동사인지 가려요. 동사 뒤에 남는 말이 있으면 무엇을이라고 물어 목적어를 찾아요. 남는 말이 없으면 목적어가 없어요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 가 아니라 I play soccer. 라고 해요. 오늘 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -2530,7 +2656,7 @@
           {
             "role": "state",
             "label": "상태·설명",
-            "hint": "어떠다"
+            "hint": "어떠하다"
           }
         ],
         "sample": {
@@ -2564,7 +2690,7 @@
               {
                 "a": "I like apples.",
                 "b": "She is happy.",
-                "note": "일반동사 ↔ be동사+상태"
+                "note": "일반동사 ↔ be동사+상태 설명"
               }
             ]
           }
@@ -2583,7 +2709,7 @@
           "en": "like",
           "ipa": "[laɪk]",
           "kr": "좋아하다",
-          "img": "assets/img/heart.jpg",
+          "img": "assets/img/clay-like.jpg",
           "ex": "I like apples.",
           "exKr": "나는 사과를 좋아해요.",
           "isReview": true,
@@ -2593,9 +2719,9 @@
           "en": "happy",
           "ipa": "[ˈhæpi]",
           "kr": "행복한",
-          "img": "assets/img/star.jpg",
-          "ex": "She is happy.",
-          "exKr": "그녀는 행복해요.",
+          "img": "assets/img/clay-happy.jpg",
+          "ex": "I am happy.",
+          "exKr": "나는 행복해요.",
           "isReview": true,
           "fromLesson": 3
         },
@@ -2603,9 +2729,9 @@
           "en": "play",
           "ipa": "[pleɪ]",
           "kr": "놀다 · 하다",
-          "img": "assets/img/soccer.jpg",
-          "ex": "They play soccer.",
-          "exKr": "그들은 축구를 해요.",
+          "img": "assets/img/clay-play.jpg",
+          "ex": "I play soccer.",
+          "exKr": "나는 축구를 해요.",
           "isReview": true,
           "fromLesson": 4
         },
@@ -2613,9 +2739,9 @@
           "en": "read",
           "ipa": "[riːd]",
           "kr": "읽다",
-          "img": "assets/img/books.jpg",
-          "ex": "I read books.",
-          "exKr": "나는 책을 읽어요.",
+          "img": "assets/img/clay-read.jpg",
+          "ex": "She reads books.",
+          "exKr": "그녀는 책을 읽어요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -2624,8 +2750,8 @@
           "ipa": "[iːt]",
           "kr": "먹다",
           "img": "assets/img/burger.jpg",
-          "ex": "I eat pizza.",
-          "exKr": "나는 피자를 먹어요.",
+          "ex": "Tom eats an apple.",
+          "exKr": "톰은 사과를 먹어요.",
           "isReview": true,
           "fromLesson": 1
         }

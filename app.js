@@ -2397,6 +2397,14 @@
     return h;
   }
 
+  function reviewLinesOf(l) {
+    var st = (l && l.story) || {};
+    if (st.lines && st.lines.length) return st.lines;
+    var out = [];
+    (st.sections || []).forEach(function (s) { out = out.concat(s.lines || []); });
+    return out;
+  }
+
   function viewReview() {
     var lec = state.lec;
     if (!lec) { setRoute('home'); return viewHome(); }
@@ -2410,7 +2418,7 @@
       '<h3 class="h-step">' + esc(l.title) + '</h3>' +
       '<p class="h-sub">선생님 설명을 다시 듣고, 핵심 요약을 확인한 뒤 도전해요.</p>' +
       lessonImgHTML(l) +
-      '<div class="review-lines">' + l.story.lines.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
+      '<div class="review-lines">' + reviewLinesOf(l).map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
       (l.story.tip ? '<div class="story-tip"><span class="tip-ic">💡</span><span>' + l.story.tip + '</span></div>' : '') +
       '<div class="audio-card" style="margin-top:16px"><button class="audio-play" data-act="review-audio" aria-label="선생님 설명 듣기"><span class="i-play">' + I.play + '</span></button>' +
       '<div style="flex:1;min-width:0;font-size:13.5px;font-weight:700;color:#223247">선생님 설명 다시 듣기</div></div>' +
