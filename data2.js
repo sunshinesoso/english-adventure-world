@@ -12,27 +12,27 @@
       "title": "나는 왜 me가 될까?",
       "sub": "(주격 · 목적격)",
       "img": "assets/story-3-1.png",
-      "goal": "주격과 목적격을 구분하고, 문장에서 알맞은 대명사를 골라 쓸 수 있어요.",
+      "goal": "주격과 목적격을 구분해 알맞은 대명사를 골라 쓸 수 있어요.",
       "goals": [
         "행동하는 사람은 주격, 행동을 받는 대상은 목적격임을 알아요.",
-        "I는 me, he는 him, she는 her로 바뀌는 것을 익혀요.",
+        "I → me, he → him, she → her로 바뀌는 것을 익혀요.",
         "you와 it은 주격과 목적격의 모양이 같다는 것을 알아요."
       ],
-      "mission": "오늘의 미션: I give you a present.와 He gives me a present.에서 I가 me로 바뀌는 까닭을 찾아봐요!",
+      "mission": "오늘의 미션: Tom과 “He likes her.”에서 주격과 목적격을 찾아요!",
       "story": {
         "title": "나는 왜 me가 될까요?",
         "lines": [
-          "친구에게 선물을 줄 때는 I give you a present.라고 말해요. 나는 너에게 선물을 줘요.",
-          "그런데 친구가 나에게 선물을 주면 He gives me a present.가 돼요. 앞에서는 I였는데 이번에는 me가 되었어요.",
-          "영어에서는 문장 속에서 어떤 역할을 하느냐에 따라 대명사의 모양이 바뀌어요. 행동을 하는 사람은 주격, 행동을 받는 대상은 목적격이에요.",
-          "I는 me, he는 him, she는 her로 바뀌고, we는 us, they는 them이 돼요.",
-          "you와 it은 주격과 목적격의 모양이 같아서 바꿀 필요가 없어요.",
-          "Tom likes Jane.을 대명사로 바꾸면 He likes her.가 돼요. 화살표가 출발하는 쪽이 주격, 도착하는 쪽이 목적격이에요."
+          "행동을 하는 사람은 <b>주격</b>을 써요. <b>I · you · he · she · it · we · they</b>",
+          "주격은 보통 문장 앞, 동사 앞에 와요. <b>Tom likes Jane.</b> → <b>He</b> likes her.",
+          "이름 대신 <b>I</b>, <b>he</b>, <b>she</b>, <b>we</b>, <b>they</b>를 써요.",
+          "행동을 받는 대상은 <b>목적격</b>을 써요. <b>me · you · him · her · it · us · them</b>",
+          "목적격은 보통 동사 뒤에 와요. <b>I like him.</b> = 나는 그를 좋아해요. · <b>She loves me.</b>",
+          "<b>you</b>와 <b>it</b>은 주격과 목적격의 모양이 같아요. <b>I see you.</b> · <b>We see it.</b>"
         ],
-        "tip": "동사 뒤에 오는 대명사는 대부분 목적격이에요. like, love, help, know, see, meet 뒤를 살펴보세요.",
-        "script": "안녕하세요. 오늘은 나는 왜 me가 될까, 하는 궁금증을 풀어 볼 거예요. 친구에게 선물을 주는 상황을 상상해 보세요. I give you a present. 나는 너에게 선물을 줘요. 그런데 이번에는 친구가 나에게 선물을 줘요. He gives me a present. 어, 앞에서는 I였는데 이번에는 me가 되었네요. 영어에서는 문장 속에서 어떤 역할을 하느냐에 따라 대명사의 모양이 바뀌어요. 행동을 하는 사람은 주격, 행동을 받는 대상은 목적격이라고 해요. I는 me, he는 him, she는 her로 바뀌고, we는 us, they는 them이 돼요. you와 it은 주격과 목적격의 모양이 같아서 바꿀 필요가 없어요. Tom likes Jane.을 대명사로 바꾸면 He likes her.가 돼요. 화살표가 출발하는 쪽이 주격, 도착하는 쪽이 목적격이에요. 오늘은 여기까지예요. 수고했어요.",
+        "tip": "대명사는 문장에서 맡는 역할에 따라 모양이 달라져요. '누가 하는가?'에 답하면 주격, '누구를?'에 답하면 목적격이에요. I—me, he—him, she—her를 짝지어 소리 내어 읽어 보세요.",
+        "script": "안녕하세요. 오늘은 나는 왜 me가 될까, 하는 궁금증을 풀어 볼 거예요. 친구에게 선물을 줄 때는 I give you a present.라고 말해요. 나는 너에게 선물을 줘요. 그런데 친구가 나에게 선물을 주면 He gives me a present.가 돼요. 앞에서는 I였는데 이번에는 me가 되었어요. 영어에서는 문장 속에서 어떤 역할을 하느냐에 따라 대명사의 모양이 바뀌어요. 행동을 하는 사람은 주격, 행동을 받는 대상은 목적격이에요. 행동을 하는 사람은 주격을 써요. I, you, he, she, it, we, they가 주격이에요. 주격은 보통 문장 앞, 동사 앞에 와요. Tom likes Jane.을 대명사로 바꾸면 He likes her.가 돼요. 행동을 받는 대상은 목적격을 써요. me, you, him, her, it, us, them이 목적격이에요. 목적격은 보통 동사 뒤에 와요. I like him.은 나는 그를 좋아해요, She loves me.는 그녀는 나를 사랑해요라는 뜻이에요. you와 it은 주격과 목적격의 모양이 같아서 바꾸지 않아요. I see you.도 We see it.도 그대로 써요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-1.mp3",
-        "sec": 53
+        "sec": 88
       },
       "examples": [
         {
@@ -114,7 +114,7 @@
           "en": "love",
           "ipa": "[lʌv]",
           "kr": "사랑하다",
-          "emoji": "💗",
+          "img": "assets/img/clay-w3-love.jpg",
           "ex": "She loves me.",
           "exKr": "그녀는 나를 사랑해요."
         },
@@ -122,7 +122,7 @@
           "en": "help",
           "ipa": "[help]",
           "kr": "돕다",
-          "emoji": "🤝",
+          "img": "assets/img/clay-w3-help.jpg",
           "ex": "He helps her.",
           "exKr": "그는 그녀를 도와줘요."
         },
@@ -130,7 +130,7 @@
           "en": "know",
           "ipa": "[noʊ]",
           "kr": "알다",
-          "emoji": "🧠",
+          "img": "assets/img/clay-w3-know.jpg",
           "ex": "They know us.",
           "exKr": "그들은 우리를 알아요."
         },
@@ -138,7 +138,7 @@
           "en": "see",
           "ipa": "[siː]",
           "kr": "보다",
-          "emoji": "👀",
+          "img": "assets/img/clay-w3-see.jpg",
           "ex": "We see them.",
           "exKr": "우리는 그들을 봐요."
         },
@@ -146,7 +146,7 @@
           "en": "meet",
           "ipa": "[miːt]",
           "kr": "만나다",
-          "emoji": "👋",
+          "img": "assets/img/clay-w3-meet.jpg",
           "ex": "We meet her.",
           "exKr": "우리는 그녀를 만나요."
         },
@@ -154,7 +154,7 @@
           "en": "call",
           "ipa": "[kɔːl]",
           "kr": "부르다",
-          "emoji": "☎️",
+          "img": "assets/img/clay-w3-call.jpg",
           "ex": "I call him every day.",
           "exKr": "나는 매일 그를 불러요."
         }
@@ -195,7 +195,7 @@
             }
           ],
           "explain": "I·he·we는 행동하는 사람에 쓰는 주격, me·him·us는 행동을 받는 대상에 쓰는 목적격이에요.",
-          "reviewTag": "주격·목적격",
+          "reviewTag": "주격",
           "relatedWords": [
             "love",
             "help",
@@ -214,11 +214,28 @@
             "he"
           ],
           "answer": 0,
-          "explain": "동사 like 뒤에서 행동을 받는 대상이니까 목적격 him을 써요.",
+          "explain": "동사 like 뒤에서 행동을 받는 대상이니까 목적격 him을 써요. I like him. = 나는 그를 좋아해요.",
           "reviewTag": "목적격",
           "relatedWords": [
             "like",
             "love"
+          ]
+        },
+        {
+          "type": "choice",
+          "q": "다음 중 주격으로 알맞은 것은 무엇일까요?",
+          "sentence": "me · him · they",
+          "options": [
+            "me",
+            "him",
+            "they"
+          ],
+          "answer": 2,
+          "explain": "they는 행동하는 사람 자리에 쓰는 주격이에요. me와 him은 목적격이에요.",
+          "reviewTag": "주격",
+          "relatedWords": [
+            "call",
+            "meet"
           ]
         },
         {
@@ -231,7 +248,7 @@
             "I"
           ],
           "answer": 0,
-          "explain": "help 뒤에서 행동을 받는 대상이니까 목적격 me를 써요.",
+          "explain": "help 뒤에서 행동을 받는 대상이니까 목적격 me를 써요. They help me. = 그들은 나를 도와줘요.",
           "reviewTag": "목적격",
           "relatedWords": [
             "help",
@@ -240,19 +257,19 @@
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (그녀를)",
-          "sentence": "We know ___.",
+          "q": "빈칸에 알맞은 단어를 골라 넣어요. (만나다)",
+          "sentence": "We ___ her.",
           "options": [
-            "her",
-            "hers",
-            "she"
+            "meet",
+            "call",
+            "know"
           ],
           "answer": 0,
-          "explain": "know 뒤에서 행동을 받는 대상이니까 목적격 her를 써요.",
-          "reviewTag": "목적격",
+          "explain": "만나다는 meet이에요. We meet her. = 우리는 그녀를 만나요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "know",
-            "see"
+            "meet",
+            "call"
           ]
         },
         {
@@ -264,27 +281,27 @@
             "them."
           ],
           "kr": "우리는 그들을 봐요.",
-          "explain": "주어 We + 동사 see + 목적격 them 순서예요.",
-          "reviewTag": "문장 구조",
+          "explain": "주어 We + 동사 see + 목적격 them 순서예요. 뜻: 우리는 그들을 봐요.",
+          "reviewTag": "순서",
           "relatedWords": [
             "see"
           ]
         },
         {
-          "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (우리를)",
-          "sentence": "She meets ___.",
+          "type": "reviewPrev",
+          "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
+          "sentence": "She ___ my teacher.",
           "options": [
-            "us",
-            "our",
-            "we"
+            "am",
+            "is",
+            "are"
           ],
-          "answer": 0,
-          "explain": "meet 뒤에서 행동을 받는 대상이니까 목적격 us를 써요.",
-          "reviewTag": "목적격",
+          "answer": 1,
+          "fromLesson": 3,
+          "explain": "She의 짝꿍 be동사는 is예요. She is my teacher. = 그녀는 나의 선생님이에요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "meet",
-            "call"
+            "teacher"
           ]
         }
       ],
@@ -299,11 +316,11 @@
             "mine"
           ],
           "answer": 1,
-          "explain": "I가 행동을 받는 자리에 오면 me가 돼요.",
+          "explain": "I가 행동을 받는 자리에 오면 me가 돼요. I like him. / She loves me.",
           "reviewTag": "목적격",
           "relatedWords": [
-            "like",
-            "love"
+            "love",
+            "like"
           ]
         },
         {
@@ -316,7 +333,7 @@
             "her"
           ],
           "answer": 2,
-          "explain": "her는 '그녀를'이라는 뜻의 목적격이에요.",
+          "explain": "her는 '그녀를'이라는 뜻의 목적격이에요. I know her. = 나는 그녀를 알아요.",
           "reviewTag": "목적격",
           "relatedWords": [
             "know"
@@ -332,7 +349,7 @@
             "me"
           ],
           "answer": 2,
-          "explain": "'나를'은 목적격 me예요.",
+          "explain": "'나를'은 목적격 me예요. She likes me. = 그녀는 나를 좋아해요.",
           "reviewTag": "목적격",
           "relatedWords": [
             "like"
@@ -348,7 +365,7 @@
             "our"
           ],
           "answer": 1,
-          "explain": "'우리를'은 목적격 us예요.",
+          "explain": "'우리를'은 목적격 us예요. They help us. = 그들은 우리를 도와줘요.",
           "reviewTag": "목적격",
           "relatedWords": [
             "help"
@@ -356,28 +373,27 @@
         },
         {
           "type": "arrange",
-          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "그는 나를 도와줘요.",
+          "q": "보기 단어를 순서대로 배열해 문장을 쓰세요.",
           "tokens": [
             "He",
             "helps",
-            "me"
+            "me."
           ],
-          "explain": "He helps me. 주어 + 동사 + 목적격 순서예요.",
-          "reviewTag": "문장 구조",
+          "kr": "뜻: 그는 나를 도와줘요.",
+          "explain": "주어 He + 동사 helps + 목적격 me 순서예요. 뜻: 그는 나를 도와줘요.",
+          "reviewTag": "순서",
           "relatedWords": [
-            "help",
-            "call"
+            "help"
           ]
         }
       ],
       "summary": [
-        "행동하는 사람은 주격, 행동을 받는 대상은 목적격이에요.",
-        "I는 me, he는 him, she는 her로 바뀌고 we는 us, they는 them이 돼요.",
-        "you와 it은 주격과 목적격의 모양이 같아요."
+        "행동하는 사람은 주격, 행동을 받는 대상은 목적격이에요. (He likes her.)",
+        "I → me, he → him, she → her, we → us, they → them으로 모양이 바뀌어요.",
+        "you와 it은 주격과 목적격의 모양이 같아요. (I see you. · We see it.)"
       ],
       "nextTeaser": "다음 강 예고: my와 mine, 그리고 this와 that으로 누구의 물건인지 말해 봐요!",
-      "audioScript": "안녕하세요. 오늘은 나는 왜 me가 될까, 하는 궁금증을 풀어 볼 거예요. 친구에게 선물을 주는 상황을 상상해 보세요. I give you a present. 나는 너에게 선물을 줘요. 그런데 이번에는 친구가 나에게 선물을 줘요. He gives me a present. 어, 앞에서는 I였는데 이번에는 me가 되었네요. 영어에서는 문장 속에서 어떤 역할을 하느냐에 따라 대명사의 모양이 바뀌어요. 행동을 하는 사람은 주격, 행동을 받는 대상은 목적격이라고 해요. I는 me, he는 him, she는 her로 바뀌고, we는 us, they는 them이 돼요. you와 it은 주격과 목적격의 모양이 같아서 바꿀 필요가 없어요. Tom likes Jane.을 대명사로 바꾸면 He likes her.가 돼요. 화살표가 출발하는 쪽이 주격, 도착하는 쪽이 목적격이에요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 나는 왜 me가 될까, 하는 궁금증을 풀어 볼 거예요. 친구에게 선물을 줄 때는 I give you a present.라고 말해요. 나는 너에게 선물을 줘요. 그런데 친구가 나에게 선물을 주면 He gives me a present.가 돼요. 앞에서는 I였는데 이번에는 me가 되었어요. 영어에서는 문장 속에서 어떤 역할을 하느냐에 따라 대명사의 모양이 바뀌어요. 행동을 하는 사람은 주격, 행동을 받는 대상은 목적격이에요. 행동을 하는 사람은 주격을 써요. I, you, he, she, it, we, they가 주격이에요. 주격은 보통 문장 앞, 동사 앞에 와요. Tom likes Jane.을 대명사로 바꾸면 He likes her.가 돼요. 행동을 받는 대상은 목적격을 써요. me, you, him, her, it, us, them이 목적격이에요. 목적격은 보통 동사 뒤에 와요. I like him.은 나는 그를 좋아해요, She loves me.는 그녀는 나를 사랑해요라는 뜻이에요. you와 it은 주격과 목적격의 모양이 같아서 바꾸지 않아요. I see you.도 We see it.도 그대로 써요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -462,19 +478,19 @@
           "en": "like",
           "ipa": "[laɪk]",
           "kr": "좋아하다",
-          "emoji": "❤️",
-          "ex": "I like him.",
-          "exKr": "나는 그를 좋아해요.",
+          "img": "assets/img/heart.jpg",
+          "ex": "I like apples.",
+          "exKr": "나는 사과를 좋아해요.",
           "isReview": true,
           "fromLesson": 1
         },
         {
           "en": "student",
-          "ipa": "[ˈstjuːdnt]",
+          "ipa": "[ˈstuːdnt]",
           "kr": "학생",
-          "emoji": "🧑‍🎓",
-          "ex": "She is a student.",
-          "exKr": "그녀는 학생이에요.",
+          "img": "assets/img/clay-student.jpg",
+          "ex": "The student reads books.",
+          "exKr": "그 학생은 책을 읽어요.",
           "isReview": true,
           "fromLesson": 2
         },
@@ -482,9 +498,9 @@
           "en": "teacher",
           "ipa": "[ˈtiːtʃər]",
           "kr": "선생님",
-          "emoji": "👩‍🏫",
-          "ex": "He is a teacher.",
-          "exKr": "그는 선생님이에요.",
+          "img": "assets/img/clay-teacher.jpg",
+          "ex": "She is my teacher.",
+          "exKr": "그녀는 나의 선생님이에요.",
           "isReview": true,
           "fromLesson": 3
         },
@@ -492,9 +508,9 @@
           "en": "hungry",
           "ipa": "[ˈhʌŋɡri]",
           "kr": "배고픈",
-          "emoji": "🍚",
-          "ex": "I am hungry.",
-          "exKr": "나는 배고파요.",
+          "img": "assets/img/clay-w2-hungry.jpg",
+          "ex": "I am hungry. I eat an apple.",
+          "exKr": "나는 배가 고파요. 사과를 먹어요.",
           "isReview": true,
           "fromLesson": 9
         },
@@ -502,9 +518,9 @@
           "en": "friendly",
           "ipa": "[ˈfrendli]",
           "kr": "친절한",
-          "emoji": "😊",
-          "ex": "The dog is friendly.",
-          "exKr": "그 개는 친절해요.",
+          "img": "assets/img/clay-w2-friendly.jpg",
+          "ex": "My teacher is friendly.",
+          "exKr": "우리 선생님은 친절해요.",
           "isReview": true,
           "fromLesson": 10
         }
@@ -517,27 +533,27 @@
       "title": "누구의 물건일까?",
       "sub": "(소유격 · 소유대명사 · this/that)",
       "img": "assets/story-3-2.png",
-      "goal": "소유격과 소유대명사를 구분하고, this와 that으로 물건의 주인을 말할 수 있어요.",
+      "goal": "소유격과 소유대명사를 구분하고 누구의 것인지 말할 수 있어요.",
       "goals": [
-        "소유격 뒤에는 명사가 오고, 소유대명사는 혼자 온다는 것을 알아요.",
-        "my와 mine, her와 hers를 구분해서 써요.",
+        "소유격은 뒤에 명사가 온다는 것을 알아요.",
+        "소유대명사는 명사 없이 혼자 쓴다는 것을 알아요.",
         "this는 가까운 것, that은 먼 것을 가리킨다는 것을 알아요."
       ],
-      "mission": "오늘의 미션: This is my pencil.과 It is mine.의 차이를 찾아봐요!",
+      "mission": "오늘의 미션: Mina와 “It is mine.”에서 my와 mine을 비교해요!",
       "story": {
         "title": "누구의 물건일까요?",
         "lines": [
-          "책상 위에 똑같은 연필 두 자루가 있어요. 한 자루는 내 것이고, 다른 한 자루는 친구 것이에요.",
-          "이것은 내 연필이에요. 영어로는 This is my pencil.이라고 말해요.",
-          "친구가 '이 연필은 누구 거예요?'라고 물으면 '내 거예요!'라고 답하고 싶어요. 그때는 It is mine.이라고 말해요.",
-          "소유격은 뒤에 명사가 와서 누구의 물건인지 알려줘요. my book은 내 책이에요.",
-          "소유대명사는 명사 없이 '누구의 것'이라는 뜻을 나타내요. mine은 내 것이에요.",
-          "this는 가까이 있는 것, that은 멀리 있는 것을 가리켜요. That is her book.은 저것은 그녀의 책이에요."
+          "<b>소유격</b>은 누구의 것인지 알려 주고, 뒤에 <b>명사</b>가 와요. <b>my book</b> = 내 책",
+          "my(나의) · your(너의) · his(그의) · her(그녀의) · our(우리의) · their(그들의)",
+          "<b>This is my pencil.</b> = 이것은 내 연필이에요. 가까운 것은 <b>this</b>, 먼 것은 <b>that</b>이에요.",
+          "<b>소유대명사</b>는 명사 없이 '누구의 것'이라는 뜻을 나타내요. <b>mine</b> = 내 것",
+          "mine(내 것) · yours(네 것) · his(그의 것) · hers(그녀의 것) · ours(우리의 것) · theirs(그들의 것)",
+          "<b>This bag is mine.</b> = 이 가방은 내 것이에요. · <b>That book is hers.</b> = 저 책은 그녀의 것이에요."
         ],
-        "tip": "뒤에 book, bag, pencil처럼 물건 이름이 따라오면 my를 쓰고, 물건 이름 없이 '내 것'이라고 말하면 mine을 써요.",
-        "script": "안녕하세요. 오늘은 누구의 물건인지 말하는 방법을 배워 볼 거예요. 책상 위에 똑같은 연필 두 자루가 있어요. 한 자루는 내 것이고, 다른 한 자루는 친구 것이에요. 이것은 내 연필이에요. 영어로는 This is my pencil.이라고 말해요. 그런데 친구가 물어봐요. 이 연필은 누구 거예요? 내 거예요!라고 답하고 싶다면 It is mine.이라고 말해요. my와 mine, 비슷하게 생겼지만 쓰임이 달라요. 소유격은 뒤에 명사가 와서 누구의 물건인지 알려줘요. my book은 내 책이에요. 소유대명사는 명사 없이 누구의 것이라는 뜻을 나타내요. mine은 내 것이에요. 그래서 This is my pencil case.는 이것은 내 필통이에요, This pencil case is mine.은 이 필통은 내 것이에요가 돼요. 또 하나, this는 가까이 있는 것, that은 멀리 있는 것을 가리켜요. That is her book.은 저것은 그녀의 책이에요. 오늘은 여기까지예요. 수고했어요.",
+        "tip": "소유격과 소유대명사는 뒤에 명사가 있는지 없는지로 구분해요. 'my book'처럼 뒤에 명사가 있으면 소유격, 'mine'처럼 명사 없이 혼자면 소유대명사예요.",
+        "script": "안녕하세요. 오늘은 누구의 물건인지 말하는 방법을 배워 볼 거예요. 책상 위에 똑같은 연필 두 자루가 있어요. 한 자루는 내 것이고, 다른 한 자루는 친구 것이에요. 이것은 내 연필이에요. 영어로는 This is my pencil.이라고 말해요. 내 연필은 my pencil, 내 가방은 my bag이에요. 이렇게 누구의 것인지 알려 주고 뒤에 명사가 오는 말을 소유격이라고 해요. my는 나의, your는 너의, his는 그의, her는 그녀의, our는 우리의, their는 그들의라는 뜻이에요. 가까운 것은 this, 먼 것은 that으로 가리켜요. 이제 친구가 이 연필은 누구 거예요 하고 물으면 내 거예요 하고 답하고 싶어요. 그때는 It is mine.이라고 말해요. 뒤에 명사 없이 누구의 것이라는 뜻을 나타내는 말을 소유대명사라고 해요. mine은 내 것, yours는 네 것, his는 그의 것, hers는 그녀의 것, ours는 우리의 것, theirs는 그들의 것이에요. This bag is mine.은 이 가방은 내 것이에요, That book is hers.는 저 책은 그녀의 것이에요라는 뜻이에요. 뒤에 명사가 있으면 소유격, 명사 없이 혼자이면 소유대명사를 써요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-2.mp3",
-        "sec": 65
+        "sec": 85
       },
       "examples": [
         {
@@ -619,7 +635,7 @@
           "en": "mine",
           "ipa": "[maɪn]",
           "kr": "나의 것",
-          "emoji": "🎒",
+          "img": "assets/img/clay-w3-mine.jpg",
           "ex": "This bag is mine.",
           "exKr": "이 가방은 내 것이에요."
         },
@@ -627,7 +643,7 @@
           "en": "yours",
           "ipa": "[jʊrz]",
           "kr": "너의 것",
-          "emoji": "🧢",
+          "img": "assets/img/clay-w3-yours.jpg",
           "ex": "This cap is yours.",
           "exKr": "이 모자는 너의 것이에요."
         },
@@ -635,7 +651,7 @@
           "en": "his",
           "ipa": "[hɪz]",
           "kr": "그의 것",
-          "emoji": "🧦",
+          "img": "assets/img/clay-w3-his.jpg",
           "ex": "That ball is his.",
           "exKr": "저 공은 그의 것이에요."
         },
@@ -643,7 +659,7 @@
           "en": "hers",
           "ipa": "[hɜːrz]",
           "kr": "그녀의 것",
-          "emoji": "🌂",
+          "img": "assets/img/clay-w3-hers.jpg",
           "ex": "This umbrella is hers.",
           "exKr": "이 우산은 그녀의 것이에요."
         },
@@ -651,7 +667,7 @@
           "en": "ours",
           "ipa": "[ˈaʊərz]",
           "kr": "우리의 것",
-          "emoji": "🏠",
+          "img": "assets/img/clay-w3-ours.jpg",
           "ex": "This classroom is ours.",
           "exKr": "이 교실은 우리의 것이에요."
         },
@@ -659,43 +675,86 @@
           "en": "theirs",
           "ipa": "[ðerz]",
           "kr": "그들의 것",
-          "emoji": "⚽",
-          "ex": "That ball is theirs.",
-          "exKr": "저 공은 그들의 것이에요."
+          "img": "assets/img/clay-w3-theirs.jpg",
+          "ex": "That pencil is theirs.",
+          "exKr": "저 연필은 그들의 것이에요."
         }
       ],
       "practiceLabel": "연습 문제",
       "practice": [
         {
+          "type": "sort",
+          "q": "소유격과 소유대명사로 나누어 보세요.",
+          "groups": [
+            "소유격",
+            "소유대명사"
+          ],
+          "items": [
+            {
+              "t": "my",
+              "g": 0
+            },
+            {
+              "t": "mine",
+              "g": 1
+            },
+            {
+              "t": "her",
+              "g": 0
+            },
+            {
+              "t": "hers",
+              "g": 1
+            },
+            {
+              "t": "our",
+              "g": 0
+            },
+            {
+              "t": "ours",
+              "g": 1
+            }
+          ],
+          "explain": "my·her·our는 뒤에 명사가 오는 소유격, mine·hers·ours는 명사 없이 혼자 쓰는 소유대명사예요.",
+          "reviewTag": "소유격",
+          "relatedWords": [
+            "mine",
+            "yours",
+            "hers",
+            "ours",
+            "theirs"
+          ]
+        },
+        {
           "type": "blank",
           "q": "빈칸에 알맞은 말을 골라 넣어요. (내 책)",
           "sentence": "___ book is new.",
           "options": [
-            "My",
             "Mine",
+            "My",
             "Me"
           ],
-          "answer": 0,
-          "explain": "뒤에 명사 book이 오니까 소유격 My를 써요.",
+          "answer": 1,
+          "explain": "뒤에 명사 book이 오니까 소유격 My를 써요. My book is new. = 내 책은 새 책이에요.",
           "reviewTag": "소유격",
           "relatedWords": [
             "mine"
           ]
         },
         {
-          "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (내 것)",
-          "sentence": "This book is ___.",
+          "type": "choice",
+          "q": "가까이 있는 물건을 가리킬 때 쓰는 말은 무엇일까요?",
+          "sentence": "___ is my bag. (내 앞에 있는 가방)",
           "options": [
-            "my",
-            "me",
-            "mine"
+            "This",
+            "That"
           ],
-          "answer": 2,
-          "explain": "뒤에 명사가 없으니까 소유대명사 mine을 써요.",
-          "reviewTag": "소유대명사",
+          "answer": 0,
+          "explain": "가까이 있는 것은 this로 가리켜요. This is my bag. = 이것은 내 가방이에요.",
+          "reviewTag": "this·that",
           "relatedWords": [
-            "mine"
+            "mine",
+            "yours"
           ]
         },
         {
@@ -708,7 +767,7 @@
             "she"
           ],
           "answer": 1,
-          "explain": "명사 없이 '그녀의 것'이라고 말하니까 소유대명사 hers를 써요.",
+          "explain": "명사 없이 '그녀의 것'이라고 말하니까 소유대명사 hers를 써요. That pencil is hers. = 저 연필은 그녀의 것이에요.",
           "reviewTag": "소유대명사",
           "relatedWords": [
             "hers"
@@ -716,50 +775,52 @@
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (우리의 집)",
-          "sentence": "This is ___ house.",
+          "q": "빈칸에 알맞은 말을 골라 넣어요. (그의 것)",
+          "sentence": "That ball is ___.",
           "options": [
-            "ours",
-            "our",
-            "us"
+            "him",
+            "his",
+            "he"
           ],
           "answer": 1,
-          "explain": "뒤에 명사 house가 오니까 소유격 our를 써요.",
-          "reviewTag": "소유격",
+          "explain": "'그의 것'은 소유대명사 his예요. That ball is his. = 저 공은 그의 것이에요.",
+          "reviewTag": "소유대명사",
           "relatedWords": [
-            "ours"
+            "his"
           ]
         },
         {
-          "type": "choice",
-          "q": "가까이 있는 물건을 가리킬 때 쓰는 말은 무엇일까요?",
-          "sentence": "___ is my bag. (내 앞에 있는 가방)",
+          "type": "blank",
+          "q": "빈칸에 알맞은 단어를 골라 넣어요. (너의 것)",
+          "sentence": "This cap is ___.",
           "options": [
-            "This",
-            "That"
+            "yours",
+            "ours",
+            "theirs"
           ],
           "answer": 0,
-          "explain": "가까이 있는 것은 this로 가리켜요.",
-          "reviewTag": "this·that",
+          "explain": "'너의 것'은 yours예요. This cap is yours. = 이 모자는 너의 것이에요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "mine",
-            "yours"
+            "yours",
+            "ours",
+            "theirs"
           ]
         },
         {
           "type": "order",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
           "tokens": [
-            "That",
-            "book",
+            "This",
+            "pencil",
+            "case",
             "is",
-            "hers."
+            "mine."
           ],
-          "kr": "저 책은 그녀의 것이에요.",
-          "explain": "That book + is + hers 순서예요. 뒤에 명사가 없으니 소유대명사를 써요.",
-          "reviewTag": "문장 구조",
+          "kr": "이 필통은 내 것이에요.",
+          "explain": "주어 This pencil case + be동사 is + 소유대명사 mine 순서예요. 뜻: 이 필통은 내 것이에요.",
+          "reviewTag": "소유대명사",
           "relatedWords": [
-            "hers",
             "mine"
           ]
         }
@@ -775,7 +836,7 @@
             "mine book"
           ],
           "answer": 1,
-          "explain": "물건 이름 앞에는 소유격 my를 써요.",
+          "explain": "물건 이름 book 앞에는 소유격 my를 써요. mine은 명사 없이 혼자 써요.",
           "reviewTag": "소유격",
           "relatedWords": [
             "mine"
@@ -787,11 +848,11 @@
           "sentence": "그녀의 것",
           "options": [
             "her",
-            "hers",
-            "she"
+            "she",
+            "hers"
           ],
-          "answer": 1,
-          "explain": "명사 없이 '그녀의 것'은 hers예요.",
+          "answer": 2,
+          "explain": "명사 없이 '그녀의 것'은 hers예요. her는 뒤에 명사가 와요.",
           "reviewTag": "소유대명사",
           "relatedWords": [
             "hers"
@@ -807,7 +868,7 @@
             "he"
           ],
           "answer": 1,
-          "explain": "'그의'는 소유격 his예요.",
+          "explain": "'그의'는 소유격 his예요. his pencil = 그의 연필.",
           "reviewTag": "소유격",
           "relatedWords": [
             "his"
@@ -823,7 +884,7 @@
             "mine"
           ],
           "answer": 2,
-          "explain": "뒤에 명사가 없으니까 소유대명사 mine이에요.",
+          "explain": "뒤에 명사가 없으니까 소유대명사 mine이에요. This bag is mine. = 이 가방은 내 것이에요.",
           "reviewTag": "소유대명사",
           "relatedWords": [
             "mine"
@@ -831,28 +892,28 @@
         },
         {
           "type": "arrange",
-          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "이 가방은 그녀의 것이에요.",
+          "q": "보기 단어를 순서대로 배열해 문장을 쓰세요.",
           "tokens": [
             "This",
             "bag",
             "is",
-            "hers"
+            "hers."
           ],
-          "explain": "This bag is hers. 주어 + is + 소유대명사 순서예요.",
-          "reviewTag": "문장 구조",
+          "kr": "뜻: 이 가방은 그녀의 것이에요.",
+          "explain": "주어 This bag + be동사 is + 소유대명사 hers 순서예요. 뜻: 이 가방은 그녀의 것이에요.",
+          "reviewTag": "소유대명사",
           "relatedWords": [
             "hers"
           ]
         }
       ],
       "summary": [
-        "소유격 my·your·his·her·our·their 뒤에는 명사가 와요.",
-        "소유대명사 mine·yours·his·hers·ours·theirs는 명사 없이 혼자 써요.",
-        "this는 가까운 것, that은 먼 것을 가리켜요."
+        "소유격은 뒤에 명사가 와요. (my book · your bag · her pencil)",
+        "소유대명사는 명사 없이 '누구의 것'을 말해요. (mine · yours · hers · ours · theirs)",
+        "가까운 것은 this, 먼 것은 that으로 가리켜요. (This is my bag. · That book is hers.)"
       ],
       "nextTeaser": "다음 강 예고: be동사와 일반동사는 무엇이 다를까요? 상태와 행동을 구분해 봐요!",
-      "audioScript": "안녕하세요. 오늘은 누구의 물건인지 말하는 방법을 배워 볼 거예요. 책상 위에 똑같은 연필 두 자루가 있어요. 한 자루는 내 것이고, 다른 한 자루는 친구 것이에요. 이것은 내 연필이에요. 영어로는 This is my pencil.이라고 말해요. 그런데 친구가 물어봐요. 이 연필은 누구 거예요? 내 거예요!라고 답하고 싶다면 It is mine.이라고 말해요. my와 mine, 비슷하게 생겼지만 쓰임이 달라요. 소유격은 뒤에 명사가 와서 누구의 물건인지 알려줘요. my book은 내 책이에요. 소유대명사는 명사 없이 누구의 것이라는 뜻을 나타내요. mine은 내 것이에요. 그래서 This is my pencil case.는 이것은 내 필통이에요, This pencil case is mine.은 이 필통은 내 것이에요가 돼요. 또 하나, this는 가까이 있는 것, that은 멀리 있는 것을 가리켜요. That is her book.은 저것은 그녀의 책이에요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 누구의 물건인지 말하는 방법을 배워 볼 거예요. 책상 위에 똑같은 연필 두 자루가 있어요. 한 자루는 내 것이고, 다른 한 자루는 친구 것이에요. 이것은 내 연필이에요. 영어로는 This is my pencil.이라고 말해요. 내 연필은 my pencil, 내 가방은 my bag이에요. 이렇게 누구의 것인지 알려 주고 뒤에 명사가 오는 말을 소유격이라고 해요. my는 나의, your는 너의, his는 그의, her는 그녀의, our는 우리의, their는 그들의라는 뜻이에요. 가까운 것은 this, 먼 것은 that으로 가리켜요. 이제 친구가 이 연필은 누구 거예요 하고 물으면 내 거예요 하고 답하고 싶어요. 그때는 It is mine.이라고 말해요. 뒤에 명사 없이 누구의 것이라는 뜻을 나타내는 말을 소유대명사라고 해요. mine은 내 것, yours는 네 것, his는 그의 것, hers는 그녀의 것, ours는 우리의 것, theirs는 그들의 것이에요. This bag is mine.은 이 가방은 내 것이에요, That book is hers.는 저 책은 그녀의 것이에요라는 뜻이에요. 뒤에 명사가 있으면 소유격, 명사 없이 혼자이면 소유대명사를 써요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -914,6 +975,11 @@
                 "a": "our + house",
                 "b": "ours",
                 "note": "명사가 없으면 ours"
+              },
+              {
+                "a": "their + ball",
+                "b": "theirs",
+                "note": "명사가 없으면 theirs"
               }
             ]
           }
@@ -932,7 +998,7 @@
           "en": "love",
           "ipa": "[lʌv]",
           "kr": "사랑하다",
-          "emoji": "💗",
+          "img": "assets/img/clay-w3-love.jpg",
           "ex": "She loves me.",
           "exKr": "그녀는 나를 사랑해요.",
           "isReview": true,
@@ -942,7 +1008,7 @@
           "en": "help",
           "ipa": "[help]",
           "kr": "돕다",
-          "emoji": "🤝",
+          "img": "assets/img/clay-w3-help.jpg",
           "ex": "He helps her.",
           "exKr": "그는 그녀를 도와줘요.",
           "isReview": true,
@@ -952,7 +1018,7 @@
           "en": "see",
           "ipa": "[siː]",
           "kr": "보다",
-          "emoji": "👀",
+          "img": "assets/img/clay-w3-see.jpg",
           "ex": "We see them.",
           "exKr": "우리는 그들을 봐요.",
           "isReview": true,
@@ -962,7 +1028,7 @@
           "en": "meet",
           "ipa": "[miːt]",
           "kr": "만나다",
-          "emoji": "👋",
+          "img": "assets/img/clay-w3-meet.jpg",
           "ex": "We meet her.",
           "exKr": "우리는 그녀를 만나요.",
           "isReview": true,
@@ -972,9 +1038,9 @@
           "en": "like",
           "ipa": "[laɪk]",
           "kr": "좋아하다",
-          "emoji": "❤️",
-          "ex": "I like him.",
-          "exKr": "나는 그를 좋아해요.",
+          "img": "assets/img/heart.jpg",
+          "ex": "I like apples.",
+          "exKr": "나는 사과를 좋아해요.",
           "isReview": true,
           "fromLesson": 1
         }
@@ -987,27 +1053,27 @@
       "title": "상태일까, 행동일까?",
       "sub": "(be동사 · 일반동사)",
       "img": "assets/story-3-3.png",
-      "goal": "be동사와 일반동사의 역할을 구분하고, 문장에서 알맞게 사용할 수 있어요.",
+      "goal": "be동사와 일반동사의 역할을 구분해 알맞게 쓸 수 있어요.",
       "goals": [
-        "be동사는 상태·신분·위치를 나타낸다는 것을 알아요.",
-        "일반동사는 행동·생각·느낌을 나타낸다는 것을 알아요.",
-        "주어에 맞는 be동사 짝꿍을 골라 써요."
+        "be동사는 '~이다 · ~하다(어떠하다)', 일반동사는 행동·생각·느낌을 나타냄을 알아요.",
+        "be동사는 주어에 맞는 짝꿍을 골라 써요.",
+        "be동사와 일반동사는 한 문장에 나란히 쓰지 않는다는 것을 알아요."
       ],
-      "mission": "오늘의 미션: I am a student.와 I run every day.에서 동사의 차이를 찾아봐요!",
+      "mission": "오늘의 미션: Tom과 “I am busy.”와 “I swim.”의 동사를 비교해요!",
       "story": {
         "title": "상태일까요, 행동일까요?",
         "lines": [
-          "I am a student.은 나는 학생이에요, I run every day.는 나는 매일 달려요라는 뜻이에요.",
-          "둘 다 I로 시작하지만 가운데 동사가 달라요. 첫 문장은 am, 두 번째 문장은 run이에요.",
-          "be동사는 주로 상태, 신분, 위치를 나타내요. I am busy. She is a student. They are at home.처럼 써요.",
-          "일반동사는 행동이나 생각, 느낌을 나타내요. I eat breakfast. She likes music. We study English.처럼 써요.",
-          "be동사는 주어에 따라 짝꿍이 정해져 있어요. I는 am, you·we·they는 are, he·she·it은 is예요.",
-          "오늘 배우는 기본 문장에서는 be동사와 일반동사를 한 문장에 같이 쓰지 않아요. I am eat an apple.은 틀린 문장이에요."
+          "<b>be동사</b>는 '~이다'나 '~하다(어떠하다)'를 나타내요. 뒤에는 <b>상태나 성질을 나타내는 말</b>(busy)이나 <b>명사</b>(a student)가 와요. <b>am · are · is</b>",
+          "<b>일반동사</b>는 행동·생각·느낌을 나타내요. <b>eat · swim · like · study</b>",
+          "<b>I am busy.</b> = 나는 바빠요. / <b>I swim.</b> = 나는 수영해요. / <b>She likes music.</b>",
+          "<b>I</b>에는 <b>am</b>, <b>you · we · they</b>에는 <b>are</b>, <b>he · she · it</b>에는 <b>is</b>를 써요.",
+          "<b>We are busy.</b> = 우리는 바빠요. · <b>He is angry.</b> = 그는 화가 났어요. · <b>I am tired.</b>",
+          "<b>be동사</b>와 <b>일반동사</b>는 한 문장에 <b>나란히 쓰지 않아요</b>. <b>I am eat an apple.</b> ✗ → <b>I eat an apple.</b> ○"
         ],
-        "tip": "She likes cats처럼 동사 끝에 s가 붙는 규칙은 다음 주에 자세히 배워요. 오늘은 be동사와 일반동사를 구분하는 것만 익혀요.",
-        "script": "안녕하세요. 오늘은 상태를 말하는 동사와 행동을 말하는 동사를 비교해 볼 거예요. 다음 두 문장을 비교해 보세요. I am a student. 나는 학생이에요. I run every day. 나는 매일 달려요. 둘 다 I로 시작하지만 가운데에 쓰는 동사가 달라요. 첫 번째 문장은 am, 두 번째 문장은 run이에요. be동사는 주로 상태, 신분, 위치를 나타내요. I am busy. She is a student. They are at home.처럼 써요. 일반동사는 행동이나 생각, 느낌을 나타내요. I eat breakfast. She likes music. We study English.처럼 써요. be동사는 주어에 따라 짝꿍이 정해져 있어요. I는 am, you와 we와 they는 are, he와 she와 it은 is예요. 그리고 오늘 배우는 기본 문장에서는 be동사와 일반동사를 한 문장에 같이 쓰지 않아요. I am eat an apple.은 틀린 문장이고, I eat an apple.이 맞아요. 오늘은 여기까지예요. 수고했어요.",
+        "tip": "문장에서 be동사와 일반동사를 구분할 때는 '어떤지·누구인지 설명하는가?'와 '무엇을 하는가?'를 물어보세요. I am busy.는 be동사, I swim.은 일반동사예요.",
+        "script": "안녕하세요. 오늘은 상태를 말하는 동사와 행동을 말하는 동사를 비교해 볼 거예요. 다음 두 문장을 비교해 보세요. I am busy.는 나는 바빠요, I swim.은 나는 수영해요라는 뜻이에요. 둘 다 I로 시작하지만 가운데 동사가 달라요. 첫 문장은 am, 두 번째 문장은 swim이에요. be동사는 ~이다, 또는 ~하다, 어떠하다를 나타내요. be동사 뒤에는 busy처럼 상태나 성질을 나타내는 말이나 a student처럼 명사가 와요. be동사에는 am, are, is가 있어요. 일반동사는 행동, 생각, 느낌을 나타내요. eat, swim, like, study처럼 말이에요. I am busy.는 나는 바빠요, I swim.은 나는 수영해요, She likes music.은 그녀는 음악을 좋아해요라는 뜻이에요. be동사는 주어에 따라 짝꿍이 정해져요. I에는 am, you와 we와 they에는 are, he와 she와 it에는 is를 써요. We are busy.는 우리는 바빠요, He is angry.는 그는 화가 났어요, I am tired.는 나는 피곤해요라는 뜻이에요. 그리고 be동사와 일반동사는 한 문장에 나란히 쓰지 않아요. I am eat an apple.은 틀린 문장이고, I eat an apple.이 바른 문장이에요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-3.mp3",
-        "sec": 65
+        "sec": 76
       },
       "examples": [
         {
@@ -1085,7 +1151,7 @@
           "en": "busy",
           "ipa": "[ˈbɪzi]",
           "kr": "바쁜",
-          "emoji": "⏰",
+          "img": "assets/img/clay-w3-busy.jpg",
           "ex": "I am busy.",
           "exKr": "나는 바빠요."
         },
@@ -1093,7 +1159,7 @@
           "en": "angry",
           "ipa": "[ˈæŋɡri]",
           "kr": "화난",
-          "emoji": "😠",
+          "img": "assets/img/clay-w3-angry.jpg",
           "ex": "He is angry.",
           "exKr": "그는 화가 났어요."
         },
@@ -1101,7 +1167,7 @@
           "en": "sit",
           "ipa": "[sɪt]",
           "kr": "앉다",
-          "emoji": "🪑",
+          "img": "assets/img/clay-w3-sit.jpg",
           "ex": "We sit on the chair.",
           "exKr": "우리는 의자에 앉아요."
         },
@@ -1109,7 +1175,7 @@
           "en": "stand",
           "ipa": "[stænd]",
           "kr": "서다",
-          "emoji": "🧍",
+          "img": "assets/img/clay-w3-stand.jpg",
           "ex": "They stand in line.",
           "exKr": "그들은 줄을 서요."
         },
@@ -1117,7 +1183,7 @@
           "en": "swim",
           "ipa": "[swɪm]",
           "kr": "수영하다",
-          "emoji": "🏊",
+          "img": "assets/img/clay-w3-swim.jpg",
           "ex": "I swim every day.",
           "exKr": "나는 매일 수영해요."
         },
@@ -1125,7 +1191,7 @@
           "en": "dance",
           "ipa": "[dæns]",
           "kr": "춤추다",
-          "emoji": "💃",
+          "img": "assets/img/clay-w3-dance.jpg",
           "ex": "I dance every day.",
           "exKr": "나는 매일 춤을 춰요."
         }
@@ -1157,8 +1223,8 @@
               "g": 1
             }
           ],
-          "explain": "am·is는 be동사, sit·stand는 행동을 나타내는 일반동사예요.",
-          "reviewTag": "동사 종류",
+          "explain": "am과 is는 be동사, sit과 stand는 행동을 나타내는 일반동사예요.",
+          "reviewTag": "be동사",
           "relatedWords": [
             "busy",
             "angry",
@@ -1168,66 +1234,67 @@
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 be동사를 골라 넣어요.",
-          "sentence": "She ___ a student.",
+          "q": "빈칸에 알맞은 말을 골라 넣어요. (우리는 의자에 앉아요.)",
+          "sentence": "We ___ on the chair.",
           "options": [
-            "am",
-            "is",
-            "are"
-          ],
-          "answer": 1,
-          "explain": "she의 짝꿍은 is예요.",
-          "reviewTag": "be동사",
-          "relatedWords": [
-            "student"
-          ]
-        },
-        {
-          "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (나는 사과를 먹어요.)",
-          "sentence": "I ___ an apple.",
-          "options": [
-            "eat",
-            "am",
-            "is"
+            "sit",
+            "stand",
+            "am"
           ],
           "answer": 0,
-          "explain": "먹는 행동이니까 일반동사 eat을 써요. be동사는 필요 없어요.",
+          "explain": "'앉다'는 일반동사 sit이에요. We sit on the chair. = 우리는 의자에 앉아요.",
           "reviewTag": "일반동사",
           "relatedWords": [
-            "eat"
+            "sit",
+            "stand"
           ]
         },
         {
           "type": "choice",
-          "q": "다음 중 be동사는 무엇일까요?",
-          "sentence": "am · eat · swim",
+          "q": "다음 중 일반동사만 있는 문장은 무엇일까요?",
+          "sentence": "I am busy. · We sit on the chair. · He is angry.",
           "options": [
-            "am",
-            "eat",
-            "swim"
+            "I am busy.",
+            "We sit on the chair.",
+            "He is angry."
           ],
-          "answer": 0,
-          "explain": "am은 be동사이고 eat·swim은 일반동사예요.",
-          "reviewTag": "be동사",
+          "answer": 1,
+          "explain": "sit은 행동을 나타내는 일반동사예요. am과 is는 be동사예요.",
+          "reviewTag": "일반동사",
           "relatedWords": [
-            "eat",
-            "swim",
-            "dance"
+            "sit",
+            "busy",
+            "angry"
           ]
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (그들은 줄을 서요.)",
+          "q": "빈칸에 알맞은 be동사를 골라 넣어요.",
+          "sentence": "They ___ busy.",
+          "options": [
+            "am",
+            "are",
+            "is"
+          ],
+          "answer": 1,
+          "explain": "'They'에는 are를 써요. They are busy. = 그들은 바빠요.",
+          "reviewTag": "짝꿍",
+          "relatedWords": [
+            "busy"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 단어를 골라 넣어요. (서다)",
           "sentence": "They ___ in line.",
           "options": [
-            "stand",
             "sit",
-            "are"
+            "stand",
+            "dance"
           ],
-          "answer": 0,
-          "explain": "서는 행동이니까 일반동사 stand를 써요.",
-          "reviewTag": "일반동사",
+          "answer": 1,
+          "explain": "'서다'는 stand예요. They stand in line. = 그들은 줄을 서요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "stand",
             "sit"
@@ -1237,16 +1304,32 @@
           "type": "order",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
           "tokens": [
-            "He",
-            "is",
-            "angry."
+            "I",
+            "am",
+            "tired."
           ],
-          "kr": "그는 화가 났어요.",
-          "explain": "주어 He + be동사 is + 상태 angry 순서예요.",
-          "reviewTag": "문장 구조",
+          "kr": "나는 피곤해요.",
+          "explain": "주어 I + be동사 am + 상태나 성질을 나타내는 말 tired 순서예요. 뜻: 나는 피곤해요.",
+          "reviewTag": "짝꿍",
           "relatedWords": [
-            "angry",
-            "busy"
+            "tired"
+          ]
+        },
+        {
+          "type": "reviewPrev",
+          "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
+          "sentence": "I ___ happy.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": 0,
+          "fromLesson": 3,
+          "explain": "I의 짝꿍 be동사는 am이에요. I am happy. = 나는 행복해요.",
+          "reviewTag": "be동사",
+          "relatedWords": [
+            "happy"
           ]
         }
       ],
@@ -1264,7 +1347,6 @@
           "explain": "is는 be동사이고 eat·swim은 일반동사예요.",
           "reviewTag": "be동사",
           "relatedWords": [
-            "eat",
             "swim"
           ]
         },
@@ -1294,8 +1376,8 @@
             "are"
           ],
           "answer": 1,
-          "explain": "she의 짝꿍은 is예요.",
-          "reviewTag": "be동사",
+          "explain": "'She'에는 is를 써요. She is a student. = 그녀는 학생이에요.",
+          "reviewTag": "짝꿍",
           "relatedWords": [
             "student"
           ]
@@ -1310,7 +1392,7 @@
             "is"
           ],
           "answer": 0,
-          "explain": "수영하는 행동이라서 일반동사 swim이 알맞아요.",
+          "explain": "수영하는 행동이니까 일반동사 swim이 알맞아요. I swim every day. = 나는 매일 수영해요.",
           "reviewTag": "일반동사",
           "relatedWords": [
             "swim"
@@ -1318,27 +1400,27 @@
         },
         {
           "type": "arrange",
-          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "우리는 바빠요.",
+          "q": "보기 단어를 순서대로 배열해 문장을 쓰세요.",
           "tokens": [
             "We",
             "are",
-            "busy"
+            "busy."
           ],
-          "explain": "We are busy. 주어 + be동사 + 상태 순서예요.",
-          "reviewTag": "문장 구조",
+          "kr": "뜻: 우리는 바빠요.",
+          "explain": "주어 We + be동사 are + 상태나 성질을 나타내는 말 busy 순서예요. 뜻: 우리는 바빠요.",
+          "reviewTag": "짝꿍",
           "relatedWords": [
             "busy"
           ]
         }
       ],
       "summary": [
-        "be동사는 상태, 신분, 위치를 나타내요.",
-        "일반동사는 행동, 생각, 느낌을 나타내요.",
-        "be동사는 I am, you·we·they are, he·she·it is로 짝꿍이 정해져 있어요."
+        "be동사는 '~이다 · ~하다(어떠하다)'를, 일반동사는 행동·생각·느낌을 나타내요. (I am busy. · I swim.)",
+        "be동사는 I am · You/We/They are · He/She/It is로 주어에 맞게 써요.",
+        "be동사와 일반동사는 한 문장에 나란히 쓰지 않아요. (I eat an apple. ○ · I am eat an apple. ✗)"
       ],
       "nextTeaser": "다음 강 예고: 매일 하는 일을 현재형 문장으로 말해 봐요!",
-      "audioScript": "안녕하세요. 오늘은 상태를 말하는 동사와 행동을 말하는 동사를 비교해 볼 거예요. 다음 두 문장을 비교해 보세요. I am a student. 나는 학생이에요. I run every day. 나는 매일 달려요. 둘 다 I로 시작하지만 가운데에 쓰는 동사가 달라요. 첫 번째 문장은 am, 두 번째 문장은 run이에요. be동사는 주로 상태, 신분, 위치를 나타내요. I am busy. She is a student. They are at home.처럼 써요. 일반동사는 행동이나 생각, 느낌을 나타내요. I eat breakfast. She likes music. We study English.처럼 써요. be동사는 주어에 따라 짝꿍이 정해져 있어요. I는 am, you와 we와 they는 are, he와 she와 it은 is예요. 그리고 오늘 배우는 기본 문장에서는 be동사와 일반동사를 한 문장에 같이 쓰지 않아요. I am eat an apple.은 틀린 문장이고, I eat an apple.이 맞아요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 상태를 말하는 동사와 행동을 말하는 동사를 비교해 볼 거예요. 다음 두 문장을 비교해 보세요. I am busy.는 나는 바빠요, I swim.은 나는 수영해요라는 뜻이에요. 둘 다 I로 시작하지만 가운데 동사가 달라요. 첫 문장은 am, 두 번째 문장은 swim이에요. be동사는 ~이다, 또는 ~하다, 어떠하다를 나타내요. be동사 뒤에는 busy처럼 상태나 성질을 나타내는 말이나 a student처럼 명사가 와요. be동사에는 am, are, is가 있어요. 일반동사는 행동, 생각, 느낌을 나타내요. eat, swim, like, study처럼 말이에요. I am busy.는 나는 바빠요, I swim.은 나는 수영해요, She likes music.은 그녀는 음악을 좋아해요라는 뜻이에요. be동사는 주어에 따라 짝꿍이 정해져요. I에는 am, you와 we와 they에는 are, he와 she와 it에는 is를 써요. We are busy.는 우리는 바빠요, He is angry.는 그는 화가 났어요, I am tired.는 나는 피곤해요라는 뜻이에요. 그리고 be동사와 일반동사는 한 문장에 나란히 쓰지 않아요. I am eat an apple.은 틀린 문장이고, I eat an apple.이 바른 문장이에요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -1354,7 +1436,7 @@
           },
           {
             "role": "state",
-            "label": "상태·신분",
+            "label": "상태나 성질",
             "hint": "어떤지"
           }
         ],
@@ -1413,7 +1495,7 @@
           "en": "happy",
           "ipa": "[ˈhæpi]",
           "kr": "행복한",
-          "emoji": "😊",
+          "img": "assets/img/clay-happy.jpg",
           "ex": "I am happy.",
           "exKr": "나는 행복해요.",
           "isReview": true,
@@ -1423,7 +1505,7 @@
           "en": "tired",
           "ipa": "[ˈtaɪərd]",
           "kr": "피곤한",
-          "emoji": "😪",
+          "img": "assets/img/clay-tired.jpg",
           "ex": "I am tired.",
           "exKr": "나는 피곤해요.",
           "isReview": true,
@@ -1431,11 +1513,11 @@
         },
         {
           "en": "student",
-          "ipa": "[ˈstjuːdnt]",
+          "ipa": "[ˈstuːdnt]",
           "kr": "학생",
-          "emoji": "🧑‍🎓",
-          "ex": "The student is happy.",
-          "exKr": "그 학생은 행복해요.",
+          "img": "assets/img/clay-student.jpg",
+          "ex": "The student reads books.",
+          "exKr": "그 학생은 책을 읽어요.",
           "isReview": true,
           "fromLesson": 2
         },
@@ -1443,9 +1525,9 @@
           "en": "eat",
           "ipa": "[iːt]",
           "kr": "먹다",
-          "emoji": "🍽️",
-          "ex": "I eat an apple.",
-          "exKr": "나는 사과를 먹어요.",
+          "img": "assets/img/burger.jpg",
+          "ex": "Tom eats an apple.",
+          "exKr": "톰은 사과를 먹어요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -1453,7 +1535,7 @@
           "en": "run",
           "ipa": "[rʌn]",
           "kr": "달리다",
-          "emoji": "🏃",
+          "img": "assets/img/clay-run.jpg",
           "ex": "I run in the morning.",
           "exKr": "나는 아침에 달려요.",
           "isReview": true,
@@ -1468,29 +1550,65 @@
       "title": "매일 하는 일을 영어로!",
       "sub": "(현재형 문장 만들기)",
       "img": "assets/story-3-4.png",
-      "goal": "현재형을 사용해 평소의 행동과 습관을 표현할 수 있어요.",
+      "goal": "현재형으로 평소의 습관과 반복되는 행동을 말할 수 있어요.",
       "goals": [
-        "현재형은 습관, 반복되는 행동, 사실을 나타낸다는 것을 알아요.",
-        "주어 + 동사 + 나머지 말 구조로 문장을 만들어요.",
+        "현재형은 습관과 반복되는 행동을 나타낸다는 것을 알아요.",
+        "현재형 문장은 주어 + 동사 + 나머지 말 순서로 만들어요.",
         "every day, at night 같은 말을 붙여 언제 하는지 말해요."
       ],
-      "mission": "오늘의 미션: 아침에 일어나서 잠들 때까지 하루 일과를 영어 문장으로 말해 봐요!",
+      "mission": "오늘의 미션: Mina와 하루 일과를 현재형 문장으로 말해요!",
       "story": {
         "title": "매일 하는 일을 영어로 말해요",
         "lines": [
-          "아침에 일어나서 학교에 가고, 점심을 먹고, 집에 돌아와 숙제를 하지요. 이렇게 매일 반복하는 행동을 영어로 표현할 때 현재형을 사용해요.",
-          "I go to school.은 나는 학교에 가요, I eat lunch.는 나는 점심을 먹어요, I do my homework.는 나는 숙제를 해요라는 뜻이에요.",
-          "현재형은 지금 이 순간에만 하는 행동을 뜻하지 않아요. 매일 반복하는 행동, 평소의 습관, 변하지 않는 사실, 좋아하거나 싫어하는 것을 나타내요.",
-          "현재형의 기본 구조는 주어 + 동사 + 나머지 말이에요. I eat apples. We go to school.처럼 먼저 누가 하는지를 정하고 행동을 붙여요.",
-          "every day는 매일, at night은 밤에라는 뜻이에요. I drink water every day. I watch TV at night.처럼 언제 하는지도 함께 말할 수 있어요.",
-          "그런데 he나 she처럼 한 사람을 가리키는 주어가 오면 동사의 모양이 달라질 수 있어요. I like music과 He likes music처럼요. 이 규칙은 다음 주에 배워요."
+          "<b>현재형</b>은 평소의 <b>습관</b>이나 <b>반복되는 행동</b>, 변하지 않는 사실을 나타내요.",
+          "<b>every day</b> = 매일, <b>at night</b> = 밤에처럼 언제 하는지 함께 말해요.",
+          "<b>I drink water every day.</b> = 나는 매일 물을 마셔요. · <b>I watch TV at night.</b> = 나는 밤에 TV를 봐요.",
+          "현재형 문장은 <b>주어</b> + <b>동사</b> + <b>나머지 말</b> 순서로 만들어요.",
+          "<b>I sleep at ten.</b> = 나는 열 시에 자요. (I + sleep + at ten)",
+          "주어가 <b>I · You · We · They</b>이면 동사는 원래 모양을 써요. <b>We study English.</b> = 우리는 영어를 공부해요."
         ],
-        "tip": "오늘은 I, you, we, they처럼 여러 사람이나 나를 가리키는 주어로 문장을 만들어요.",
-        "script": "안녕하세요. 오늘은 매일 하는 일을 영어로 말해 볼 거예요. 아침에 일어나서 학교에 가고, 점심을 먹고, 집에 돌아와 숙제를 하지요? 이렇게 매일 반복하는 행동을 영어로 표현할 때 현재형을 사용해요. I go to school. 나는 학교에 가요. I eat lunch. 나는 점심을 먹어요. I do my homework. 나는 숙제를 해요. 현재형은 지금 이 순간에만 하는 행동을 뜻하지 않아요. 매일 반복하는 행동, 평소의 습관, 변하지 않는 사실, 좋아하거나 싫어하는 것을 나타내요. 현재형의 기본 구조는 주어, 동사, 나머지 말이에요. I eat apples. We go to school.처럼 먼저 누가 하는지를 정하고, 그다음 행동을 붙여요. every day는 매일, at night은 밤에라는 뜻이에요. I drink water every day. I watch TV at night.처럼 언제 하는지도 함께 말할 수 있어요. 참, he나 she처럼 한 사람을 가리키는 주어가 오면 동사의 모양이 달라질 수 있어요. I like music과 He likes music처럼요. 이 규칙은 다음 주에 배워요. 오늘은 여기까지예요. 수고했어요.",
+        "tip": "현재형 문장을 만들 때는 먼저 '누가(주어)'를 정하고, 그다음 '무엇을 해(동사)'를 붙인 뒤, '언제·어디서(나머지 말)'를 마지막에 붙여 보세요.",
+        "script": "안녕하세요. 오늘은 매일 하는 일을 현재형 문장으로 말해 볼 거예요. 아침에 일어나서 이를 닦고, 밥을 먹고, 학교에서 공부를 하지요. 이렇게 매일 반복하는 행동을 영어로 표현할 때 현재형을 사용해요. 현재형은 평소의 습관이나 반복되는 행동, 변하지 않는 사실을 나타내요. every day는 매일, at night은 밤에처럼 언제 하는지 함께 말해요. I drink water every day.는 나는 매일 물을 마셔요, I watch TV at night.는 나는 밤에 TV를 봐요라는 뜻이에요. 현재형 문장은 주어, 동사, 나머지 말 순서로 만들어요. I sleep at ten.은 나는 열 시에 자요라는 뜻이에요. 주어가 I, you, we, they이면 동사는 원래 모양을 써요. We study English.는 우리는 영어를 공부해요라는 뜻이에요. I wake up early.는 나는 일찍 일어나요, I write a letter.는 나는 편지를 써요, I cook dinner at six.는 나는 여섯 시에 저녁을 요리해요라는 뜻이에요. he나 she처럼 한 사람이 주어일 때 동사의 모양이 바뀌는 것은 다음 주에 배워요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-4.mp3",
-        "sec": 74
+        "sec": 80
       },
       "examples": [
+        {
+          "en": "I wake up early.",
+          "kr": "나는 일찍 일어나요.",
+          "blocks": [
+            {
+              "text": "I",
+              "role": "subject"
+            },
+            {
+              "text": "wake up",
+              "role": "verb"
+            },
+            {
+              "text": "early.",
+              "role": "state"
+            }
+          ]
+        },
+        {
+          "en": "I drink water every day.",
+          "kr": "나는 매일 물을 마셔요.",
+          "blocks": [
+            {
+              "text": "I",
+              "role": "subject"
+            },
+            {
+              "text": "drink",
+              "role": "verb"
+            },
+            {
+              "text": "water every day.",
+              "role": "object"
+            }
+          ]
+        },
         {
           "en": "I sleep at ten.",
           "kr": "나는 열 시에 자요.",
@@ -1510,55 +1628,19 @@
           ]
         },
         {
-          "en": "We go to school.",
-          "kr": "우리는 학교에 가요.",
+          "en": "We study English.",
+          "kr": "우리는 영어를 공부해요.",
           "blocks": [
             {
               "text": "We",
               "role": "subject"
             },
             {
-              "text": "go",
+              "text": "study",
               "role": "verb"
             },
             {
-              "text": "to school.",
-              "role": "state"
-            }
-          ]
-        },
-        {
-          "en": "I write a letter.",
-          "kr": "나는 편지를 써요.",
-          "blocks": [
-            {
-              "text": "I",
-              "role": "subject"
-            },
-            {
-              "text": "write",
-              "role": "verb"
-            },
-            {
-              "text": "a letter.",
-              "role": "object"
-            }
-          ]
-        },
-        {
-          "en": "I cook dinner at six.",
-          "kr": "나는 여섯 시에 저녁을 요리해요.",
-          "blocks": [
-            {
-              "text": "I",
-              "role": "subject"
-            },
-            {
-              "text": "cook",
-              "role": "verb"
-            },
-            {
-              "text": "dinner at six.",
+              "text": "English.",
               "role": "object"
             }
           ]
@@ -1570,7 +1652,7 @@
           "en": "wake up",
           "ipa": "[weɪk ʌp]",
           "kr": "잠에서 깨다",
-          "emoji": "🌅",
+          "img": "assets/img/clay-w3-wakeup.jpg",
           "ex": "I wake up early.",
           "exKr": "나는 일찍 일어나요."
         },
@@ -1578,7 +1660,7 @@
           "en": "drink",
           "ipa": "[drɪŋk]",
           "kr": "마시다",
-          "emoji": "🥛",
+          "img": "assets/img/clay-w3-drink.jpg",
           "ex": "They drink milk.",
           "exKr": "그들은 우유를 마셔요."
         },
@@ -1586,7 +1668,7 @@
           "en": "watch",
           "ipa": "[wɑːtʃ]",
           "kr": "보다, 시청하다",
-          "emoji": "📺",
+          "img": "assets/img/clay-w3-watch.jpg",
           "ex": "I watch TV at night.",
           "exKr": "나는 밤에 TV를 봐요."
         },
@@ -1594,7 +1676,7 @@
           "en": "write",
           "ipa": "[raɪt]",
           "kr": "쓰다",
-          "emoji": "✍️",
+          "img": "assets/img/clay-w3-write.jpg",
           "ex": "I write a letter.",
           "exKr": "나는 편지를 써요."
         },
@@ -1602,7 +1684,7 @@
           "en": "cook",
           "ipa": "[kʊk]",
           "kr": "요리하다",
-          "emoji": "🍳",
+          "img": "assets/img/clay-w3-cook.jpg",
           "ex": "I cook dinner at six.",
           "exKr": "나는 여섯 시에 저녁을 요리해요."
         },
@@ -1610,7 +1692,7 @@
           "en": "wash",
           "ipa": "[wɑːʃ]",
           "kr": "씻다",
-          "emoji": "🧼",
+          "img": "assets/img/clay-w3-wash.jpg",
           "ex": "I wash my hands.",
           "exKr": "나는 손을 씻어요."
         }
@@ -1619,20 +1701,56 @@
       "practice": [
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (나는 일곱 시에 일어나요.)",
-          "sentence": "I ___ up at seven.",
+          "q": "빈칸에 알맞은 말을 골라 넣어요. (나는 일찍 일어나요.)",
+          "sentence": "I ___ up early.",
           "options": [
             "wake",
             "drink",
-            "write"
+            "watch"
           ],
           "answer": 0,
-          "explain": "잠에서 깨어난다는 뜻이니까 wake up이에요.",
-          "reviewTag": "단어 뜻",
+          "explain": "'잠에서 깨다'는 wake up이에요. I wake up early. = 나는 일찍 일어나요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "wake up",
             "drink",
-            "write"
+            "watch"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요. (나는 저녁을 요리해요.)",
+          "sentence": "I ___ dinner.",
+          "options": [
+            "cook",
+            "drink",
+            "watch"
+          ],
+          "answer": 0,
+          "explain": "'요리하다'는 cook이에요. I cook dinner at six. = 나는 여섯 시에 저녁을 요리해요.",
+          "reviewTag": "단어",
+          "relatedWords": [
+            "cook",
+            "drink",
+            "watch"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요. (나는 손을 씻어요.)",
+          "sentence": "I ___ my hands.",
+          "options": [
+            "cook",
+            "wash",
+            "watch"
+          ],
+          "answer": 1,
+          "explain": "'씻다'는 wash예요. I wash my hands. = 나는 손을 씻어요.",
+          "reviewTag": "단어",
+          "relatedWords": [
+            "wash",
+            "cook",
+            "watch"
           ]
         },
         {
@@ -1641,84 +1759,64 @@
           "sentence": "They ___ milk.",
           "options": [
             "drink",
-            "eat",
-            "write"
+            "drinks",
+            "drinking"
           ],
           "answer": 0,
-          "explain": "우유를 마신다는 뜻이니까 drink가 알맞아요.",
-          "reviewTag": "단어 뜻",
+          "explain": "'그들은'은 여러 명이라서 동사의 원래 모양 drink를 써요. They drink milk.",
+          "reviewTag": "현재형",
           "relatedWords": [
-            "drink",
-            "eat"
+            "drink"
           ]
         },
         {
-          "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (나는 밤에 TV를 봐요.)",
-          "sentence": "I ___ TV at night.",
+          "type": "choice",
+          "q": "현재형 문장으로 알맞은 것은 무엇일까요?",
+          "sentence": "매일 밤 하는 일",
           "options": [
-            "watch",
-            "read",
-            "write"
+            "I watch TV at night.",
+            "I am watch TV at night.",
+            "I watches TV at night."
           ],
           "answer": 0,
-          "explain": "TV를 본다는 뜻이니까 watch가 알맞아요.",
-          "reviewTag": "단어 뜻",
+          "explain": "watch는 일반동사라서 be동사 am을 쓰지 않아요. I watch TV at night. = 나는 밤에 TV를 봐요.",
+          "reviewTag": "현재형",
           "relatedWords": [
-            "watch",
-            "study"
+            "watch"
           ]
         },
         {
           "type": "order",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
           "tokens": [
-            "We",
-            "go",
-            "to",
-            "school."
+            "I",
+            "sleep",
+            "at",
+            "ten."
           ],
-          "kr": "우리는 학교에 가요.",
-          "explain": "주어 We + 동사 go + 나머지 말 to school 순서예요.",
-          "reviewTag": "문장 구조",
+          "kr": "나는 열 시에 자요.",
+          "explain": "주어 I + 동사 sleep + 나머지 말 at ten 순서예요. 뜻: 나는 열 시에 자요.",
+          "reviewTag": "순서",
           "relatedWords": [
-            "go",
-            "study"
+            "sleep"
           ]
         },
         {
-          "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (나는 열 시에 자요.)",
-          "sentence": "I ___ at ten.",
+          "type": "reviewPrev",
+          "q": "13강 복습: 다음 중 be동사는 무엇일까요?",
+          "sentence": "am · swim · dance",
           "options": [
-            "sleep",
-            "stand",
-            "sit"
+            "am",
+            "swim",
+            "dance"
           ],
           "answer": 0,
-          "explain": "잠을 잔다는 뜻이니까 sleep이 알맞아요.",
-          "reviewTag": "단어 뜻",
+          "fromLesson": 13,
+          "explain": "am은 be동사이고 swim·dance는 일반동사예요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "sleep",
-            "eat"
-          ]
-        },
-        {
-          "type": "blank",
-          "q": "빈칸에 알맞은 말을 골라 넣어요. (나는 손을 씻어요.)",
-          "sentence": "I ___ my hands.",
-          "options": [
-            "wash",
-            "cook",
-            "watch"
-          ],
-          "answer": 0,
-          "explain": "손을 씻는다는 뜻이니까 wash가 알맞아요.",
-          "reviewTag": "단어 뜻",
-          "relatedWords": [
-            "wash",
-            "cook",
-            "watch"
+            "swim",
+            "dance"
           ]
         }
       ],
@@ -1736,8 +1834,8 @@
           "explain": "현재형은 평소의 습관이나 반복되는 행동에 써요.",
           "reviewTag": "현재형",
           "relatedWords": [
-            "drink",
-            "go"
+            "watch",
+            "drink"
           ]
         },
         {
@@ -1750,7 +1848,7 @@
             "We studying English."
           ],
           "answer": 1,
-          "explain": "We 뒤에는 동사의 원래 모양 study를 써요.",
+          "explain": "We 뒤에는 동사의 원래 모양 study를 써요. = 우리는 영어를 공부해요.",
           "reviewTag": "현재형",
           "relatedWords": [
             "study"
@@ -1766,7 +1864,7 @@
             "drinking"
           ],
           "answer": 0,
-          "explain": "I 뒤에는 동사의 원래 모양 drink를 써요.",
+          "explain": "I 뒤에는 동사의 원래 모양 drink를 써요. I drink water every day. = 나는 매일 물을 마셔요.",
           "reviewTag": "현재형",
           "relatedWords": [
             "drink"
@@ -1778,42 +1876,42 @@
           "sentence": "I ___ up early.",
           "options": [
             "wake",
-            "go",
+            "drink",
             "watch"
           ],
           "answer": 0,
-          "explain": "'일어나다'는 wake up이에요.",
-          "reviewTag": "단어 뜻",
+          "explain": "'일어나다'는 wake up이에요. I wake up early. = 나는 일찍 일어나요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "wake up",
-            "go",
             "watch"
           ]
         },
         {
           "type": "arrange",
-          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "나는 매일 사과를 먹어요.",
+          "q": "보기 단어를 순서대로 배열해 문장을 쓰세요.",
           "tokens": [
             "I",
             "eat",
             "apples",
-            "every day"
+            "every",
+            "day."
           ],
-          "explain": "I eat apples every day. 주어 + 동사 + 목적어 + 나머지 말 순서예요.",
-          "reviewTag": "문장 구조",
+          "kr": "뜻: 나는 매일 사과를 먹어요.",
+          "explain": "주어 I + 동사 eat + 목적어 apples + 나머지 말 every day 순서예요. 뜻: 나는 매일 사과를 먹어요.",
+          "reviewTag": "순서",
           "relatedWords": [
             "eat"
           ]
         }
       ],
       "summary": [
-        "현재형은 습관, 반복되는 행동, 사실을 표현해요.",
-        "기본 구조는 주어 + 동사 + 나머지 말이에요.",
-        "he·she·it 뒤에 오는 동사의 변화는 다음 주에 자세히 배워요."
+        "현재형은 평소의 습관과 반복되는 행동을 나타내요. (I drink water every day.)",
+        "현재형 문장은 주어 + 동사 + 나머지 말 순서예요. (I sleep at ten. · We study English.)",
+        "he·she가 주어일 때 동사 모양이 바뀌는 것은 4주차에 배워요. (I like music. → He likes music.)"
       ],
       "nextTeaser": "다음 강 예고: 3주차 마지막 강! 대명사와 동사를 모두 모아 문장 탐험대 최종 미션을 풀어 봐요!",
-      "audioScript": "안녕하세요. 오늘은 매일 하는 일을 영어로 말해 볼 거예요. 아침에 일어나서 학교에 가고, 점심을 먹고, 집에 돌아와 숙제를 하지요? 이렇게 매일 반복하는 행동을 영어로 표현할 때 현재형을 사용해요. I go to school. 나는 학교에 가요. I eat lunch. 나는 점심을 먹어요. I do my homework. 나는 숙제를 해요. 현재형은 지금 이 순간에만 하는 행동을 뜻하지 않아요. 매일 반복하는 행동, 평소의 습관, 변하지 않는 사실, 좋아하거나 싫어하는 것을 나타내요. 현재형의 기본 구조는 주어, 동사, 나머지 말이에요. I eat apples. We go to school.처럼 먼저 누가 하는지를 정하고, 그다음 행동을 붙여요. every day는 매일, at night은 밤에라는 뜻이에요. I drink water every day. I watch TV at night.처럼 언제 하는지도 함께 말할 수 있어요. 참, he나 she처럼 한 사람을 가리키는 주어가 오면 동사의 모양이 달라질 수 있어요. I like music과 He likes music처럼요. 이 규칙은 다음 주에 배워요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 매일 하는 일을 현재형 문장으로 말해 볼 거예요. 아침에 일어나서 이를 닦고, 밥을 먹고, 학교에서 공부를 하지요. 이렇게 매일 반복하는 행동을 영어로 표현할 때 현재형을 사용해요. 현재형은 평소의 습관이나 반복되는 행동, 변하지 않는 사실을 나타내요. every day는 매일, at night은 밤에처럼 언제 하는지 함께 말해요. I drink water every day.는 나는 매일 물을 마셔요, I watch TV at night.는 나는 밤에 TV를 봐요라는 뜻이에요. 현재형 문장은 주어, 동사, 나머지 말 순서로 만들어요. I sleep at ten.은 나는 열 시에 자요라는 뜻이에요. 주어가 I, you, we, they이면 동사는 원래 모양을 써요. We study English.는 우리는 영어를 공부해요라는 뜻이에요. I wake up early.는 나는 일찍 일어나요, I write a letter.는 나는 편지를 써요, I cook dinner at six.는 나는 여섯 시에 저녁을 요리해요라는 뜻이에요. he나 she처럼 한 사람이 주어일 때 동사의 모양이 바뀌는 것은 다음 주에 배워요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -1867,8 +1965,8 @@
                 "note": "동사 모양 그대로"
               },
               {
-                "a": "You go to school.",
-                "b": "We go to school.",
+                "a": "I watch TV at night.",
+                "b": "We watch TV at night.",
                 "note": "동사 모양 그대로"
               }
             ]
@@ -1879,28 +1977,28 @@
         "instruction": "음성을 듣고 두 번 따라 말해요.",
         "sentences": [
           "I wake up early.",
-          "We go to school.",
+          "We study English.",
           "I watch TV at night."
         ]
       },
       "reviewWords": [
         {
-          "en": "go",
-          "ipa": "[ɡoʊ]",
-          "kr": "가다",
-          "emoji": "🚶",
-          "ex": "You go to school.",
-          "exKr": "너는 학교에 가요.",
+          "en": "sleep",
+          "ipa": "[sliːp]",
+          "kr": "자다",
+          "img": "assets/img/clay-sleep.jpg",
+          "ex": "I sleep at night.",
+          "exKr": "나는 밤에 자요.",
           "isReview": true,
           "fromLesson": 4
         },
         {
-          "en": "sleep",
-          "ipa": "[sliːp]",
-          "kr": "자다",
-          "emoji": "😴",
-          "ex": "I sleep at ten.",
-          "exKr": "나는 열 시에 자요.",
+          "en": "study",
+          "ipa": "[ˈstʌdi]",
+          "kr": "공부하다",
+          "img": "assets/img/clay-study.jpg",
+          "ex": "We study English.",
+          "exKr": "우리는 영어를 공부해요.",
           "isReview": true,
           "fromLesson": 4
         },
@@ -1908,29 +2006,29 @@
           "en": "eat",
           "ipa": "[iːt]",
           "kr": "먹다",
-          "emoji": "🍎",
-          "ex": "We eat lunch together.",
-          "exKr": "우리는 함께 점심을 먹어요.",
+          "img": "assets/img/burger.jpg",
+          "ex": "Tom eats an apple.",
+          "exKr": "톰은 사과를 먹어요.",
           "isReview": true,
           "fromLesson": 1
-        },
-        {
-          "en": "study",
-          "ipa": "[ˈstʌdi]",
-          "kr": "공부하다",
-          "emoji": "📖",
-          "ex": "We study English.",
-          "exKr": "우리는 영어를 공부해요.",
-          "isReview": true,
-          "fromLesson": 4
         },
         {
           "en": "swim",
           "ipa": "[swɪm]",
           "kr": "수영하다",
-          "emoji": "🏊",
+          "img": "assets/img/clay-w3-swim.jpg",
           "ex": "I swim every day.",
           "exKr": "나는 매일 수영해요.",
+          "isReview": true,
+          "fromLesson": 13
+        },
+        {
+          "en": "dance",
+          "ipa": "[dæns]",
+          "kr": "춤추다",
+          "img": "assets/img/clay-w3-dance.jpg",
+          "ex": "I dance every day.",
+          "exKr": "나는 매일 춤을 춰요.",
           "isReview": true,
           "fromLesson": 13
         }
@@ -1943,47 +2041,29 @@
       "title": "문장 탐험대 최종 미션!",
       "sub": "(3주차 총정리)",
       "img": "assets/story-3-5.png",
-      "goal": "주격·목적격·소유격·소유대명사와 be동사·일반동사를 활용해 문장을 완성할 수 있어요.",
+      "goal": "대명사와 동사로 3주차 문장을 완성할 수 있어요.",
       "goals": [
         "대명사가 문장 속 역할에 따라 달라지는 것을 정리해요.",
         "소유격과 소유대명사를 구분해서 써요.",
         "be동사와 일반동사로 현재형 문장을 만들어요."
       ],
-      "mission": "오늘의 미션: 3주차 문장 탐험대 최종 시험을 통과하고 배지를 받아요!",
+      "mission": "오늘의 미션: Tom·Mina와 3주차 문장 탐험대 최종 미션을 풀어요!",
       "story": {
         "title": "문장 탐험대 최종 미션!",
         "lines": [
-          "축하해요! 3주차 마지막 강의예요. 지금까지 배운 내용을 떠올려 볼게요.",
-          "나는 누구일까요? I예요. 나를 가리키는 말은 me예요. 나의 가방은 my bag, 내 것은 mine이에요.",
-          "나는 행복해요는 I am happy, 나는 사과를 먹어요는 I eat an apple.이에요. 상태는 be동사, 행동은 일반동사로 말해요.",
-          "대명사는 문장 속 역할에 따라 모양이 달라져요. 주격은 행동하는 사람, 목적격은 행동을 받는 대상, 소유격은 뒤에 명사가 오고, 소유대명사는 명사 없이 '누구의 것'을 말해요.",
-          "동사도 역할이 달라요. be동사는 상태나 신분을, 일반동사는 행동이나 생각, 느낌을 나타내요.",
-          "이제 이 표현들을 섞어서 직접 문장을 만들어 봐요. 오늘의 미션을 성공하면 3주차 문장 탐험대 배지를 받을 수 있어요!"
+          "<b>주격</b>은 행동하는 사람(I · he · she), <b>목적격</b>은 행동을 받는 대상(me · him · her)이에요.",
+          "<b>소유격</b>은 뒤에 명사가 오고(my book), <b>소유대명사</b>는 명사 없이 혼자 와요(mine).",
+          "<b>She likes me.</b> = 그녀는 나를 좋아해요. · <b>This book is mine.</b> = 이 책은 내 것이에요.",
+          "<b>be동사</b>는 '~이다 · ~하다(어떠하다)'(I am happy.), <b>일반동사</b>는 행동·생각·느낌(I like music.)을 나타내요.",
+          "be동사는 주어에 맞게 <b>I am · You/We/They are · He/She/It is</b>로 써요.",
+          "현재형은 습관·반복되는 행동을 말하고, <b>주어 + 동사 + 나머지 말</b> 순서예요. <b>We study together.</b>"
         ],
-        "tip": "틀린 부분을 고칠 때는 먼저 주어를 찾고, 그다음 동사를 봐요. Me like apples.는 주어 자리에 me가 와서 틀린 문장이에요.",
-        "script": "축하해요. 3주차 마지막 강의예요. 오늘은 지금까지 배운 내용을 모두 모아 문장을 완성해 볼 거예요. 먼저 대명사예요. 나는 누구일까요? I예요. 나를 가리키는 말은 me예요. 나의 가방은 my bag, 내 것은 mine이에요. he는 주격이 he, 목적격이 him, 소유격이 his, 소유대명사가 his예요. she는 주격이 she, 목적격이 her, 소유격이 her, 소유대명사가 hers예요. 다음은 동사예요. 나는 행복해요는 I am happy, 나는 사과를 먹어요는 I eat an apple.이에요. 상태는 be동사, 행동은 일반동사로 말해요. 소유격 뒤에는 명사가 오고, 소유대명사는 명사 없이 혼자 와요. This is my book.과 This book is mine.을 비교해 보세요. 이제 이 표현들을 섞어서 직접 문장을 만들어 봐요. 틀린 부분을 고칠 때는 먼저 주어를 찾고, 그다음 동사를 살펴보세요. 오늘의 미션을 성공하면 3주차 문장 탐험대 배지를 받을 수 있어요. 오늘은 여기까지예요. 정말 수고했어요.",
+        "tip": "3주차 최종 미션은 네 가지를 차례로 확인해요. ① 문장에서 대명사의 역할(주격·목적격) ② 소유격 뒤의 명사 ③ be동사와 일반동사 구분 ④ 현재형 문장 순서예요.",
+        "script": "안녕하세요. 3주차 마지막 시간이에요. 지금까지 배운 내용을 모두 모아 문장 탐험대 최종 미션을 풀어 볼 거예요. 먼저 대명사예요. 주격은 행동하는 사람, I, he, she를 쓰고, 목적격은 행동을 받는 대상, me, him, her를 써요. 소유격은 뒤에 명사가 오고, my book처럼 써요. 소유대명사는 명사 없이 혼자 와요. mine처럼 말이에요. She likes me.는 그녀는 나를 좋아해요, This book is mine.은 이 책은 내 것이에요라는 뜻이에요. 다음은 동사예요. be동사는 ~이다, 또는 ~하다, 어떠하다를 나타내고, 일반동사는 행동, 생각, 느낌을 나타내요. be동사는 주어에 맞게 I am, you와 we와 they are, he와 she와 it is로 써요. be동사와 일반동사는 한 문장에 나란히 쓰지 않아요. 현재형은 습관과 반복되는 행동을 말하고, 주어, 동사, 나머지 말 순서예요. We study together.는 우리는 함께 공부해요라는 뜻이에요. 이제 이 표현들을 섞어서 직접 문장을 만들어 봐요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-5.mp3",
-        "sec": 70
+        "sec": 71
       },
       "examples": [
-        {
-          "en": "I am a student.",
-          "kr": "나는 학생이에요.",
-          "blocks": [
-            {
-              "text": "I",
-              "role": "subject"
-            },
-            {
-              "text": "am",
-              "role": "verb"
-            },
-            {
-              "text": "a student.",
-              "role": "state"
-            }
-          ]
-        },
         {
           "en": "She likes me.",
           "kr": "그녀는 나를 좋아해요.",
@@ -2021,19 +2101,37 @@
           ]
         },
         {
-          "en": "We go to school in the morning.",
-          "kr": "우리는 아침에 학교에 가요.",
+          "en": "I am happy.",
+          "kr": "나는 행복해요.",
+          "blocks": [
+            {
+              "text": "I",
+              "role": "subject"
+            },
+            {
+              "text": "am",
+              "role": "verb"
+            },
+            {
+              "text": "happy.",
+              "role": "state"
+            }
+          ]
+        },
+        {
+          "en": "We study together.",
+          "kr": "우리는 함께 공부해요.",
           "blocks": [
             {
               "text": "We",
               "role": "subject"
             },
             {
-              "text": "go",
+              "text": "study",
               "role": "verb"
             },
             {
-              "text": "to school in the morning.",
+              "text": "together.",
               "role": "state"
             }
           ]
@@ -2045,7 +2143,7 @@
           "en": "classroom",
           "ipa": "[ˈklæsruːm]",
           "kr": "교실",
-          "emoji": "🏫",
+          "img": "assets/img/clay-w3-classroom.jpg",
           "ex": "This is our classroom.",
           "exKr": "이곳은 우리 교실이에요."
         },
@@ -2053,7 +2151,7 @@
           "en": "favorite",
           "ipa": "[ˈfeɪvərɪt]",
           "kr": "가장 좋아하는",
-          "emoji": "⭐",
+          "img": "assets/img/clay-w3-favorite.jpg",
           "ex": "This is my favorite book.",
           "exKr": "이것은 내가 가장 좋아하는 책이에요."
         },
@@ -2061,7 +2159,7 @@
           "en": "together",
           "ipa": "[təˈɡeðər]",
           "kr": "함께",
-          "emoji": "👫",
+          "img": "assets/img/clay-w3-together.jpg",
           "ex": "We study together.",
           "exKr": "우리는 함께 공부해요."
         },
@@ -2069,7 +2167,7 @@
           "en": "homework",
           "ipa": "[ˈhoʊmwɜːrk]",
           "kr": "숙제",
-          "emoji": "📝",
+          "img": "assets/img/clay-w3-homework.jpg",
           "ex": "I do my homework.",
           "exKr": "나는 숙제를 해요."
         },
@@ -2077,15 +2175,15 @@
           "en": "morning",
           "ipa": "[ˈmɔːrnɪŋ]",
           "kr": "아침",
-          "emoji": "🌅",
-          "ex": "I go to school in the morning.",
-          "exKr": "나는 아침에 학교에 가요."
+          "img": "assets/img/clay-w3-morning.jpg",
+          "ex": "I wake up in the morning.",
+          "exKr": "나는 아침에 일어나요."
         },
         {
           "en": "sentence",
           "ipa": "[ˈsentəns]",
           "kr": "문장",
-          "emoji": "💬",
+          "img": "assets/img/clay-w3-sentence.jpg",
           "ex": "This is a short sentence.",
           "exKr": "이것은 짧은 문장이에요."
         }
@@ -2094,7 +2192,7 @@
       "practice": [
         {
           "type": "choice",
-          "q": "틀린 부분을 바르게 고친 문장을 골라요. (Me like apples.)",
+          "q": "틀린 부분을 바르게 고친 문장을 골라요. Me like apples.",
           "sentence": "Me like apples.",
           "options": [
             "I like apples.",
@@ -2102,16 +2200,16 @@
             "I am like apples."
           ],
           "answer": 0,
-          "explain": "주어 자리에는 목적격 me가 아니라 주격 I를 써요.",
-          "reviewTag": "주격",
+          "explain": "주어 자리에는 목적격 me가 아니라 주격 I를 써요. I like apples. = 나는 사과를 좋아해요.",
+          "reviewTag": "대명사",
           "relatedWords": [
-            "friend",
+            "favorite",
             "sentence"
           ]
         },
         {
           "type": "choice",
-          "q": "틀린 부분을 바르게 고친 문장을 골라요. (This is mine book.)",
+          "q": "틀린 부분을 바르게 고친 문장을 골라요. This is mine book.",
           "sentence": "This is mine book.",
           "options": [
             "This is my book.",
@@ -2119,7 +2217,7 @@
             "This is I book."
           ],
           "answer": 0,
-          "explain": "뒤에 명사 book이 오니까 소유격 my를 써요.",
+          "explain": "뒤에 명사 book이 오니까 소유격 my를 써요. This is my book. = 이것은 내 책이에요.",
           "reviewTag": "소유격",
           "relatedWords": [
             "mine",
@@ -2128,7 +2226,7 @@
         },
         {
           "type": "choice",
-          "q": "틀린 부분을 바르게 고친 문장을 골라요. (She are happy.)",
+          "q": "틀린 부분을 바르게 고친 문장을 골라요. She are happy.",
           "sentence": "She are happy.",
           "options": [
             "She is happy.",
@@ -2136,51 +2234,34 @@
             "She are happy!"
           ],
           "answer": 0,
-          "explain": "she의 짝꿍 be동사는 is예요.",
-          "reviewTag": "be동사",
+          "explain": "she의 짝꿍 be동사는 is예요. She is happy. = 그녀는 행복해요.",
+          "reviewTag": "동사",
           "relatedWords": [
             "family",
             "favorite"
           ]
         },
         {
-          "type": "choice",
-          "q": "틀린 부분을 바르게 고친 문장을 골라요. (I am eat lunch.)",
-          "sentence": "I am eat lunch.",
-          "options": [
-            "I eat lunch.",
-            "I am lunch.",
-            "I am eats lunch."
-          ],
-          "answer": 0,
-          "explain": "행동을 말할 때는 일반동사만 써요. be동사 am은 필요 없어요.",
-          "reviewTag": "일반동사",
-          "relatedWords": [
-            "morning",
-            "together"
-          ]
-        },
-        {
           "type": "blank",
-          "q": "우리는 아침에 학교에 가요. 빈칸에 알맞은 말을 골라 넣어요.",
-          "sentence": "We go to school in the ___.",
+          "q": "빈칸에 알맞은 말을 골라 넣어요. (우리는 함께 공부해요.)",
+          "sentence": "We study ___.",
           "options": [
-            "morning",
             "together",
+            "morning",
             "homework"
           ],
           "answer": 0,
-          "explain": "'아침에'는 in the morning이라고 해요.",
-          "reviewTag": "단어 뜻",
+          "explain": "'함께'는 together예요. We study together. = 우리는 함께 공부해요.",
+          "reviewTag": "단어",
           "relatedWords": [
-            "morning",
             "together",
+            "morning",
             "homework"
           ]
         },
         {
           "type": "blank",
-          "q": "이것은 내 숙제예요. 빈칸에 알맞은 말을 골라 넣어요.",
+          "q": "빈칸에 알맞은 단어를 골라 넣어요. (이것은 내 숙제예요.)",
           "sentence": "This is my ___.",
           "options": [
             "homework",
@@ -2188,19 +2269,53 @@
             "sentence"
           ],
           "answer": 0,
-          "explain": "'숙제'는 homework예요.",
-          "reviewTag": "단어 뜻",
+          "explain": "'숙제'는 homework예요. This is my homework. = 이것은 내 숙제예요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "homework",
             "classroom",
             "sentence"
+          ]
+        },
+        {
+          "type": "order",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "This",
+            "is",
+            "my",
+            "homework."
+          ],
+          "kr": "이것은 내 숙제예요.",
+          "explain": "주어 This + be동사 is + 소유격 my + 명사 homework 순서예요. 뜻: 이것은 내 숙제예요.",
+          "reviewTag": "소유격",
+          "relatedWords": [
+            "homework"
+          ]
+        },
+        {
+          "type": "reviewPrev",
+          "q": "14강 복습: 다음 중 현재형 문장은 무엇일까요?",
+          "sentence": "매일 아침 하는 일",
+          "options": [
+            "I wake up early.",
+            "I am wake up early.",
+            "I wakes up early."
+          ],
+          "answer": 0,
+          "fromLesson": 14,
+          "explain": "현재형은 평소의 습관을 말해요. I wake up early. = 나는 일찍 일어나요.",
+          "reviewTag": "단어",
+          "relatedWords": [
+            "wake up",
+            "write"
           ]
         }
       ],
       "quiz": [
         {
           "type": "mc",
-          "q": "he의 목적격은?",
+          "q": "he의 목적격은 무엇일까요?",
           "sentence": "he → ?",
           "options": [
             "his",
@@ -2208,16 +2323,16 @@
             "he"
           ],
           "answer": 1,
-          "explain": "he가 행동을 받는 자리에 오면 him이 돼요.",
-          "reviewTag": "목적격",
+          "explain": "he가 행동을 받는 자리에 오면 him이 돼요. I like him. = 나는 그를 좋아해요.",
+          "reviewTag": "대명사",
           "relatedWords": [
             "mine",
-            "friend"
+            "favorite"
           ]
         },
         {
           "type": "mc",
-          "q": "다음 중 올바른 문장은?",
+          "q": "다음 중 올바른 문장은 무엇일까요?",
           "sentence": "I am like music. · I like music. · Me like music.",
           "options": [
             "I am like music.",
@@ -2225,8 +2340,8 @@
             "Me like music."
           ],
           "answer": 1,
-          "explain": "like가 일반동사라서 am은 필요 없어요. 주어 자리에는 I를 써요.",
-          "reviewTag": "일반동사",
+          "explain": "like는 일반동사라서 am은 필요 없어요. 주어 자리에는 주격 I를 써요.",
+          "reviewTag": "동사",
           "relatedWords": [
             "favorite",
             "sentence"
@@ -2242,8 +2357,8 @@
             "like"
           ],
           "answer": 0,
-          "explain": "'나는 행복해요'는 상태이므로 be동사 am을 써요.",
-          "reviewTag": "be동사",
+          "explain": "'나는 행복해요'는 상태를 나타내는 be동사 am을 써요. I am happy.",
+          "reviewTag": "동사",
           "relatedWords": [
             "family",
             "favorite"
@@ -2259,7 +2374,7 @@
             "she"
           ],
           "answer": 1,
-          "explain": "뒤에 명사가 없으니까 소유대명사 hers를 써요.",
+          "explain": "뒤에 명사가 없으니까 소유대명사 hers를 써요. This book is hers. = 이 책은 그녀의 것이에요.",
           "reviewTag": "소유대명사",
           "relatedWords": [
             "mine"
@@ -2267,15 +2382,15 @@
         },
         {
           "type": "arrange",
-          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "그녀는 나를 도와줘요.",
+          "q": "보기 단어를 순서대로 배열해 문장을 쓰세요.",
           "tokens": [
             "She",
             "helps",
-            "me"
+            "me."
           ],
-          "explain": "She helps me. 주어 + 동사 + 목적격 순서예요.",
-          "reviewTag": "문장 구조",
+          "kr": "뜻: 그녀는 나를 도와줘요.",
+          "explain": "주어 She + 동사 helps + 목적격 me 순서예요. 뜻: 그녀는 나를 도와줘요.",
+          "reviewTag": "대명사",
           "relatedWords": [
             "friend",
             "together"
@@ -2283,10 +2398,9 @@
         }
       ],
       "summary": [
-        "대명사는 문장 속 역할에 따라 모양이 달라져요.",
-        "소유격 뒤에는 명사가 오고, 소유대명사는 혼자 와요.",
-        "be동사는 상태·신분, 일반동사는 행동·느낌을 나타내요.",
-        "현재형은 평소의 습관이나 반복되는 행동을 표현해요."
+        "대명사는 문장 속 역할에 따라 모양이 바뀌어요. (I → me · my → mine)",
+        "be동사는 '~이다 · ~하다(어떠하다)', 일반동사는 행동·생각·느낌을 나타내요. (I am happy. · I like music.)",
+        "현재형은 습관·반복되는 행동을 말하고, 주어 + 동사 + 나머지 말 순서예요. (We study together.)"
       ],
       "weekMission": [
         "I와 me의 차이를 설명할 수 있어요.",
@@ -2296,7 +2410,7 @@
         "배운 문법으로 영어 문장을 해석할 수 있어요."
       ],
       "nextTeaser": "다음 주 예고: not과 do로 부정문과 의문문을 만드는 4주차가 기다려요!",
-      "audioScript": "축하해요. 3주차 마지막 강의예요. 오늘은 지금까지 배운 내용을 모두 모아 문장을 완성해 볼 거예요. 먼저 대명사예요. 나는 누구일까요? I예요. 나를 가리키는 말은 me예요. 나의 가방은 my bag, 내 것은 mine이에요. he는 주격이 he, 목적격이 him, 소유격이 his, 소유대명사가 his예요. she는 주격이 she, 목적격이 her, 소유격이 her, 소유대명사가 hers예요. 다음은 동사예요. 나는 행복해요는 I am happy, 나는 사과를 먹어요는 I eat an apple.이에요. 상태는 be동사, 행동은 일반동사로 말해요. 소유격 뒤에는 명사가 오고, 소유대명사는 명사 없이 혼자 와요. This is my book.과 This book is mine.을 비교해 보세요. 이제 이 표현들을 섞어서 직접 문장을 만들어 봐요. 틀린 부분을 고칠 때는 먼저 주어를 찾고, 그다음 동사를 살펴보세요. 오늘의 미션을 성공하면 3주차 문장 탐험대 배지를 받을 수 있어요. 오늘은 여기까지예요. 정말 수고했어요.",
+      "audioScript": "안녕하세요. 3주차 마지막 시간이에요. 지금까지 배운 내용을 모두 모아 문장 탐험대 최종 미션을 풀어 볼 거예요. 먼저 대명사예요. 주격은 행동하는 사람, I, he, she를 쓰고, 목적격은 행동을 받는 대상, me, him, her를 써요. 소유격은 뒤에 명사가 오고, my book처럼 써요. 소유대명사는 명사 없이 혼자 와요. mine처럼 말이에요. She likes me.는 그녀는 나를 좋아해요, This book is mine.은 이 책은 내 것이에요라는 뜻이에요. 다음은 동사예요. be동사는 ~이다, 또는 ~하다, 어떠하다를 나타내고, 일반동사는 행동, 생각, 느낌을 나타내요. be동사는 주어에 맞게 I am, you와 we와 they are, he와 she와 it is로 써요. be동사와 일반동사는 한 문장에 나란히 쓰지 않아요. 현재형은 습관과 반복되는 행동을 말하고, 주어, 동사, 나머지 말 순서예요. We study together.는 우리는 함께 공부해요라는 뜻이에요. 이제 이 표현들을 섞어서 직접 문장을 만들어 봐요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -2376,9 +2490,9 @@
           "en": "friend",
           "ipa": "[frend]",
           "kr": "친구",
-          "emoji": "🧑‍🤝‍🧑",
-          "ex": "He is my friend.",
-          "exKr": "그는 내 친구예요.",
+          "img": "assets/img/clay-friend.jpg",
+          "ex": "I like my friends.",
+          "exKr": "나는 내 친구들을 좋아해요.",
           "isReview": true,
           "fromLesson": 2
         },
@@ -2386,7 +2500,7 @@
           "en": "family",
           "ipa": "[ˈfæməli]",
           "kr": "가족",
-          "emoji": "👨‍👩‍👧",
+          "img": "assets/img/clay-w2-family.jpg",
           "ex": "My family is happy.",
           "exKr": "우리 가족은 행복해요.",
           "isReview": true,
@@ -2396,7 +2510,7 @@
           "en": "mine",
           "ipa": "[maɪn]",
           "kr": "나의 것",
-          "emoji": "🎒",
+          "img": "assets/img/clay-w3-mine.jpg",
           "ex": "This bag is mine.",
           "exKr": "이 가방은 내 것이에요.",
           "isReview": true,
@@ -2406,7 +2520,7 @@
           "en": "wake up",
           "ipa": "[weɪk ʌp]",
           "kr": "잠에서 깨다",
-          "emoji": "🌅",
+          "img": "assets/img/clay-w3-wakeup.jpg",
           "ex": "I wake up early.",
           "exKr": "나는 일찍 일어나요.",
           "isReview": true,
@@ -2416,7 +2530,7 @@
           "en": "write",
           "ipa": "[raɪt]",
           "kr": "쓰다",
-          "emoji": "✍️",
+          "img": "assets/img/clay-w3-write.jpg",
           "ex": "I write a letter.",
           "exKr": "나는 편지를 써요.",
           "isReview": true,
