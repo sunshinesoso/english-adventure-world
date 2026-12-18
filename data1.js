@@ -5137,16 +5137,18 @@
               },
               {
                 "id": "mc2",
-                "prompt": "I am thirsty. I drink water.에서 thirsty의 뜻을 찾을 때 쓰는 기술은 무엇일까요?",
+                "prompt": "I open my umbrella. 주변 상황을 보고 umbrella의 뜻을 찾았어요. 어떤 기술을 썼을까요?",
                 "options": [
                   "단어 나누기",
                   "접두사·접미사",
                   "문맥"
                 ],
                 "answer": 2,
-                "explain": "뒤에 물을 마신다고 나와 있는 앞뒤 상황으로 뜻을 찾았어요.",
+                "explain": "앞뒤 상황과 그림을 보고 뜻을 추측했어요. 이렇게 문맥으로 모르는 단어의 뜻을 찾아요.",
                 "reviewTag": "문맥",
-                "relatedWords": []
+                "relatedWords": [
+                  "umbrella"
+                ]
               }
             ]
           },
