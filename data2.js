@@ -32,47 +32,7 @@
         "tip": "동사 뒤에 오는 대명사는 대부분 목적격이에요. like, love, help, know, see, meet 뒤를 살펴보세요.",
         "script": "안녕하세요. 오늘은 나는 왜 me가 될까, 하는 궁금증을 풀어 볼 거예요. 친구에게 선물을 주는 상황을 상상해 보세요. I give you a present. 나는 너에게 선물을 줘요. 그런데 이번에는 친구가 나에게 선물을 줘요. He gives me a present. 어, 앞에서는 I였는데 이번에는 me가 되었네요. 영어에서는 문장 속에서 어떤 역할을 하느냐에 따라 대명사의 모양이 바뀌어요. 행동을 하는 사람은 주격, 행동을 받는 대상은 목적격이라고 해요. I는 me, he는 him, she는 her로 바뀌고, we는 us, they는 them이 돼요. you와 it은 주격과 목적격의 모양이 같아서 바꿀 필요가 없어요. Tom likes Jane.을 대명사로 바꾸면 He likes her.가 돼요. 화살표가 출발하는 쪽이 주격, 도착하는 쪽이 목적격이에요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-1.mp3",
-        "sec": 53,
-        "miniChecks": [
-          {
-            "afterLine": 3,
-            "title": "중간 확인 · 주격과 목적격",
-            "questions": [
-              {
-                "id": "mc1",
-                "prompt": "행동을 받는 대상에 쓰는 말은 주격일까요, 목적격일까요?",
-                "options": [
-                  "주격",
-                  "목적격",
-                  "둘 다 아니에요"
-                ],
-                "answer": 1,
-                "explain": "행동을 받는 대상에는 목적격을 써요. 나를, 그를, 그녀를처럼 해석돼요.",
-                "reviewTag": "목적격",
-                "relatedWords": [
-                  "love",
-                  "know"
-                ]
-              },
-              {
-                "id": "mc2",
-                "prompt": "he가 목적격 자리에 오면 어떻게 바뀔까요?",
-                "options": [
-                  "him",
-                  "his",
-                  "he"
-                ],
-                "answer": 0,
-                "explain": "he는 목적격 자리에서 him으로 바뀌어요. I like him.처럼 써요.",
-                "reviewTag": "목적격",
-                "relatedWords": [
-                  "like",
-                  "love"
-                ]
-              }
-            ]
-          }
-        ]
+        "sec": 53
       },
       "examples": [
         {
@@ -577,47 +537,7 @@
         "tip": "뒤에 book, bag, pencil처럼 물건 이름이 따라오면 my를 쓰고, 물건 이름 없이 '내 것'이라고 말하면 mine을 써요.",
         "script": "안녕하세요. 오늘은 누구의 물건인지 말하는 방법을 배워 볼 거예요. 책상 위에 똑같은 연필 두 자루가 있어요. 한 자루는 내 것이고, 다른 한 자루는 친구 것이에요. 이것은 내 연필이에요. 영어로는 This is my pencil.이라고 말해요. 그런데 친구가 물어봐요. 이 연필은 누구 거예요? 내 거예요!라고 답하고 싶다면 It is mine.이라고 말해요. my와 mine, 비슷하게 생겼지만 쓰임이 달라요. 소유격은 뒤에 명사가 와서 누구의 물건인지 알려줘요. my book은 내 책이에요. 소유대명사는 명사 없이 누구의 것이라는 뜻을 나타내요. mine은 내 것이에요. 그래서 This is my pencil case.는 이것은 내 필통이에요, This pencil case is mine.은 이 필통은 내 것이에요가 돼요. 또 하나, this는 가까이 있는 것, that은 멀리 있는 것을 가리켜요. That is her book.은 저것은 그녀의 책이에요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-2.mp3",
-        "sec": 65,
-        "miniChecks": [
-          {
-            "afterLine": 4,
-            "title": "중간 확인 · my와 mine",
-            "questions": [
-              {
-                "id": "mc1",
-                "prompt": "my 뒤에는 명사가 필요할까요?",
-                "options": [
-                  "필요해요",
-                  "필요 없어요",
-                  "동사가 와요"
-                ],
-                "answer": 0,
-                "explain": "소유격 my 뒤에는 book, bag처럼 물건 이름이 꼭 따라와요.",
-                "reviewTag": "소유격",
-                "relatedWords": [
-                  "mine",
-                  "yours"
-                ]
-              },
-              {
-                "id": "mc2",
-                "prompt": "멀리 있는 물건을 가리킬 때는 this와 that 중 무엇을 쓸까요?",
-                "options": [
-                  "this",
-                  "that",
-                  "둘 다 써요"
-                ],
-                "answer": 1,
-                "explain": "가까운 것은 this, 먼 것은 that으로 가리켜요.",
-                "reviewTag": "this·that",
-                "relatedWords": [
-                  "his",
-                  "hers"
-                ]
-              }
-            ]
-          }
-        ]
+        "sec": 65
       },
       "examples": [
         {
@@ -1087,47 +1007,7 @@
         "tip": "She likes cats처럼 동사 끝에 s가 붙는 규칙은 다음 주에 자세히 배워요. 오늘은 be동사와 일반동사를 구분하는 것만 익혀요.",
         "script": "안녕하세요. 오늘은 상태를 말하는 동사와 행동을 말하는 동사를 비교해 볼 거예요. 다음 두 문장을 비교해 보세요. I am a student. 나는 학생이에요. I run every day. 나는 매일 달려요. 둘 다 I로 시작하지만 가운데에 쓰는 동사가 달라요. 첫 번째 문장은 am, 두 번째 문장은 run이에요. be동사는 주로 상태, 신분, 위치를 나타내요. I am busy. She is a student. They are at home.처럼 써요. 일반동사는 행동이나 생각, 느낌을 나타내요. I eat breakfast. She likes music. We study English.처럼 써요. be동사는 주어에 따라 짝꿍이 정해져 있어요. I는 am, you와 we와 they는 are, he와 she와 it은 is예요. 그리고 오늘 배우는 기본 문장에서는 be동사와 일반동사를 한 문장에 같이 쓰지 않아요. I am eat an apple.은 틀린 문장이고, I eat an apple.이 맞아요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-3.mp3",
-        "sec": 65,
-        "miniChecks": [
-          {
-            "afterLine": 4,
-            "title": "중간 확인 · be동사와 일반동사",
-            "questions": [
-              {
-                "id": "mc1",
-                "prompt": "상태를 나타내는 동사는 be동사일까요, 일반동사일까요?",
-                "options": [
-                  "be동사",
-                  "일반동사",
-                  "둘 다 아니에요"
-                ],
-                "answer": 0,
-                "explain": "상태·신분·위치를 나타낼 때는 be동사를 써요.",
-                "reviewTag": "be동사",
-                "relatedWords": [
-                  "busy",
-                  "angry"
-                ]
-              },
-              {
-                "id": "mc2",
-                "prompt": "he의 짝꿍인 be동사는 무엇일까요?",
-                "options": [
-                  "am",
-                  "are",
-                  "is"
-                ],
-                "answer": 2,
-                "explain": "he·she·it에는 is를 써요.",
-                "reviewTag": "be동사",
-                "relatedWords": [
-                  "busy",
-                  "angry"
-                ]
-              }
-            ]
-          }
-        ]
+        "sec": 65
       },
       "examples": [
         {
@@ -1608,47 +1488,7 @@
         "tip": "오늘은 I, you, we, they처럼 여러 사람이나 나를 가리키는 주어로 문장을 만들어요.",
         "script": "안녕하세요. 오늘은 매일 하는 일을 영어로 말해 볼 거예요. 아침에 일어나서 학교에 가고, 점심을 먹고, 집에 돌아와 숙제를 하지요? 이렇게 매일 반복하는 행동을 영어로 표현할 때 현재형을 사용해요. I go to school. 나는 학교에 가요. I eat lunch. 나는 점심을 먹어요. I do my homework. 나는 숙제를 해요. 현재형은 지금 이 순간에만 하는 행동을 뜻하지 않아요. 매일 반복하는 행동, 평소의 습관, 변하지 않는 사실, 좋아하거나 싫어하는 것을 나타내요. 현재형의 기본 구조는 주어, 동사, 나머지 말이에요. I eat apples. We go to school.처럼 먼저 누가 하는지를 정하고, 그다음 행동을 붙여요. every day는 매일, at night은 밤에라는 뜻이에요. I drink water every day. I watch TV at night.처럼 언제 하는지도 함께 말할 수 있어요. 참, he나 she처럼 한 사람을 가리키는 주어가 오면 동사의 모양이 달라질 수 있어요. I like music과 He likes music처럼요. 이 규칙은 다음 주에 배워요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-4.mp3",
-        "sec": 74,
-        "miniChecks": [
-          {
-            "afterLine": 3,
-            "title": "중간 확인 · 현재형",
-            "questions": [
-              {
-                "id": "mc1",
-                "prompt": "현재형은 평소의 습관에 쓸까요, 어제 한 일에 쓸까요?",
-                "options": [
-                  "평소의 습관",
-                  "어제 한 일",
-                  "내일 할 일"
-                ],
-                "answer": 0,
-                "explain": "현재형은 매일 반복하는 행동과 평소의 습관을 나타내요.",
-                "reviewTag": "현재형",
-                "relatedWords": [
-                  "drink",
-                  "watch"
-                ]
-              },
-              {
-                "id": "mc2",
-                "prompt": "I eat apples.에서 주어는 무엇일까요?",
-                "options": [
-                  "I",
-                  "eat",
-                  "apples"
-                ],
-                "answer": 0,
-                "explain": "누가 하는지를 알려주는 I가 주어예요.",
-                "reviewTag": "주어",
-                "relatedWords": [
-                  "eat",
-                  "go"
-                ]
-              }
-            ]
-          }
-        ]
+        "sec": 74
       },
       "examples": [
         {
@@ -2123,47 +1963,7 @@
         "tip": "틀린 부분을 고칠 때는 먼저 주어를 찾고, 그다음 동사를 봐요. Me like apples.는 주어 자리에 me가 와서 틀린 문장이에요.",
         "script": "축하해요. 3주차 마지막 강의예요. 오늘은 지금까지 배운 내용을 모두 모아 문장을 완성해 볼 거예요. 먼저 대명사예요. 나는 누구일까요? I예요. 나를 가리키는 말은 me예요. 나의 가방은 my bag, 내 것은 mine이에요. he는 주격이 he, 목적격이 him, 소유격이 his, 소유대명사가 his예요. she는 주격이 she, 목적격이 her, 소유격이 her, 소유대명사가 hers예요. 다음은 동사예요. 나는 행복해요는 I am happy, 나는 사과를 먹어요는 I eat an apple.이에요. 상태는 be동사, 행동은 일반동사로 말해요. 소유격 뒤에는 명사가 오고, 소유대명사는 명사 없이 혼자 와요. This is my book.과 This book is mine.을 비교해 보세요. 이제 이 표현들을 섞어서 직접 문장을 만들어 봐요. 틀린 부분을 고칠 때는 먼저 주어를 찾고, 그다음 동사를 살펴보세요. 오늘의 미션을 성공하면 3주차 문장 탐험대 배지를 받을 수 있어요. 오늘은 여기까지예요. 정말 수고했어요.",
         "audioSrc": "audio/3-5.mp3",
-        "sec": 70,
-        "miniChecks": [
-          {
-            "afterLine": 3,
-            "title": "중간 확인 · 3주차 총정리",
-            "questions": [
-              {
-                "id": "mc1",
-                "prompt": "'나를'에 해당하는 말은 I일까요, me일까요?",
-                "options": [
-                  "I",
-                  "me",
-                  "my"
-                ],
-                "answer": 1,
-                "explain": "행동을 받는 자리에는 me를 써요.",
-                "reviewTag": "목적격",
-                "relatedWords": [
-                  "mine",
-                  "favorite"
-                ]
-              },
-              {
-                "id": "mc2",
-                "prompt": "상태를 말할 때는 be동사와 일반동사 중 무엇을 쓸까요?",
-                "options": [
-                  "be동사",
-                  "일반동사",
-                  "둘 다 아니에요"
-                ],
-                "answer": 0,
-                "explain": "상태나 신분을 말할 때는 be동사를 써요.",
-                "reviewTag": "be동사",
-                "relatedWords": [
-                  "favorite",
-                  "together"
-                ]
-              }
-            ]
-          }
-        ]
+        "sec": 70
       },
       "examples": [
         {
