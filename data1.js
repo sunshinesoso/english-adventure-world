@@ -2770,67 +2770,104 @@
       "title": "긴 단어도 나누면 쉬워요!",
       "sub": "(음절 · 소리 덩어리)",
       "img": "assets/story-2-1.png",
-      "goal": "긴 영어 단어를 작은 소리 덩어리(음절)로 나누어 읽고, 소리 덩어리의 수를 셀 수 있어요.",
+      "goal": "긴 단어를 소리 덩어리로 나누어 읽을 수 있어요.",
       "goals": [
         "음절이 무엇인지 이해해요.",
         "긴 단어를 소리 덩어리로 나누어 읽어요.",
         "단어의 소리 덩어리 수를 세어 봐요."
       ],
-      "mission": "오늘의 미션: 긴 단어 banana를 ba·na·na처럼 세 덩어리로 나누어 읽어 봐요!",
+      "mission": "오늘의 미션: Tom과 함께 “banana”를 ba·na·na로 나눠 읽어요!",
       "story": {
-        "title": "긴 단어는 작은 소리 덩어리로 나누어 읽어요",
+        "title": "긴 단어는 소리 덩어리로 나누어 읽어요",
         "lines": [
-          "영어 단어를 읽다 보면 beautiful처럼 글자가 많은 단어를 만나요.",
-          "처음부터 끝까지 한 번에 읽으려고 하면 어려울 수 있어요.",
-          "그런데 긴 단어도 자세히 보면 작은 소리 덩어리로 나눌 수 있어요. beau · ti · ful처럼요.",
-          "이렇게 발음할 때 만들어지는 소리 덩어리를 <b>음절</b>이라고 해요.",
-          "우리말 '바나나'도 바·나·나, 세 덩어리로 나누어 말할 수 있어요. 영어도 똑같아요.",
-          "글자 수와 소리 덩어리 수는 같지 않아요. apple은 글자가 다섯 개지만 소리 덩어리는 두 개예요.",
-          "단어를 말할 때 입이 열리는 횟수만큼 손뼉을 치면서 세어 보면 더 쉬워요.",
-          "단어를 소리와 그림, 뜻으로 연결하면 훨씬 오래 기억할 수 있어요."
+          "<b>음절</b>은 발음할 때 만들어지는 <b>소리의 덩어리</b>예요. '바나나'를 바·나·나로 말하듯 영어도 소리 덩어리로 나눌 수 있어요.",
+          "banana는 <b>ba·na·na</b>, computer는 <b>com·pu·ter</b>처럼 나누어 읽어요. 손뼉을 치며 세어 보면 입이 열리는 횟수만큼 손뼉을 쳐요.",
+          "긴 단어도 소리 덩어리로 나누면 훨씬 읽기 쉬워요. <b>beautiful → beau·ti·ful</b>",
+          "글자 수와 소리 덩어리 수는 <b>같지 않아요</b>. apple은 글자가 다섯 개지만 소리 덩어리는 <b>두 개</b>예요.",
+          "book은 글자가 네 개지만 소리 덩어리는 <b>한 개</b>예요. 글자 하나하나가 아니라 <b>소리</b>로 세요.",
+          "철자만 보고 나누기 어려운 단어는 <b>실제 발음을 듣고 따라 하며</b> 익혀요."
         ],
         "tip": "철자만 보고 음절을 정확히 나누기 어려운 단어도 있어요. 그래서 실제 발음을 듣고 따라 하는 것이 중요해요.",
-        "script": "안녕하세요. 오늘부터는 단어 탐험가가 되어 볼 거예요. 영어 단어를 읽다 보면 beautiful처럼 글자가 많은 단어를 만나요. 처음부터 끝까지 한 번에 읽으려고 하면 어려울 수 있어요. 그런데 긴 단어도 자세히 보면 작은 소리 덩어리로 나눌 수 있어요. beau · ti · ful처럼요. 이렇게 발음할 때 만들어지는 소리 덩어리를 음절이라고 해요. 우리말 '바나나'도 바·나·나, 세 덩어리로 나누어 말할 수 있어요. 영어도 같아요. banana는 ba·na·na, computer는 com·pu·ter, family는 fam·i·ly로 나누어 읽어요. 손뼉을 치면서 해 보면 더 쉬워요. 단어를 말할 때 입이 열리는 횟수만큼 손뼉을 치는 거예요. apple은 짝, 짝! 두 번이에요. 여기서 꼭 기억할 점이 있어요. 글자 수와 소리 덩어리 수는 같지 않아요. apple은 글자가 다섯 개지만 소리 덩어리는 두 개예요. 그래서 철자만 보고 음절을 나누기 어려울 때는 실제 발음을 듣고 따라 하는 것이 중요해요. 단어를 소리와 그림, 뜻으로 연결하면 더 오래 기억할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
-        "audioSrc": "audio/2-1.mp3",
-        "sec": 69,
         "miniChecks": [
           {
-            "afterLine": 3,
-            "title": "중간 확인 · 음절이란?",
+            "afterLine": 2,
+            "title": "중간 확인 · 개념 ① 음절과 소리 덩어리",
             "questions": [
               {
                 "id": "mc1",
-                "prompt": "음절은 무엇일까요?",
+                "prompt": "다음 중 소리 덩어리가 세 개인 단어는 무엇일까요?",
                 "options": [
-                  "단어의 뜻",
-                  "발음할 때 만들어지는 소리 덩어리",
-                  "영어 문장의 길이"
-                ],
-                "answer": 1,
-                "explain": "음절은 발음할 때 만들어지는 소리의 덩어리예요. banana는 세 덩어리로 읽어요.",
-                "reviewTag": "음절",
-                "relatedWords": [
+                  "book",
+                  "apple",
                   "banana"
+                ],
+                "answer": 2,
+                "explain": "banana는 ba·na·na, 세 덩어리예요. book은 한 덩어리, apple은 두 덩어리예요.",
+                "reviewTag": "나누기",
+                "relatedWords": [
+                  "banana",
+                  "apple",
+                  "book"
                 ]
               },
               {
                 "id": "mc2",
-                "prompt": "apple은 소리 덩어리가 몇 개일까요?",
+                "prompt": "apple의 소리 덩어리 수는 몇 개일까요?",
                 "options": [
+                  "한 개",
                   "두 개",
-                  "세 개",
-                  "다섯 개"
+                  "세 개"
                 ],
-                "answer": 0,
-                "explain": "apple은 ap·ple, 두 덩어리로 읽어요. 글자가 다섯 개여도 소리는 두 덩어리예요.",
+                "answer": 1,
+                "explain": "apple은 ap·ple, 두 덩어리예요. 글자가 다섯 개여도 소리 덩어리는 두 개예요.",
                 "reviewTag": "음절",
                 "relatedWords": [
                   "apple"
                 ]
               }
             ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② 글자 수와 소리 덩어리 수",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "book의 소리 덩어리 수는 몇 개일까요?",
+                "options": [
+                  "한 개",
+                  "두 개",
+                  "네 개"
+                ],
+                "answer": 0,
+                "explain": "book은 글자가 네 개지만 소리 덩어리는 한 개예요. 한 번에 읽어요.",
+                "reviewTag": "음절",
+                "relatedWords": [
+                  "book"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "다음 중 바르게 말한 것은 무엇일까요?",
+                "options": [
+                  "apple은 소리 덩어리가 다섯 개예요.",
+                  "apple은 글자가 다섯 개이고 소리 덩어리는 두 개예요.",
+                  "book은 소리 덩어리가 네 개예요."
+                ],
+                "answer": 1,
+                "explain": "apple은 글자 5개, 소리 덩어리는 2개예요. 글자 수와 소리 덩어리 수는 같지 않아요.",
+                "reviewTag": "음절",
+                "relatedWords": [
+                  "apple",
+                  "book"
+                ]
+              }
+            ]
           }
-        ]
+        ],
+        "script": "안녕하세요. 오늘은 긴 단어를 소리 덩어리로 나누어 읽는 방법을 배워 볼 거예요. 음절은 발음할 때 만들어지는 소리의 덩어리예요. 우리말 바나나를 바·나·나로 말하듯이 영어도 소리 덩어리로 나눌 수 있어요. banana는 ba·na·na, computer는 com·pu·ter처럼 나누어 읽어요. 손뼉을 치며 세어 보면 입이 열리는 횟수만큼 손뼉을 쳐요. 긴 단어도 소리 덩어리로 나누면 훨씬 읽기 쉬워요. beautiful은 beau·ti·ful이에요. 이번에는 글자 수와 소리 덩어리 수를 비교해 볼게요. 글자 수와 소리 덩어리 수는 같지 않아요. apple은 글자가 다섯 개지만 소리 덩어리는 두 개예요. book은 글자가 네 개지만 소리 덩어리는 한 개예요. 글자 하나하나가 아니라 소리로 세요. 철자만 보고 나누기 어려운 단어는 실제 발음을 듣고 따라 하며 익혀요. 소리와 그림, 뜻을 연결하면 더 오래 기억할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
+        "sec": 70,
+        "audioSrc": "audio/2-1.mp3"
       },
       "examples": [
         {
@@ -2852,20 +2889,20 @@
           ]
         },
         {
-          "en": "This is my computer.",
-          "kr": "이것은 내 컴퓨터예요.",
+          "en": "I like my computer.",
+          "kr": "나는 내 컴퓨터를 좋아해요.",
           "blocks": [
             {
-              "text": "This",
+              "text": "I",
               "role": "subject"
             },
             {
-              "text": "is",
+              "text": "like",
               "role": "verb"
             },
             {
               "text": "my computer.",
-              "role": "state"
+              "role": "object"
             }
           ]
         },
@@ -2912,7 +2949,7 @@
           "en": "banana",
           "ipa": "[bəˈnænə]",
           "kr": "바나나",
-          "emoji": "🍌",
+          "img": "assets/img/clay-w2-banana.jpg",
           "ex": "I eat a banana.",
           "exKr": "나는 바나나를 먹어요."
         },
@@ -2920,15 +2957,15 @@
           "en": "computer",
           "ipa": "[kəmˈpjuːtər]",
           "kr": "컴퓨터",
-          "emoji": "💻",
-          "ex": "This is my computer.",
-          "exKr": "이것은 내 컴퓨터예요."
+          "img": "assets/img/clay-w2-computer.jpg",
+          "ex": "I like my computer.",
+          "exKr": "나는 내 컴퓨터를 좋아해요."
         },
         {
           "en": "beautiful",
           "ipa": "[ˈbjuːtɪfl]",
           "kr": "아름다운",
-          "emoji": "🌷",
+          "img": "assets/img/clay-w2-beautiful.jpg",
           "ex": "The flower is beautiful.",
           "exKr": "그 꽃은 아름다워요."
         },
@@ -2936,7 +2973,7 @@
           "en": "family",
           "ipa": "[ˈfæməli]",
           "kr": "가족",
-          "emoji": "👨‍👩‍👧",
+          "img": "assets/img/clay-w2-family.jpg",
           "ex": "My family is happy.",
           "exKr": "우리 가족은 행복해요."
         },
@@ -2944,7 +2981,7 @@
           "en": "animal",
           "ipa": "[ˈænɪml]",
           "kr": "동물",
-          "emoji": "🦁",
+          "img": "assets/img/clay-w2-animal.jpg",
           "ex": "I like this animal.",
           "exKr": "나는 이 동물을 좋아해요."
         },
@@ -2952,7 +2989,7 @@
           "en": "butterfly",
           "ipa": "[ˈbʌtərflaɪ]",
           "kr": "나비",
-          "emoji": "🦋",
+          "img": "assets/img/clay-w2-butterfly.jpg",
           "ex": "The butterfly is beautiful.",
           "exKr": "그 나비는 아름다워요."
         }
@@ -2984,18 +3021,18 @@
               "g": 1
             },
             {
-              "t": "book",
-              "g": 0
+              "t": "butterfly",
+              "g": 1
             }
           ],
-          "explain": "apple은 ap·ple, book은 book으로 두 덩어리예요. banana·computer·family는 세 덩어리로 읽어요.",
-          "reviewTag": "음절",
+          "explain": "apple은 ap·ple 두 덩어리예요. banana·computer·family·butterfly는 세 덩어리로 읽어요.",
+          "reviewTag": "나누기",
           "relatedWords": [
             "apple",
             "banana",
             "computer",
             "family",
-            "book"
+            "butterfly"
           ]
         },
         {
@@ -3009,7 +3046,7 @@
           ],
           "answer": 1,
           "explain": "banana는 ba·na·na, 세 덩어리로 읽어요. 글자 하나하나로 나누는 것이 아니에요.",
-          "reviewTag": "음절",
+          "reviewTag": "나누기",
           "relatedWords": [
             "banana"
           ]
@@ -3017,14 +3054,15 @@
         {
           "type": "choice",
           "q": "다음 중 소리 덩어리가 세 개인 단어는 무엇일까요?",
+          "sentence": "butterfly · apple · book",
           "options": [
             "butterfly",
             "apple",
             "book"
           ],
           "answer": 0,
-          "explain": "butterfly는 but·ter·fly, 세 덩어리예요. apple과 book은 두 덩어리예요.",
-          "reviewTag": "음절",
+          "explain": "butterfly는 but·ter·fly, 세 덩어리예요. apple은 두 덩어리, book은 한 덩어리예요.",
+          "reviewTag": "나누기",
           "relatedWords": [
             "butterfly",
             "apple",
@@ -3041,8 +3079,8 @@
             "banana"
           ],
           "answer": 0,
-          "explain": "가족을 뜻하는 family가 알맞아요. My family is happy.는 '우리 가족은 행복해요'라는 뜻이에요.",
-          "reviewTag": "단어 뜻",
+          "explain": "가족을 뜻하는 family가 알맞아요. My family is happy. = 우리 가족은 행복해요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "family",
             "computer",
@@ -3062,7 +3100,7 @@
           ],
           "kr": "나는 아름다운 나비를 봐요.",
           "explain": "주어 I + 동사 see + 목적어 a beautiful butterfly 순서예요.",
-          "reviewTag": "문장 구조",
+          "reviewTag": "단어",
           "relatedWords": [
             "beautiful",
             "butterfly"
@@ -3070,17 +3108,17 @@
         },
         {
           "type": "reviewPrev",
-          "q": "1강 복습: I read a book.에서 동사는 무엇일까요?",
-          "fromLesson": 1,
-          "sentence": "I read a book.",
+          "q": "1강 복습: Tom reads a book.에서 동사는 무엇일까요?",
+          "sentence": "Tom reads a book.",
           "options": [
-            "I",
-            "read",
-            "book"
+            "Tom",
+            "reads",
+            "a book"
           ],
           "answer": 1,
-          "explain": "'읽다'라는 행동을 나타내는 read가 동사예요. I는 주어, book은 목적어예요.",
-          "reviewTag": "동사 찾기",
+          "fromLesson": 1,
+          "explain": "'읽다'라는 행동을 나타내는 reads가 동사예요. Tom은 주어, a book은 목적어예요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "read",
             "book"
@@ -3115,7 +3153,7 @@
           ],
           "answer": 0,
           "explain": "computer는 com·pu·ter, 세 덩어리로 읽어요.",
-          "reviewTag": "음절",
+          "reviewTag": "나누기",
           "relatedWords": [
             "computer"
           ]
@@ -3131,7 +3169,7 @@
           ],
           "answer": 0,
           "explain": "com·pu·ter로 나누어 읽어요. 마지막 조각은 ter예요.",
-          "reviewTag": "음절",
+          "reviewTag": "나누기",
           "relatedWords": [
             "computer"
           ]
@@ -3147,7 +3185,7 @@
           ],
           "answer": 0,
           "explain": "beautiful은 '아름다운'이라는 뜻이에요. animal은 동물, family는 가족이에요.",
-          "reviewTag": "단어 뜻",
+          "reviewTag": "단어",
           "relatedWords": [
             "beautiful",
             "animal",
@@ -3157,7 +3195,6 @@
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "나는 아름다운 동물을 봐요.",
           "tokens": [
             "I",
             "see",
@@ -3165,8 +3202,9 @@
             "beautiful",
             "animal."
           ],
+          "kr": "나는 아름다운 동물을 봐요.",
           "explain": "영어 문장은 주어(I) + 동사(see) + 목적어(a beautiful animal) 순서로 만들어요.",
-          "reviewTag": "문장 구조",
+          "reviewTag": "단어",
           "relatedWords": [
             "beautiful",
             "animal"
@@ -3174,11 +3212,11 @@
         }
       ],
       "summary": [
-        "긴 단어는 작은 소리 덩어리(음절)로 나누어 읽어요. (ba·na·na, com·pu·ter)",
-        "글자 수와 소리 덩어리 수는 같지 않아요. (apple: 글자 다섯 개, 소리 두 덩어리)",
-        "단어를 소리와 그림, 뜻으로 연결하면 더 오래 기억해요."
+        "긴 단어는 작은 소리 덩어리(음절)로 나누어 읽어요. (ba·na·na · com·pu·ter)",
+        "글자 수와 소리 덩어리 수는 같지 않아요. (apple: 글자 5개, 소리 2덩어리)",
+        "소리와 그림, 뜻을 연결하면 더 오래 기억해요. (beautiful → beau·ti·ful)"
       ],
-      "audioScript": "안녕하세요. 오늘부터는 단어 탐험가가 되어 볼 거예요. 영어 단어를 읽다 보면 beautiful처럼 글자가 많은 단어를 만나요. 처음부터 끝까지 한 번에 읽으려고 하면 어려울 수 있어요. 그런데 긴 단어도 자세히 보면 작은 소리 덩어리로 나눌 수 있어요. beau · ti · ful처럼요. 이렇게 발음할 때 만들어지는 소리 덩어리를 음절이라고 해요. 우리말 '바나나'도 바·나·나, 세 덩어리로 나누어 말할 수 있어요. 영어도 같아요. banana는 ba·na·na, computer는 com·pu·ter, family는 fam·i·ly로 나누어 읽어요. 손뼉을 치면서 해 보면 더 쉬워요. 단어를 말할 때 입이 열리는 횟수만큼 손뼉을 치는 거예요. apple은 짝, 짝! 두 번이에요. 여기서 꼭 기억할 점이 있어요. 글자 수와 소리 덩어리 수는 같지 않아요. apple은 글자가 다섯 개지만 소리 덩어리는 두 개예요. 그래서 철자만 보고 음절을 나누기 어려울 때는 실제 발음을 듣고 따라 하는 것이 중요해요. 단어를 소리와 그림, 뜻으로 연결하면 더 오래 기억할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 긴 단어를 소리 덩어리로 나누어 읽는 방법을 배워 볼 거예요. 음절은 발음할 때 만들어지는 소리의 덩어리예요. 우리말 바나나를 바·나·나로 말하듯이 영어도 소리 덩어리로 나눌 수 있어요. banana는 ba·na·na, computer는 com·pu·ter처럼 나누어 읽어요. 손뼉을 치며 세어 보면 입이 열리는 횟수만큼 손뼉을 쳐요. 긴 단어도 소리 덩어리로 나누면 훨씬 읽기 쉬워요. beautiful은 beau·ti·ful이에요. 이번에는 글자 수와 소리 덩어리 수를 비교해 볼게요. 글자 수와 소리 덩어리 수는 같지 않아요. apple은 글자가 다섯 개지만 소리 덩어리는 두 개예요. book은 글자가 네 개지만 소리 덩어리는 한 개예요. 글자 하나하나가 아니라 소리로 세요. 철자만 보고 나누기 어려운 단어는 실제 발음을 듣고 따라 하며 익혀요. 소리와 그림, 뜻을 연결하면 더 오래 기억할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 소리 블록",
         "legend": [
@@ -3217,6 +3255,11 @@
                 "a": "apple",
                 "b": "ap · ple",
                 "note": "2덩어리"
+              },
+              {
+                "a": "beautiful",
+                "b": "beau · ti · ful",
+                "note": "3덩어리"
               }
             ]
           },
@@ -3242,7 +3285,7 @@
         "instruction": "음성을 듣고 두 번 따라 말해요.",
         "sentences": [
           "I see a beautiful butterfly.",
-          "This is my computer.",
+          "I like my computer.",
           "I eat a banana."
         ]
       },
@@ -3251,7 +3294,7 @@
           "en": "apple",
           "ipa": "[ˈæpl]",
           "kr": "사과",
-          "emoji": "🍎",
+          "img": "assets/img/apple.jpg",
           "ex": "This is a red apple.",
           "exKr": "이것은 빨간 사과예요.",
           "isReview": true,
@@ -3261,9 +3304,9 @@
           "en": "book",
           "ipa": "[bʊk]",
           "kr": "책",
-          "emoji": "📚",
-          "ex": "I read a book.",
-          "exKr": "나는 책을 읽어요.",
+          "img": "assets/img/books.jpg",
+          "ex": "I read this book.",
+          "exKr": "나는 이 책을 읽어요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -3271,9 +3314,9 @@
           "en": "read",
           "ipa": "[riːd]",
           "kr": "읽다",
-          "emoji": "📖",
-          "ex": "I read books.",
-          "exKr": "나는 책을 읽어요.",
+          "img": "assets/img/clay-read.jpg",
+          "ex": "She reads books.",
+          "exKr": "그녀는 책을 읽어요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -3281,9 +3324,9 @@
           "en": "school",
           "ipa": "[skuːl]",
           "kr": "학교",
-          "emoji": "🏫",
-          "ex": "This is my school.",
-          "exKr": "이것은 우리 학교예요.",
+          "img": "assets/img/clay-school.jpg",
+          "ex": "I like my school.",
+          "exKr": "나는 우리 학교를 좋아해요.",
           "isReview": true,
           "fromLesson": 2
         },
@@ -3291,7 +3334,7 @@
           "en": "happy",
           "ipa": "[ˈhæpi]",
           "kr": "행복한",
-          "emoji": "😊",
+          "img": "assets/img/clay-happy.jpg",
           "ex": "I am happy.",
           "exKr": "나는 행복해요.",
           "isReview": true,
@@ -3306,37 +3349,32 @@
       "title": "단어 앞뒤에 붙는 작은 힌트",
       "sub": "(접두사 · 접미사)",
       "img": "assets/story-2-2.png",
-      "goal": "접두사와 접미사가 더하는 뜻을 알고, 처음 보는 단어의 뜻을 조각으로 추측할 수 있어요.",
+      "goal": "접두사와 접미사로 처음 보는 단어의 뜻을 추측할 수 있어요.",
       "goals": [
         "접두사가 단어 앞에 붙는다는 것을 알아요.",
         "접미사가 단어 뒤에 붙는다는 것을 알아요.",
         "작은 조각으로 단어의 뜻을 추측해요."
       ],
-      "mission": "오늘의 미션: happy 앞에 un을 붙여 unhappy의 뜻을 추측해 봐요!",
+      "mission": "오늘의 미션: Mina와 “unhappy”의 뜻을 조각으로 추측해요!",
       "story": {
-        "title": "단어 앞뒤의 작은 조각이 뜻을 바꿔요",
+        "title": "단어 앞뒤에 붙는 작은 힌트",
         "lines": [
-          "영어 단어 속에는 작은 힌트가 숨어 있어요.",
-          "happy는 '행복한'이라는 뜻이에요. 그런데 앞에 un이 붙으면 unhappy가 돼요.",
-          "unhappy는 '행복하지 않은'이라는 뜻이에요.",
-          "이렇게 단어 앞에 붙는 조각을 <b>접두사</b>, 단어 뒤에 붙는 조각을 <b>접미사</b>라고 해요.",
-          "접두사 un-은 '반대', re-는 '다시'라는 뜻을 더해요.",
-          "접미사 -er은 '~하는 사람', -ful은 '~이 가득한', -less는 '~이 없는'이라는 뜻을 더해요.",
-          "teach에 er을 붙이면 teacher, color에 ful을 붙이면 colorful가 돼요.",
-          "모든 단어가 이 규칙대로 만들어지지는 않아요. 그래도 처음 보는 단어의 뜻을 추측할 때는 아주 좋은 힌트가 돼요."
+          "단어의 <b>앞</b>에 붙어 뜻을 더하는 조각을 <b>접두사</b>라고 해요. <b>un + happy = unhappy</b>",
+          "<b>un-</b>은 <b>반대</b>의 뜻을 더해요. happy(행복한) → unhappy(행복하지 않은)",
+          "<b>re-</b>는 <b>다시</b>의 뜻을 더해요. write(쓰다) → rewrite(다시 쓰다) · do → redo(다시 하다)",
+          "단어의 <b>뒤</b>에 붙어 뜻을 더하는 조각을 <b>접미사</b>라고 해요. <b>teach + er = teacher</b>",
+          "<b>-er</b>은 <b>~하는 사람</b>, <b>-ful</b>은 <b>~이 가득한</b>, <b>-less</b>는 <b>~이 없는</b>이에요.",
+          "teach → teacher(선생님) · color → colorful(색이 다채로운) · care → careless(부주의한) · help → helpful(도움이 되는)"
         ],
         "tip": "careless는 care(조심) + less(~이 없는)로 '부주의한'이에요. 조각을 하나씩 나누어 보세요.",
-        "script": "안녕하세요. 오늘은 영어 단어 속에 숨어 있는 작은 힌트를 찾아볼 거예요. 두 단어를 비교해 볼게요. happy와 unhappy예요. happy는 행복한이라는 뜻이에요. 그런데 앞에 un이 붙으면 unhappy가 되고, 행복하지 않은이라는 뜻이 돼요. 이렇게 단어 앞에 붙는 조각을 접두사라고 해요. 단어 뒤에 붙는 조각은 접미사라고 해요. teach에 er을 붙이면 teacher, 가르치는 사람이라는 뜻이 돼요. color에 ful을 붙이면 colorful, 색이 가득한이라는 뜻이 돼요. 오늘 만날 조각은 다섯 개예요. 접두사 un은 반대, re는 다시라는 뜻을 더해요. 접미사 er은 하는 사람, ful은 가득한, less는 없는이라는 뜻을 더해요. 모든 단어가 이 규칙대로 만들어지지는 않아요. 그래도 처음 보는 단어의 뜻을 추측할 때는 아주 좋은 힌트가 돼요. unhappy는 un과 happy로, careless는 care와 less로 나누어 볼 수 있어요. 오늘은 여기까지예요. 수고했어요.",
-        "audioSrc": "audio/2-2.mp3",
-        "sec": 61,
         "miniChecks": [
           {
-            "afterLine": 3,
-            "title": "중간 확인 · 접두사와 접미사",
+            "afterLine": 2,
+            "title": "중간 확인 · 개념 ① 접두사",
             "questions": [
               {
                 "id": "mc1",
-                "prompt": "단어의 앞에 붙는 조각을 무엇이라고 할까요?",
+                "prompt": "단어의 앞에 붙는 조각은 무엇이라고 할까요?",
                 "options": [
                   "접미사",
                   "접두사",
@@ -3366,8 +3404,48 @@
                 ]
               }
             ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② 접미사",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "단어의 뒤에 붙는 조각은 무엇일까요?",
+                "options": [
+                  "접두사",
+                  "접미사",
+                  "음절"
+                ],
+                "answer": 1,
+                "explain": "단어 뒤에 붙는 조각은 접미사예요. 단어 앞에 붙으면 접두사예요.",
+                "reviewTag": "접미사",
+                "relatedWords": [
+                  "colorful"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "care + less = careless의 뜻은 무엇일까요?",
+                "options": [
+                  "조심하는",
+                  "부주의한",
+                  "도움이 되는"
+                ],
+                "answer": 1,
+                "explain": "less는 '~이 없는'이라는 뜻이에요. care + less = careless, 부주의한이에요.",
+                "reviewTag": "접미사",
+                "relatedWords": [
+                  "careless",
+                  "helpful"
+                ]
+              }
+            ]
           }
-        ]
+        ],
+        "script": "안녕하세요. 오늘은 단어 앞뒤에 붙는 작은 조각으로 뜻을 추측하는 방법을 배워 볼 거예요. 먼저 단어 앞에 붙는 조각은 접두사예요. 단어의 앞에 붙어 뜻을 더하는 조각을 접두사라고 해요. un + happy = unhappy예요. un은 반대의 뜻을 더해요. happy는 행복한, unhappy는 행복하지 않은이에요. re는 다시의 뜻을 더해요. write는 쓰다, rewrite는 다시 쓰다예요. do에 re를 붙이면 redo, 다시 하다예요. 이번에는 단어 뒤에 붙는 조각, 접미사를 알아볼게요. 단어의 뒤에 붙어 뜻을 더하는 조각을 접미사라고 해요. teach + er = teacher예요. er은 하는 사람, ful은 이 가득한, less는 이 없는이라는 뜻이에요. teach는 가르치다, teacher는 선생님이에요. color에 ful을 붙이면 colorful, 색이 다채로운이에요. care에 less를 붙이면 careless, 부주의한이에요. help에 ful을 붙이면 helpful, 도움이 되는이에요. 모든 단어가 이 규칙대로 만들어지지는 않지만, 처음 보는 단어의 뜻을 추측할 때 아주 좋은 힌트가 돼요. 오늘은 여기까지예요. 수고했어요.",
+        "sec": 72,
+        "audioSrc": "audio/2-2.mp3"
       },
       "examples": [
         {
@@ -3425,11 +3503,11 @@
           ]
         },
         {
-          "en": "The picture is colorful.",
-          "kr": "그 그림은 색이 다채로워요.",
+          "en": "The flower is colorful.",
+          "kr": "그 꽃은 색이 다채로워요.",
           "blocks": [
             {
-              "text": "The picture",
+              "text": "The flower",
               "role": "subject"
             },
             {
@@ -3449,7 +3527,7 @@
           "en": "unhappy",
           "ipa": "[ʌnˈhæpi]",
           "kr": "행복하지 않은",
-          "emoji": "😢",
+          "img": "assets/img/clay-w2-unhappy.jpg",
           "ex": "I am unhappy today.",
           "exKr": "나는 오늘 행복하지 않아요."
         },
@@ -3457,7 +3535,7 @@
           "en": "rewrite",
           "ipa": "[ˌriːˈraɪt]",
           "kr": "다시 쓰다",
-          "emoji": "✍️",
+          "img": "assets/img/clay-w2-rewrite.jpg",
           "ex": "I rewrite the word.",
           "exKr": "나는 그 단어를 다시 써요."
         },
@@ -3465,7 +3543,7 @@
           "en": "colorful",
           "ipa": "[ˈkʌlərfl]",
           "kr": "색이 다채로운",
-          "emoji": "🎨",
+          "img": "assets/img/clay-w2-colorful.jpg",
           "ex": "The flower is colorful.",
           "exKr": "그 꽃은 색이 다채로워요."
         },
@@ -3473,7 +3551,7 @@
           "en": "careless",
           "ipa": "[ˈkerləs]",
           "kr": "부주의한",
-          "emoji": "😅",
+          "img": "assets/img/clay-w2-careless.jpg",
           "ex": "He is careless.",
           "exKr": "그는 부주의해요."
         },
@@ -3481,7 +3559,7 @@
           "en": "helpful",
           "ipa": "[ˈhelpfl]",
           "kr": "도움이 되는",
-          "emoji": "🤝",
+          "img": "assets/img/clay-w2-helpful.jpg",
           "ex": "This book is helpful.",
           "exKr": "이 책은 도움이 돼요."
         },
@@ -3489,7 +3567,7 @@
           "en": "redo",
           "ipa": "[ˌriːˈduː]",
           "kr": "다시 하다",
-          "emoji": "🔁",
+          "img": "assets/img/clay-w2-redo.jpg",
           "ex": "I redo my homework.",
           "exKr": "나는 숙제를 다시 해요."
         }
@@ -3530,7 +3608,7 @@
             }
           ],
           "explain": "unhappy·rewrite·redo는 앞에 조각이 붙었고, colorful·careless·helpful은 뒤에 조각이 붙었어요.",
-          "reviewTag": "접두사·접미사",
+          "reviewTag": "접두사",
           "relatedWords": [
             "unhappy",
             "rewrite",
@@ -3543,6 +3621,7 @@
         {
           "type": "choice",
           "q": "care + less의 뜻으로 알맞은 것은 무엇일까요?",
+          "sentence": "care + less = careless",
           "options": [
             "부주의한",
             "조심하는",
@@ -3565,7 +3644,7 @@
             "re"
           ],
           "answer": 0,
-          "explain": "teach에 er을 붙이면 teacher, 가르치는 사람이 돼요.",
+          "explain": "teach에 er을 붙이면 teacher, 선생님이 돼요.",
           "reviewTag": "접미사",
           "relatedWords": [
             "teacher"
@@ -3581,7 +3660,7 @@
             "un"
           ],
           "answer": 1,
-          "explain": "less는 ~이 없는이라는 뜻이에요. care + less = careless, 부주의한이에요.",
+          "explain": "less는 '~이 없는'이라는 뜻이에요. care + less = careless, 부주의한이에요.",
           "reviewTag": "접미사",
           "relatedWords": [
             "careless"
@@ -3590,7 +3669,6 @@
         {
           "type": "reviewPrev",
           "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
-          "fromLesson": 3,
           "sentence": "He ___ sad.",
           "options": [
             "am",
@@ -3598,8 +3676,9 @@
             "is"
           ],
           "answer": 2,
-          "explain": "He에는 is를 써요. He is sad.는 '그는 슬퍼요'라는 뜻이에요.",
-          "reviewTag": "be동사",
+          "fromLesson": 3,
+          "explain": "He에는 is를 써요. He is sad. = 그는 슬퍼요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "sad"
           ]
@@ -3614,8 +3693,8 @@
             "happy."
           ],
           "kr": "그 선생님은 행복해요.",
-          "explain": "주어 The teacher + be동사 is + 상태 happy 순서예요.",
-          "reviewTag": "문장 구조",
+          "explain": "주어 The teacher + be동사 is + 상태나 성질을 나타내는 말 happy 순서예요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "teacher",
             "happy"
@@ -3633,7 +3712,7 @@
             "음절"
           ],
           "answer": 1,
-          "explain": "단어 앞은 접두사, 단어 뒤는 접미사예요.",
+          "explain": "단어 앞에 붙는 조각은 접두사, 단어 뒤에 붙는 조각은 접미사예요.",
           "reviewTag": "접두사",
           "relatedWords": [
             "unhappy"
@@ -3696,15 +3775,15 @@
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "그 선생님은 행복해요.",
           "tokens": [
             "The",
             "teacher",
             "is",
             "happy."
           ],
-          "explain": "주어 The teacher + be동사 is + 상태 happy 순서로 만들어요.",
-          "reviewTag": "문장 구조",
+          "kr": "그 선생님은 행복해요.",
+          "explain": "주어 The teacher + be동사 is + 상태나 성질을 나타내는 말 happy 순서예요.",
+          "reviewTag": "접미사",
           "relatedWords": [
             "teacher",
             "happy"
@@ -3713,11 +3792,10 @@
       ],
       "summary": [
         "단어 앞에 붙는 조각은 접두사, 뒤에 붙는 조각은 접미사예요.",
-        "un-은 반대, re-는 다시라는 뜻을 더해요. (unhappy, rewrite, redo)",
-        "-er은 ~하는 사람, -ful은 ~이 가득한, -less는 ~이 없는이에요. (teacher, colorful, careless)",
-        "모든 단어가 그렇지는 않지만, 처음 보는 단어의 뜻을 추측하는 좋은 힌트가 돼요."
+        "un-은 반대, re-는 다시라는 뜻을 더해요. (unhappy · rewrite · redo)",
+        "-er은 ~하는 사람, -ful은 ~이 가득한, -less는 ~이 없는이에요. (teacher · colorful · careless)"
       ],
-      "audioScript": "안녕하세요. 오늘은 영어 단어 속에 숨어 있는 작은 힌트를 찾아볼 거예요. 두 단어를 비교해 볼게요. happy와 unhappy예요. happy는 행복한이라는 뜻이에요. 그런데 앞에 un이 붙으면 unhappy가 되고, 행복하지 않은이라는 뜻이 돼요. 이렇게 단어 앞에 붙는 조각을 접두사라고 해요. 단어 뒤에 붙는 조각은 접미사라고 해요. teach에 er을 붙이면 teacher, 가르치는 사람이라는 뜻이 돼요. color에 ful을 붙이면 colorful, 색이 가득한이라는 뜻이 돼요. 오늘 만날 조각은 다섯 개예요. 접두사 un은 반대, re는 다시라는 뜻을 더해요. 접미사 er은 하는 사람, ful은 가득한, less는 없는이라는 뜻을 더해요. 모든 단어가 이 규칙대로 만들어지지는 않아요. 그래도 처음 보는 단어의 뜻을 추측할 때는 아주 좋은 힌트가 돼요. unhappy는 un과 happy로, careless는 care와 less로 나누어 볼 수 있어요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 단어 앞뒤에 붙는 작은 조각으로 뜻을 추측하는 방법을 배워 볼 거예요. 먼저 단어 앞에 붙는 조각은 접두사예요. 단어의 앞에 붙어 뜻을 더하는 조각을 접두사라고 해요. un + happy = unhappy예요. un은 반대의 뜻을 더해요. happy는 행복한, unhappy는 행복하지 않은이에요. re는 다시의 뜻을 더해요. write는 쓰다, rewrite는 다시 쓰다예요. do에 re를 붙이면 redo, 다시 하다예요. 이번에는 단어 뒤에 붙는 조각, 접미사를 알아볼게요. 단어의 뒤에 붙어 뜻을 더하는 조각을 접미사라고 해요. teach + er = teacher예요. er은 하는 사람, ful은 이 가득한, less는 이 없는이라는 뜻이에요. teach는 가르치다, teacher는 선생님이에요. color에 ful을 붙이면 colorful, 색이 다채로운이에요. care에 less를 붙이면 careless, 부주의한이에요. help에 ful을 붙이면 helpful, 도움이 되는이에요. 모든 단어가 이 규칙대로 만들어지지는 않지만, 처음 보는 단어의 뜻을 추측할 때 아주 좋은 힌트가 돼요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 단어 조각",
         "legend": [
@@ -3755,12 +3833,22 @@
               {
                 "a": "teach + er",
                 "b": "teacher",
-                "note": "가르치는 사람"
+                "note": "선생님"
               },
               {
                 "a": "care + less",
                 "b": "careless",
-                "note": "조심이 없는"
+                "note": "부주의한"
+              },
+              {
+                "a": "color + ful",
+                "b": "colorful",
+                "note": "색이 다채로운"
+              },
+              {
+                "a": "help + ful",
+                "b": "helpful",
+                "note": "도움이 되는"
               }
             ]
           },
@@ -3795,7 +3883,7 @@
           "en": "happy",
           "ipa": "[ˈhæpi]",
           "kr": "행복한",
-          "emoji": "😊",
+          "img": "assets/img/clay-happy.jpg",
           "ex": "I am happy.",
           "exKr": "나는 행복해요.",
           "isReview": true,
@@ -3805,9 +3893,9 @@
           "en": "sad",
           "ipa": "[sæd]",
           "kr": "슬픈",
-          "emoji": "😔",
-          "ex": "I am sad.",
-          "exKr": "나는 슬퍼요.",
+          "img": "assets/img/clay-sad.jpg",
+          "ex": "He is sad.",
+          "exKr": "그는 슬퍼요.",
           "isReview": true,
           "fromLesson": 3
         },
@@ -3815,9 +3903,9 @@
           "en": "teacher",
           "ipa": "[ˈtiːtʃər]",
           "kr": "선생님",
-          "emoji": "🧑‍🏫",
-          "ex": "My teacher is kind.",
-          "exKr": "우리 선생님은 친절해요.",
+          "img": "assets/img/clay-teacher.jpg",
+          "ex": "She is my teacher.",
+          "exKr": "그녀는 나의 선생님이에요.",
           "isReview": true,
           "fromLesson": 3
         },
@@ -3825,9 +3913,9 @@
           "en": "kind",
           "ipa": "[kaɪnd]",
           "kr": "친절한",
-          "emoji": "🤗",
-          "ex": "She is kind.",
-          "exKr": "그녀는 친절해요.",
+          "img": "assets/img/clay-kind.jpg",
+          "ex": "He is kind.",
+          "exKr": "그는 친절해요.",
           "isReview": true,
           "fromLesson": 3
         }
@@ -3838,69 +3926,108 @@
       "no": 8,
       "week": 2,
       "title": "단어에도 역할이 있어요!",
-      "sub": "(명사 · 동사 · 형용사 · 부사)",
+      "sub": "(명사 · 동사 · 부사 · 상태나 성질을 나타내는 말)",
       "img": "assets/story-2-3.png",
-      "goal": "명사·동사·형용사·부사의 기본 역할을 알고, 짧은 문장에서 각 역할의 단어를 찾을 수 있어요.",
+      "goal": "단어의 네 가지 역할을 찾아 구분할 수 있어요.",
       "goals": [
-        "네 가지 품사의 역할을 알아요.",
+        "명사·동사·상태나 성질을 나타내는 말·부사의 역할을 알아요.",
         "문장에서 명사와 동사를 찾아요.",
-        "형용사와 부사가 무엇을 설명하는지 알아요."
+        "상태나 성질을 나타내는 말과 부사가 무엇을 설명하는지 알아요."
       ],
-      "mission": "오늘의 미션: The small dog runs quickly.에서 네 가지 역할의 단어를 찾아봐요!",
+      "mission": "오늘의 미션: Tom과 “The small dog runs quickly.”의 역할을 찾아요!",
       "story": {
-        "title": "단어마다 문장에서 맡은 역할이 달라요",
+        "title": "단어에도 역할이 있어요!",
         "lines": [
-          "우리 주변에는 여러 사람과 사물이 있고, 여러 가지 행동이 있어요.",
-          "The small dog runs quickly. 이 문장은 '작은 강아지가 빠르게 달려요'라는 뜻이에요.",
-          "여기에는 네 가지 역할의 단어가 숨어 있어요.",
-          "dog는 강아지라는 이름이라서 <b>명사</b>, runs는 달리는 행동이라서 <b>동사</b>예요.",
-          "small은 강아지가 어떤지 설명하니까 <b>형용사</b>, quickly는 어떻게 달리는지 설명하니까 <b>부사</b>예요.",
-          "형용사는 주로 명사를 꾸미고, 부사는 주로 동작을 꾸며요.",
-          "명사는 사람·사물·장소의 이름이고, 동사는 행동이나 상태를 나타내요.",
-          "단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요."
+          "<b>명사</b>는 사람·사물·장소의 <b>이름</b>이에요. <b>student, tree, school</b>",
+          "<b>동사</b>는 <b>행동</b>을 나타내는 말이에요. <b>run, walk, eat</b>",
+          "명사는 <b>주어(누가)</b>나 <b>목적어(무엇을)</b> 자리에 오고, 동사는 <b>'한다'</b> 자리에 와요.",
+          "<b>상태나 성질을 나타내는 말</b>은 사람이나 사물이 <b>어떤지</b> 설명해요. <b>big, small, happy</b>",
+          "<b>부사</b>는 동작을 <b>어떻게</b> 하는지 더 자세하게 설명해요. <b>slowly, quickly, carefully</b>",
+          "<b>big</b>은 명사(dog, tree)를, <b>quickly</b>는 동사(runs, walk)를 설명해요. <b>The small dog runs quickly.</b>"
         ],
         "tip": "slowly와 quickly는 둘 다 부사예요. '천천히', '빠르게'처럼 어떻게 하는지를 알려 줘요.",
-        "script": "안녕하세요. 오늘은 단어의 역할을 알아볼 거예요. 우리 주변에는 여러 사람과 사물이 있고, 여러 가지 행동이 있어요. The small dog runs quickly. 이 문장은 작은 강아지가 빠르게 달려요라는 뜻이에요. 여기에는 네 가지 역할의 단어가 숨어 있어요. dog는 강아지라는 이름이라서 명사예요. runs는 달린다는 행동이라서 동사예요. small은 강아지가 어떤지 설명하니까 형용사예요. quickly는 어떻게 달리는지 설명하니까 부사예요. 형용사는 주로 명사를 꾸미고, 부사는 주로 동작을 꾸며요. 명사는 사람, 사물, 장소의 이름이에요. 동사는 행동이나 상태를 나타내요. 형용사는 모양이나 성질을 설명하고, 부사는 어떻게 하는지를 자세하게 알려 줘요. 단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요. 오늘은 여기까지예요. 수고했어요.",
-        "audioSrc": "audio/2-3.mp3",
-        "sec": 60,
         "miniChecks": [
           {
-            "afterLine": 4,
-            "title": "중간 확인 · 품사 찾기",
+            "afterLine": 2,
+            "title": "중간 확인 · 개념 ① 명사와 동사",
             "questions": [
               {
                 "id": "mc1",
-                "prompt": "school은 어떤 품사일까요?",
+                "prompt": "student, tree처럼 사람·사물의 이름을 나타내는 말은 무엇일까요?",
                 "options": [
                   "명사",
                   "동사",
                   "부사"
                 ],
                 "answer": 0,
-                "explain": "school은 장소의 이름이라서 명사예요.",
+                "explain": "student, tree는 사람과 사물의 이름이에요. 그래서 명사예요.",
                 "reviewTag": "명사",
                 "relatedWords": [
-                  "school"
+                  "student",
+                  "tree"
                 ]
               },
               {
                 "id": "mc2",
-                "prompt": "quickly는 문장에서 무엇을 설명할까요?",
+                "prompt": "The dog runs quickly.에서 행동을 나타내는 동사는 무엇일까요?",
                 "options": [
-                  "이름을 알려 줘요",
-                  "행동을 더 자세하게 알려 줘요",
-                  "사람을 가리켜요"
+                  "dog",
+                  "runs",
+                  "quickly"
                 ],
                 "answer": 1,
-                "explain": "quickly는 부사예요. '빠르게'처럼 어떻게 하는지를 알려 줘요.",
-                "reviewTag": "부사",
+                "explain": "runs는 '달리다'라는 행동을 나타내는 동사예요. dog는 명사, quickly는 부사예요.",
+                "reviewTag": "동사",
                 "relatedWords": [
+                  "dog",
+                  "run",
                   "quickly"
                 ]
               }
             ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② 상태나 성질을 나타내는 말과 부사",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "The tree is big.에서 big은 무엇을 설명할까요?",
+                "options": [
+                  "tree가 어떤지",
+                  "walk하는 방법",
+                  "이름"
+                ],
+                "answer": 0,
+                "explain": "big은 tree가 큰지 작은지, 어떤지 설명해요. 그래서 상태나 성질을 나타내는 말이에요.",
+                "reviewTag": "상태·성질",
+                "relatedWords": [
+                  "tree",
+                  "big"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "I walk slowly.에서 slowly는 무엇을 설명할까요?",
+                "options": [
+                  "I가 어떤지",
+                  "walk를 어떻게 하는지",
+                  "장소"
+                ],
+                "answer": 1,
+                "explain": "slowly는 걷는 동작을 어떻게 하는지 설명하는 부사예요.",
+                "reviewTag": "부사",
+                "relatedWords": [
+                  "walk",
+                  "slowly"
+                ]
+              }
+            ]
           }
-        ]
+        ],
+        "script": "안녕하세요. 오늘은 문장 속에서 단어의 역할을 알아볼 거예요. 먼저 이름을 나타내는 말은 명사예요. 명사는 사람·사물·장소의 이름이에요. student, tree, school처럼 말해요. 동사는 행동을 나타내는 말이에요. run, walk, eat처럼 말해요. 명사는 주어나 목적어 자리에 오고, 동사는 한다 자리에 와요. The small dog runs quickly. 이 문장은 작은 강아지가 빠르게 달려요라는 뜻이에요. 여기서 dog는 강아지라는 이름이라서 명사, runs는 달리는 행동이라서 동사예요. small은 강아지가 어떤지 설명하는 상태나 성질을 나타내는 말이에요. quickly는 어떻게 달리는지 설명하는 부사예요. 상태나 성질을 나타내는 말은 주로 명사를 설명하고, 부사는 주로 동사를 설명해요. big은 dog나 tree가 어떤지 설명하고, quickly는 runs나 walk가 어떻게 하는지 설명해요. 단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요. 오늘은 여기까지예요. 수고했어요.",
+        "sec": 66,
+        "audioSrc": "audio/2-3.mp3"
       },
       "examples": [
         {
@@ -3982,7 +4109,7 @@
           "en": "big",
           "ipa": "[bɪɡ]",
           "kr": "큰",
-          "emoji": "🐘",
+          "img": "assets/img/clay-w2-big.jpg",
           "ex": "The tree is big.",
           "exKr": "그 나무는 커요."
         },
@@ -3990,7 +4117,7 @@
           "en": "small",
           "ipa": "[smɔːl]",
           "kr": "작은",
-          "emoji": "🐜",
+          "img": "assets/img/clay-w2-small.jpg",
           "ex": "The dog is small.",
           "exKr": "그 강아지는 작아요."
         },
@@ -3998,7 +4125,7 @@
           "en": "slowly",
           "ipa": "[ˈsloʊli]",
           "kr": "천천히",
-          "emoji": "🐢",
+          "img": "assets/img/clay-w2-slowly.jpg",
           "ex": "I walk slowly.",
           "exKr": "나는 천천히 걸어요."
         },
@@ -4006,7 +4133,7 @@
           "en": "quickly",
           "ipa": "[ˈkwɪkli]",
           "kr": "빠르게",
-          "emoji": "🐇",
+          "img": "assets/img/clay-w2-quickly.jpg",
           "ex": "The dog runs quickly.",
           "exKr": "그 강아지는 빠르게 달려요."
         },
@@ -4014,7 +4141,7 @@
           "en": "walk",
           "ipa": "[wɔːk]",
           "kr": "걷다",
-          "emoji": "🚶",
+          "img": "assets/img/clay-w2-walk.jpg",
           "ex": "I walk every day.",
           "exKr": "나는 매일 걸어요."
         },
@@ -4022,7 +4149,7 @@
           "en": "tree",
           "ipa": "[triː]",
           "kr": "나무",
-          "emoji": "🌳",
+          "img": "assets/img/clay-w2-tree.jpg",
           "ex": "This is a big tree.",
           "exKr": "이것은 큰 나무예요."
         }
@@ -4031,11 +4158,11 @@
       "practice": [
         {
           "type": "sort",
-          "q": "단어를 품사에 따라 나누어 보세요.",
+          "q": "단어를 역할에 따라 나누어 보세요.",
           "groups": [
             "명사",
             "동사",
-            "형용사",
+            "상태나 성질을 나타내는 말",
             "부사"
           ],
           "items": [
@@ -4064,8 +4191,8 @@
               "g": 3
             }
           ],
-          "explain": "student·tree는 이름이라서 명사, run·walk는 행동이라서 동사, big은 형용사, slowly는 부사예요.",
-          "reviewTag": "품사",
+          "explain": "student·tree는 이름이라서 명사, run·walk는 행동이라서 동사, big은 상태나 성질을 나타내는 말, slowly는 부사예요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "student",
             "tree",
@@ -4085,7 +4212,7 @@
             "quickly"
           ],
           "answer": 2,
-          "explain": "quickly는 어떻게 달리는지 설명하는 부사예요. small은 형용사, runs는 동사예요.",
+          "explain": "quickly는 어떻게 달리는지 설명하는 부사예요. small은 상태나 성질을 나타내는 말, runs는 동사예요.",
           "reviewTag": "부사",
           "relatedWords": [
             "quickly",
@@ -4122,8 +4249,8 @@
             "quickly"
           ],
           "answer": 0,
-          "explain": "나무의 크기를 설명하는 형용사 big이 알맞아요.",
-          "reviewTag": "형용사",
+          "explain": "나무의 크기를 설명하는 상태나 성질을 나타내는 말 big이 알맞아요.",
+          "reviewTag": "상태·성질",
           "relatedWords": [
             "big",
             "tree",
@@ -4134,7 +4261,6 @@
         {
           "type": "reviewPrev",
           "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
-          "fromLesson": 3,
           "sentence": "The student ___ happy.",
           "options": [
             "am",
@@ -4142,8 +4268,9 @@
             "is"
           ],
           "answer": 2,
+          "fromLesson": 3,
           "explain": "The student처럼 한 명을 가리킬 때는 is를 써요.",
-          "reviewTag": "be동사",
+          "reviewTag": "동사",
           "relatedWords": [
             "student"
           ]
@@ -4159,7 +4286,7 @@
           ],
           "kr": "그 강아지는 빠르게 달려요.",
           "explain": "주어 The dog + 동사 runs + 부사 quickly 순서예요.",
-          "reviewTag": "문장 구조",
+          "reviewTag": "단어",
           "relatedWords": [
             "dog",
             "run",
@@ -4171,7 +4298,7 @@
         {
           "type": "mc",
           "q": "school은 어떤 품사일까요?",
-          "sentence": "This is my school.",
+          "sentence": "I like my school.",
           "options": [
             "명사",
             "동사",
@@ -4187,32 +4314,31 @@
         {
           "type": "mc",
           "q": "문장에서 명사를 찾아보세요.",
-          "sentence": "The small dog runs quickly.",
+          "sentence": "The happy dog runs quickly.",
           "options": [
-            "small",
+            "happy",
             "dog",
             "quickly"
           ],
           "answer": 1,
-          "explain": "dog는 강아지라는 이름이라서 명사예요. small은 형용사, quickly는 부사예요.",
+          "explain": "dog는 강아지라는 이름이라서 명사예요. happy는 상태나 성질을 나타내는 말, quickly는 부사예요.",
           "reviewTag": "명사",
           "relatedWords": [
             "dog",
-            "small",
             "quickly"
           ]
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 단어를 골라 넣어요. (나는 천천히 걸어요)",
-          "sentence": "I walk ___.",
+          "q": "빈칸에 알맞은 단어를 골라 넣어요. (그들은 천천히 걸어요)",
+          "sentence": "They walk ___.",
           "options": [
             "slowly",
             "school",
             "big"
           ],
           "answer": 0,
-          "explain": "걷는 방법을 설명하는 부사 slowly가 알맞아요.",
+          "explain": "걷는 방법을 설명하는 부사 slowly가 알맞아요. They walk slowly. = 그들은 천천히 걸어요.",
           "reviewTag": "부사",
           "relatedWords": [
             "slowly",
@@ -4223,19 +4349,19 @@
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 단어를 골라 넣어요. (그 나무는 커요)",
-          "sentence": "The ___ is big.",
+          "q": "빈칸에 알맞은 단어를 골라 넣어요. (그 강아지는 작아요)",
+          "sentence": "The dog is ___.",
           "options": [
-            "tree",
+            "small",
             "walk",
             "slowly"
           ],
           "answer": 0,
-          "explain": "The 뒤에는 이름인 명사가 와요. 그래서 tree가 알맞아요.",
-          "reviewTag": "명사",
+          "explain": "'작은'은 small이에요. The dog is small. = 그 강아지는 작아요.",
+          "reviewTag": "상태·성질",
           "relatedWords": [
-            "tree",
-            "big",
+            "small",
+            "dog",
             "walk",
             "slowly"
           ]
@@ -4243,7 +4369,6 @@
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "행복한 소년이 빠르게 달려요.",
           "tokens": [
             "The",
             "happy",
@@ -4251,8 +4376,9 @@
             "runs",
             "quickly."
           ],
-          "explain": "주어 The happy boy + 동사 runs + 부사 quickly 순서로 만들어요.",
-          "reviewTag": "문장 구조",
+          "kr": "행복한 소년이 빠르게 달려요.",
+          "explain": "주어 The happy boy + 동사 runs + 부사 quickly 순서예요. happy는 boy를 설명하는 상태나 성질을 나타내는 말이에요.",
+          "reviewTag": "부사",
           "relatedWords": [
             "run",
             "quickly"
@@ -4260,11 +4386,11 @@
         }
       ],
       "summary": [
-        "명사는 사람·사물·장소의 이름이에요. (student, tree, school)",
-        "동사는 행동이나 상태를 나타내요. (run, walk)",
-        "형용사는 명사를, 부사는 동작을 더 자세하게 설명해요. (big, slowly, quickly)"
+        "명사는 사람·사물·장소의 이름이에요. (student · tree · school)",
+        "동사는 행동을 나타내요. (run · walk · eat)",
+        "상태나 성질을 나타내는 말은 명사를, 부사는 동작을 더 자세하게 설명해요. (big · slowly · quickly)"
       ],
-      "audioScript": "안녕하세요. 오늘은 단어의 역할을 알아볼 거예요. 우리 주변에는 여러 사람과 사물이 있고, 여러 가지 행동이 있어요. The small dog runs quickly. 이 문장은 작은 강아지가 빠르게 달려요라는 뜻이에요. 여기에는 네 가지 역할의 단어가 숨어 있어요. dog는 강아지라는 이름이라서 명사예요. runs는 달린다는 행동이라서 동사예요. small은 강아지가 어떤지 설명하니까 형용사예요. quickly는 어떻게 달리는지 설명하니까 부사예요. 형용사는 주로 명사를 꾸미고, 부사는 주로 동작을 꾸며요. 명사는 사람, 사물, 장소의 이름이에요. 동사는 행동이나 상태를 나타내요. 형용사는 모양이나 성질을 설명하고, 부사는 어떻게 하는지를 자세하게 알려 줘요. 단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 문장 속에서 단어의 역할을 알아볼 거예요. 먼저 이름을 나타내는 말은 명사예요. 명사는 사람·사물·장소의 이름이에요. student, tree, school처럼 말해요. 동사는 행동을 나타내는 말이에요. run, walk, eat처럼 말해요. 명사는 주어나 목적어 자리에 오고, 동사는 한다 자리에 와요. The small dog runs quickly. 이 문장은 작은 강아지가 빠르게 달려요라는 뜻이에요. 여기서 dog는 강아지라는 이름이라서 명사, runs는 달리는 행동이라서 동사예요. small은 강아지가 어떤지 설명하는 상태나 성질을 나타내는 말이에요. quickly는 어떻게 달리는지 설명하는 부사예요. 상태나 성질을 나타내는 말은 주로 명사를 설명하고, 부사는 주로 동사를 설명해요. big은 dog나 tree가 어떤지 설명하고, quickly는 runs나 walk가 어떻게 하는지 설명해요. 단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -4280,8 +4406,8 @@
           },
           {
             "role": "state",
-            "label": "형용사·부사",
-            "hint": "꾸밈말"
+            "label": "상태·성질 · 부사",
+            "hint": "설명해요"
           }
         ],
         "sample": {
@@ -4304,7 +4430,7 @@
         },
         "compare": [
           {
-            "title": "네 가지 품사",
+            "title": "네 가지 역할",
             "arrow": "→",
             "pairs": [
               {
@@ -4315,17 +4441,17 @@
               {
                 "a": "동사",
                 "b": "run, walk",
-                "note": "행동이나 상태"
+                "note": "행동"
               },
               {
-                "a": "형용사",
+                "a": "상태나 성질을 나타내는 말",
                 "b": "big, small",
-                "note": "명사를 꾸며요"
+                "note": "사람·사물이 어떤지 설명"
               },
               {
                 "a": "부사",
                 "b": "slowly, quickly",
-                "note": "동작을 꾸며요"
+                "note": "동작을 어떻게 하는지 설명"
               }
             ]
           }
@@ -4344,9 +4470,9 @@
           "en": "student",
           "ipa": "[ˈstjuːdnt]",
           "kr": "학생",
-          "emoji": "🧑‍🎓",
-          "ex": "The student is happy.",
-          "exKr": "그 학생은 행복해요.",
+          "img": "assets/img/clay-student.jpg",
+          "ex": "The student reads books.",
+          "exKr": "그 학생은 책을 읽어요.",
           "isReview": true,
           "fromLesson": 2
         },
@@ -4354,7 +4480,7 @@
           "en": "run",
           "ipa": "[rʌn]",
           "kr": "달리다",
-          "emoji": "🏃",
+          "img": "assets/img/clay-run.jpg",
           "ex": "I run in the morning.",
           "exKr": "나는 아침에 달려요.",
           "isReview": true,
@@ -4364,19 +4490,19 @@
           "en": "eat",
           "ipa": "[iːt]",
           "kr": "먹다",
-          "emoji": "🍽️",
-          "ex": "I eat an apple.",
-          "exKr": "나는 사과를 먹어요.",
+          "img": "assets/img/burger.jpg",
+          "ex": "Tom eats an apple.",
+          "exKr": "톰은 사과를 먹어요.",
           "isReview": true,
           "fromLesson": 1
         },
         {
           "en": "dog",
           "ipa": "[dɔːɡ]",
-          "kr": "강아지",
-          "emoji": "🐶",
-          "ex": "This is a dog.",
-          "exKr": "이것은 강아지예요.",
+          "kr": "개",
+          "img": "assets/img/clay-dog.jpg",
+          "ex": "The dog likes water.",
+          "exKr": "그 개는 물을 좋아해요.",
           "isReview": true,
           "fromLesson": 2
         },
@@ -4384,9 +4510,9 @@
           "en": "school",
           "ipa": "[skuːl]",
           "kr": "학교",
-          "emoji": "🏫",
-          "ex": "This is my school.",
-          "exKr": "이것은 우리 학교예요.",
+          "img": "assets/img/clay-school.jpg",
+          "ex": "I like my school.",
+          "exKr": "나는 우리 학교를 좋아해요.",
           "isReview": true,
           "fromLesson": 2
         }
@@ -4399,33 +4525,28 @@
       "title": "모르는 단어도 문장으로 맞혀 봐요!",
       "sub": "(문맥 · 앞뒤 힌트)",
       "img": "assets/story-2-4.png",
-      "goal": "문장 속 상황과 주변 단어를 이용해 모르는 단어의 뜻을 추측할 수 있어요.",
+      "goal": "앞뒤 문맥으로 모르는 단어의 뜻을 추측할 수 있어요.",
       "goals": [
         "문맥이 무엇인지 알아요.",
         "앞뒤 문장에서 힌트를 찾아요.",
         "상황과 그림으로 뜻을 추측해요."
       ],
-      "mission": "오늘의 미션: I am thirsty. I drink water.에서 thirsty의 뜻을 추측해 봐요!",
+      "mission": "오늘의 미션: Mina와 “I am thirsty.”로 thirsty의 뜻을 추측해요!",
       "story": {
-        "title": "모르는 단어의 뜻은 앞뒤 문장에 있어요",
+        "title": "모르는 단어도 문장으로 맞혀 봐요!",
         "lines": [
-          "영어책을 읽다가 모르는 단어가 나오면 어떻게 해야 할까요?",
-          "사전을 찾아보는 것도 좋은 방법이에요. 하지만 매번 사전을 찾으면 읽는 흐름이 끊겨요.",
-          "그래서 오늘은 문장 속 힌트를 이용하는 방법을 배워요.",
-          "I am thirsty. I drink water. 여기서 thirsty를 몰라도 뒤에 물을 마신다고 나와 있어요.",
-          "그렇다면 thirsty는 '목이 마른'이라는 뜻일 가능성이 높아요.",
-          "이렇게 단어가 쓰인 앞뒤 상황이나 문장의 흐름을 <b>문맥</b>이라고 해요.",
-          "모르는 단어가 나오면 앞에 무슨 내용이 있었는지, 뒤에 어떤 설명이 있는지 살펴보세요.",
-          "그림이나 상황을 보는 것도 좋은 힌트가 돼요."
+          "<b>문맥</b>은 단어가 쓰인 <b>앞뒤 상황과 문장의 흐름</b>이에요.",
+          "모르는 단어가 나오면 <b>앞</b>에 어떤 내용이 나왔는지, <b>뒤</b>에 어떤 설명이 있는지 살펴봐요.",
+          "<b>I am thirsty. I drink water.</b> → 뒤에 '물을 마신다'가 있으니 thirsty는 <b>목이 마른</b>이에요.",
+          "<b>It is cold.</b>처럼 날씨가 어떤지 말하는 문장에서 <b>cold</b>는 <b>추운</b>이에요.",
+          "<b>그림과 상황</b>을 떠올려 봐요. <b>I open my umbrella.</b> → 비가 올 때 펴는 물건은 <b>우산</b>이에요.",
+          "내가 느끼는 것도 문장으로 알 수 있어요. <b>I am excited.</b> → 신이 나요. <b>I am sleepy. I sleep.</b> → 졸려요."
         ],
-        "tip": "It is raining. I open my umbrella. 비가 오는 상황에서 필요한 물건이니까 umbrella는 '우산'이라고 추측할 수 있어요.",
-        "script": "안녕하세요. 영어책을 읽다가 모르는 단어가 나오면 어떻게 해야 할까요? 사전을 찾아보는 것도 좋은 방법이에요. 하지만 매번 사전을 찾으면 읽는 흐름이 끊겨요. 오늘은 사전을 찾기 전에 문장 속 힌트를 이용하는 방법을 배워요. I am thirsty. I drink water. 여기서 thirsty를 모른다고 해 봐요. 그런데 뒤에 물을 마신다고 나와 있어요. 그렇다면 thirsty는 목이 마른이라는 뜻일 가능성이 높아요. 이렇게 단어가 쓰인 앞뒤 상황이나 문장의 흐름을 문맥이라고 해요. 모르는 단어가 나오면 세 가지를 살펴보세요. 앞에 어떤 내용이 나왔는지, 뒤에 어떤 설명이 있는지, 그림이나 상황은 어떤지예요. It is raining. I open my umbrella. 비가 오는 상황에서 필요한 물건이니까 umbrella는 우산이라고 추측할 수 있어요. It is cold. I wear a warm coat. 에서 cold는 추운이라는 뜻이에요. 이렇게 앞뒤 문장을 살피는 습관을 길러 보세요. 오늘은 여기까지예요. 수고했어요.",
-        "audioSrc": "audio/2-4.mp3",
-        "sec": 68,
+        "tip": "I open my umbrella. 비가 오는 날 펴는 물건이니까 umbrella는 '우산'이라고 추측할 수 있어요.",
         "miniChecks": [
           {
-            "afterLine": 5,
-            "title": "중간 확인 · 문맥",
+            "afterLine": 2,
+            "title": "중간 확인 · 개념 ① 문맥",
             "questions": [
               {
                 "id": "mc1",
@@ -4444,22 +4565,62 @@
               },
               {
                 "id": "mc2",
-                "prompt": "It is raining. I open my umbrella.에서 umbrella의 뜻은 무엇일까요?",
+                "prompt": "I am hungry. I eat an apple.에서 hungry의 뜻으로 알맞은 것은 무엇일까요?",
+                "options": [
+                  "배고픈",
+                  "목이 마른",
+                  "졸린"
+                ],
+                "answer": 0,
+                "explain": "뒤에 사과를 먹는다고 나와 있어요. 그래서 hungry는 '배고픈'이에요.",
+                "reviewTag": "문맥",
+                "relatedWords": [
+                  "hungry",
+                  "apple"
+                ]
+              }
+            ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② 그림과 상황 힌트",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "I am sleepy. I sleep.에서 sleepy의 뜻은 무엇일까요?",
+                "options": [
+                  "신이 난",
+                  "졸린",
+                  "목이 마른"
+                ],
+                "answer": 1,
+                "explain": "뒤에 잔다(sleep)고 나와 있어요. 그래서 sleepy는 '졸린'이에요.",
+                "reviewTag": "힌트",
+                "relatedWords": [
+                  "sleepy"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "I open my umbrella.에서 umbrella의 뜻은 무엇일까요?",
                 "options": [
                   "우산",
                   "샌드위치",
                   "외투"
                 ],
                 "answer": 0,
-                "explain": "비가 오는 상황에서 펴는 물건이니까 우산이에요.",
-                "reviewTag": "문맥",
+                "explain": "비가 올 때 펴는 물건은 우산이에요. 그래서 umbrella는 '우산'이에요.",
+                "reviewTag": "힌트",
                 "relatedWords": [
                   "umbrella"
                 ]
               }
             ]
           }
-        ]
+        ],
+        "script": "안녕하세요. 오늘은 모르는 단어의 뜻을 문장 속 힌트로 추측하는 방법을 배워 볼 거예요. 문맥은 단어가 쓰인 앞뒤 상황과 문장의 흐름이에요. I am thirsty. I drink water. 여기서 thirsty를 몰라도 뒤에 물을 마신다고 나와 있어요. 그러면 thirsty는 목이 마른이라는 뜻이에요. 모르는 단어가 나오면 앞에 어떤 내용이 나왔는지, 뒤에 어떤 설명이 있는지 살펴봐요. 그림과 상황도 좋은 힌트가 돼요. It is cold.처럼 날씨가 어떤지 말하는 문장에서 cold는 추운이에요. I open my umbrella.는 비가 올 때 펴는 물건이니까 umbrella는 우산이에요. 내가 느끼는 것도 문장으로 알 수 있어요. I am excited.는 신이 나요, I am sleepy. I sleep.은 졸려요라는 뜻이에요. 오늘은 여기까지예요. 수고했어요.",
+        "sec": 58,
+        "audioSrc": "audio/2-4.mp3"
       },
       "examples": [
         {
@@ -4541,7 +4702,7 @@
           "en": "thirsty",
           "ipa": "[ˈθɜːrsti]",
           "kr": "목이 마른",
-          "emoji": "🥤",
+          "img": "assets/img/clay-w2-thirsty.jpg",
           "ex": "I am thirsty. I drink water.",
           "exKr": "나는 목이 말라요. 물을 마셔요."
         },
@@ -4549,7 +4710,7 @@
           "en": "hungry",
           "ipa": "[ˈhʌŋɡri]",
           "kr": "배고픈",
-          "emoji": "🍽️",
+          "img": "assets/img/clay-w2-hungry.jpg",
           "ex": "I am hungry. I eat an apple.",
           "exKr": "나는 배가 고파요. 사과를 먹어요."
         },
@@ -4557,7 +4718,7 @@
           "en": "umbrella",
           "ipa": "[ʌmˈbrelə]",
           "kr": "우산",
-          "emoji": "☂️",
+          "img": "assets/img/clay-w2-umbrella.jpg",
           "ex": "I open my umbrella.",
           "exKr": "나는 우산을 펴요."
         },
@@ -4565,7 +4726,7 @@
           "en": "cold",
           "ipa": "[koʊld]",
           "kr": "추운",
-          "emoji": "🥶",
+          "img": "assets/img/clay-w2-cold.jpg",
           "ex": "It is cold today.",
           "exKr": "오늘은 추워요."
         },
@@ -4573,7 +4734,7 @@
           "en": "excited",
           "ipa": "[ɪkˈsaɪtɪd]",
           "kr": "신이 난",
-          "emoji": "🤩",
+          "img": "assets/img/clay-w2-excited.jpg",
           "ex": "I am excited.",
           "exKr": "나는 신이 나요."
         },
@@ -4581,7 +4742,7 @@
           "en": "sleepy",
           "ipa": "[ˈsliːpi]",
           "kr": "졸린",
-          "emoji": "😴",
+          "img": "assets/img/clay-w2-sleepy.jpg",
           "ex": "I am sleepy. I sleep.",
           "exKr": "나는 졸려요. 자요."
         }
@@ -4606,15 +4767,15 @@
         },
         {
           "type": "blank",
-          "q": "문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요. (비가 와요. 나는 우산을 펴요.)",
-          "sentence": "It is raining. I open my ___.",
+          "q": "문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요. (나는 우산을 펴요.)",
+          "sentence": "I open my ___.",
           "options": [
             "umbrella",
-            "sandwich",
+            "apple",
             "coat"
           ],
           "answer": 0,
-          "explain": "비가 올 때 펴는 물건은 우산이에요. 그래서 umbrella가 알맞아요.",
+          "explain": "우산을 펴는 거니까 umbrella가 알맞아요. umbrella는 '우산'이에요.",
           "reviewTag": "문맥",
           "relatedWords": [
             "umbrella"
@@ -4667,8 +4828,8 @@
               "g": 1
             }
           ],
-          "explain": "hungry·sleepy·thirsty는 사람이 느끼는 상태예요. cold는 날씨에, umbrella는 물건에 쓰는 말이에요.",
-          "reviewTag": "단어 뜻",
+          "explain": "hungry·sleepy·thirsty는 사람이 느끼는 말이에요. cold는 날씨에, umbrella는 물건에 쓰는 말이에요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "hungry",
             "sleepy",
@@ -4687,8 +4848,8 @@
             "today."
           ],
           "kr": "나는 오늘 신이 나요.",
-          "explain": "주어 I + be동사 am + 상태 excited + today 순서예요.",
-          "reviewTag": "문장 구조",
+          "explain": "주어 I + be동사 am + 상태나 성질을 나타내는 말 excited + today 순서예요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "excited"
           ]
@@ -4696,7 +4857,6 @@
         {
           "type": "reviewPrev",
           "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
-          "fromLesson": 3,
           "sentence": "I ___ tired.",
           "options": [
             "am",
@@ -4704,8 +4864,9 @@
             "is"
           ],
           "answer": 0,
-          "explain": "I에는 am을 써요. I am tired.는 '나는 피곤해요'라는 뜻이에요.",
-          "reviewTag": "be동사",
+          "fromLesson": 3,
+          "explain": "I에는 am을 써요. I am tired. = 나는 피곤해요.",
+          "reviewTag": "단어",
           "relatedWords": [
             "tired"
           ]
@@ -4734,7 +4895,7 @@
           "sentence": "I am hungry. I eat an apple.",
           "options": [
             "배고픈",
-            "목마른",
+            "목이 마른",
             "졸린"
           ],
           "answer": 0,
@@ -4747,16 +4908,16 @@
         },
         {
           "type": "blank",
-          "q": "문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요. (비가 와요. 나는 우산을 펴요.)",
-          "sentence": "It is raining. I open my ___.",
+          "q": "문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요. (나는 우산을 펴요.)",
+          "sentence": "I open my ___.",
           "options": [
             "umbrella",
             "apple",
             "coat"
           ],
           "answer": 0,
-          "explain": "비가 올 때 펴는 물건은 umbrella, 우산이에요.",
-          "reviewTag": "문맥",
+          "explain": "우산을 펴는 상황이니까 umbrella, 우산이에요.",
+          "reviewTag": "힌트",
           "relatedWords": [
             "umbrella"
           ]
@@ -4772,7 +4933,7 @@
           ],
           "answer": 0,
           "explain": "자려는 상황이니까 sleepy, '졸린'이 알맞아요.",
-          "reviewTag": "문맥",
+          "reviewTag": "힌트",
           "relatedWords": [
             "sleepy",
             "excited",
@@ -4782,15 +4943,15 @@
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "날씨가 아주 추워요.",
           "tokens": [
             "It",
             "is",
             "very",
             "cold."
           ],
-          "explain": "주어 It + be동사 is + very cold 순서로 만들어요.",
-          "reviewTag": "문장 구조",
+          "kr": "날씨가 아주 추워요.",
+          "explain": "주어 It + be동사 is + very + 상태나 성질을 나타내는 말 cold 순서예요.",
+          "reviewTag": "힌트",
           "relatedWords": [
             "cold"
           ]
@@ -4798,10 +4959,10 @@
       ],
       "summary": [
         "모르는 단어가 나와도 바로 포기하지 않아요.",
-        "앞뒤 문장에서 힌트를 찾아요. (I am thirsty. I drink water.)",
-        "상황과 그림을 연결하면 뜻을 더 쉽게 추측할 수 있어요."
+        "앞뒤 문장에서 힌트를 찾아요. (I am thirsty. I drink water. → 목이 마른)",
+        "상황과 그림을 연결하면 뜻을 더 쉽게 추측할 수 있어요. (It is cold. → 추운)"
       ],
-      "audioScript": "안녕하세요. 영어책을 읽다가 모르는 단어가 나오면 어떻게 해야 할까요? 사전을 찾아보는 것도 좋은 방법이에요. 하지만 매번 사전을 찾으면 읽는 흐름이 끊겨요. 오늘은 사전을 찾기 전에 문장 속 힌트를 이용하는 방법을 배워요. I am thirsty. I drink water. 여기서 thirsty를 모른다고 해 봐요. 그런데 뒤에 물을 마신다고 나와 있어요. 그렇다면 thirsty는 목이 마른이라는 뜻일 가능성이 높아요. 이렇게 단어가 쓰인 앞뒤 상황이나 문장의 흐름을 문맥이라고 해요. 모르는 단어가 나오면 세 가지를 살펴보세요. 앞에 어떤 내용이 나왔는지, 뒤에 어떤 설명이 있는지, 그림이나 상황은 어떤지예요. It is raining. I open my umbrella. 비가 오는 상황에서 필요한 물건이니까 umbrella는 우산이라고 추측할 수 있어요. It is cold. I wear a warm coat. 에서 cold는 추운이라는 뜻이에요. 이렇게 앞뒤 문장을 살피는 습관을 길러 보세요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 모르는 단어의 뜻을 문장 속 힌트로 추측하는 방법을 배워 볼 거예요. 문맥은 단어가 쓰인 앞뒤 상황과 문장의 흐름이에요. I am thirsty. I drink water. 여기서 thirsty를 몰라도 뒤에 물을 마신다고 나와 있어요. 그러면 thirsty는 목이 마른이라는 뜻이에요. 모르는 단어가 나오면 앞에 어떤 내용이 나왔는지, 뒤에 어떤 설명이 있는지 살펴봐요. 그림과 상황도 좋은 힌트가 돼요. It is cold.처럼 날씨가 어떤지 말하는 문장에서 cold는 추운이에요. I open my umbrella.는 비가 올 때 펴는 물건이니까 umbrella는 우산이에요. 내가 느끼는 것도 문장으로 알 수 있어요. I am excited.는 신이 나요, I am sleepy. I sleep.은 졸려요라는 뜻이에요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -4817,7 +4978,7 @@
           },
           {
             "role": "state",
-            "label": "상태",
+            "label": "상태·성질",
             "hint": "어때요"
           }
         ],
@@ -4855,13 +5016,13 @@
                 "note": "hungry = 배고픈"
               },
               {
-                "a": "It is raining.",
-                "b": "I open my umbrella.",
+                "a": "I open my umbrella.",
+                "b": "비 오는 날 펴는 물건",
                 "note": "umbrella = 우산"
               },
               {
                 "a": "It is cold.",
-                "b": "I wear a warm coat.",
+                "b": "날씨가 어떤지 말하는 문장",
                 "note": "cold = 추운"
               }
             ]
@@ -4881,7 +5042,7 @@
           "en": "tired",
           "ipa": "[ˈtaɪərd]",
           "kr": "피곤한",
-          "emoji": "😪",
+          "img": "assets/img/clay-tired.jpg",
           "ex": "I am tired.",
           "exKr": "나는 피곤해요.",
           "isReview": true,
@@ -4891,7 +5052,7 @@
           "en": "happy",
           "ipa": "[ˈhæpi]",
           "kr": "행복한",
-          "emoji": "😊",
+          "img": "assets/img/clay-happy.jpg",
           "ex": "I am happy.",
           "exKr": "나는 행복해요.",
           "isReview": true,
@@ -4901,9 +5062,9 @@
           "en": "student",
           "ipa": "[ˈstjuːdnt]",
           "kr": "학생",
-          "emoji": "🧑‍🎓",
-          "ex": "The student is happy.",
-          "exKr": "그 학생은 행복해요.",
+          "img": "assets/img/clay-student.jpg",
+          "ex": "The student reads books.",
+          "exKr": "그 학생은 책을 읽어요.",
           "isReview": true,
           "fromLesson": 2
         },
@@ -4911,9 +5072,9 @@
           "en": "read",
           "ipa": "[riːd]",
           "kr": "읽다",
-          "emoji": "📖",
-          "ex": "I read a book.",
-          "exKr": "나는 책을 읽어요.",
+          "img": "assets/img/clay-read.jpg",
+          "ex": "She reads books.",
+          "exKr": "그녀는 책을 읽어요.",
           "isReview": true,
           "fromLesson": 1
         },
@@ -4921,9 +5082,9 @@
           "en": "apple",
           "ipa": "[ˈæpl]",
           "kr": "사과",
-          "emoji": "🍎",
-          "ex": "I eat an apple.",
-          "exKr": "나는 사과를 먹어요.",
+          "img": "assets/img/apple.jpg",
+          "ex": "This is a red apple.",
+          "exKr": "이것은 빨간 사과예요.",
           "isReview": true,
           "fromLesson": 1
         }
@@ -4936,37 +5097,82 @@
       "title": "단어 탐험가 최종 미션!",
       "sub": "(2주차 총정리)",
       "img": "assets/story-2-5.png",
-      "goal": "이번 주에 배운 단어 읽기, 단어 구조, 품사, 문맥 추측을 함께 활용할 수 있어요.",
+      "goal": "2주차 네 가지 기술을 모두 활용할 수 있어요.",
       "goals": [
         "네 가지 단어 탐험 기술을 기억해요.",
         "배운 단어로 짧은 문장을 읽어요.",
         "새 문장에서 모르는 단어의 뜻을 추측해요."
       ],
-      "mission": "오늘의 미션: 2주차 네 가지 기술을 모두 사용해 단어 탐험가 배지를 받아요!",
+      "mission": "오늘의 미션: Tom·Mina와 네 가지 기술로 단어 뜻을 찾아요!",
       "story": {
-        "title": "네 가지 기술을 모두 사용해 봐요",
+        "title": "단어 탐험가 최종 미션!",
         "lines": [
-          "축하해요! 지금까지 네 가지 단어 탐험 기술을 배웠어요.",
-          "긴 단어를 소리 덩어리로 나누어 읽기, 접두사와 접미사로 뜻 추측하기, 명사·동사·형용사·부사 구별하기, 문맥으로 뜻 찾기예요.",
-          "오늘은 이 네 가지 기술을 모두 사용해 볼 거예요.",
-          "I am a friendly student. 에서 friendly는 student를 설명하는 형용사예요.",
-          "We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요.",
-          "이번 주에 가장 중요한 것은 단어를 외우는 방법을 익혔다는 거예요.",
-          "모르는 단어가 나오면 소리로 나누어 읽고, 앞뒤 조각과 문장 속 역할, 주변 문장을 차례로 살펴보세요.",
-          "오늘의 미션을 성공하면 2주차 단어 탐험가 배지를 받을 수 있어요."
+          "<b>① 단어 나누기</b> — 긴 단어를 소리 덩어리로 읽어요. (ba·na·na, com·pu·ter)",
+          "<b>② 접두사·접미사</b> — 단어 앞뒤 조각으로 뜻을 추측해요. (un + happy, teach + er)",
+          "<b>③ 단어의 역할</b> — 명사·동사·상태나 성질을 나타내는 말·부사로 나누고, <b>④ 문맥</b>으로 뜻을 찾아요.",
+          "<b>The friendly teacher helps the student.</b> = 친절한 선생님이 학생을 도와줘요.",
+          "<b>friendly</b>는 teacher가 어떤지 설명하는 <b>상태나 성질을 나타내는 말</b>, <b>helps</b>는 행동을 나타내는 <b>동사</b>예요.",
+          "<b>We carefully read a book.</b>에서 <b>carefully</b>는 읽는 방법을 설명하는 <b>부사</b>예요."
         ],
         "tip": "이 네 가지 방법을 기억하면 앞으로 더 어려운 단어를 만나도 자신 있게 도전할 수 있어요.",
-        "script": "축하해요. 여러분은 지금까지 네 가지 단어 탐험 기술을 배웠어요. 첫째, 긴 단어를 작은 소리 덩어리로 나누어 읽기예요. 둘째, 접두사와 접미사로 단어의 뜻을 추측하기예요. 셋째, 명사와 동사, 형용사, 부사의 역할을 구별하기예요. 넷째, 문장 속 힌트를 이용해 모르는 단어의 뜻을 찾기예요. 오늘은 이 네 가지 기술을 모두 사용해 볼 거예요. I am a friendly student. 에서 friendly는 student를 설명하는 형용사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 이번 주에 가장 중요한 것은 단어를 외우는 방법을 익혔다는 거예요. 모르는 단어가 나오면 읽을 수 있는 부분부터 읽고, 단어 앞뒤 조각을 살펴보고, 문장에서 역할을 확인하고, 주변 문장에서 힌트를 찾아보세요. 오늘의 미션을 성공하면 2주차 단어 탐험가 배지를 받을 수 있어요. 오늘은 여기까지예요. 수고했어요.",
-        "audioSrc": "audio/2-5.mp3",
-        "sec": 58,
         "miniChecks": [
           {
             "afterLine": 2,
-            "title": "중간 확인 · 이번 주 기술",
+            "title": "중간 확인 · 개념 ① 네 가지 기술",
             "questions": [
               {
                 "id": "mc1",
-                "prompt": "carefully는 문장에서 어떤 역할의 단어일까요?",
+                "prompt": "un + happy = unhappy는 어떤 기술을 썼을까요?",
+                "options": [
+                  "단어 나누기",
+                  "접두사·접미사",
+                  "문맥"
+                ],
+                "answer": 1,
+                "explain": "un은 happy 앞에 붙은 접두사예요. 조각의 뜻으로 unhappy의 뜻을 추측했어요.",
+                "reviewTag": "조각",
+                "relatedWords": [
+                  "happy"
+                ]
+              },
+              {
+                "id": "mc2",
+                "prompt": "I am thirsty. I drink water.에서 thirsty의 뜻을 찾을 때 쓰는 기술은 무엇일까요?",
+                "options": [
+                  "단어 나누기",
+                  "접두사·접미사",
+                  "문맥"
+                ],
+                "answer": 2,
+                "explain": "뒤에 물을 마신다고 나와 있는 앞뒤 상황으로 뜻을 찾았어요.",
+                "reviewTag": "문맥",
+                "relatedWords": []
+              }
+            ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② 역할 찾기",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "The friendly teacher helps the student.에서 friendly는 무엇을 설명할까요?",
+                "options": [
+                  "teacher가 어떤지",
+                  "helps하는 방법",
+                  "student의 이름"
+                ],
+                "answer": 0,
+                "explain": "friendly는 teacher가 어떤지 설명하는 상태나 성질을 나타내는 말이에요.",
+                "reviewTag": "역할",
+                "relatedWords": [
+                  "friendly",
+                  "student"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "We carefully read a book.에서 carefully는 어떤 역할일까요?",
                 "options": [
                   "명사",
                   "동사",
@@ -4974,31 +5180,17 @@
                 ],
                 "answer": 2,
                 "explain": "carefully는 읽는 방법을 설명하는 부사예요.",
-                "reviewTag": "부사",
+                "reviewTag": "역할",
                 "relatedWords": [
                   "carefully"
-                ]
-              },
-              {
-                "id": "mc2",
-                "prompt": "빈칸에 알맞은 단어를 골라 넣어요. (두 책은 서로 달라요.)",
-                "options": [
-                  "different",
-                  "friendly",
-                  "important"
-                ],
-                "answer": 0,
-                "explain": "different는 '다른'이라는 뜻이에요. 두 책이 서로 다르다는 문장이에요.",
-                "reviewTag": "단어 뜻",
-                "relatedWords": [
-                  "different",
-                  "friendly",
-                  "important"
                 ]
               }
             ]
           }
-        ]
+        ],
+        "script": "안녕하세요. 2주차 마지막 시간이에요. 지금까지 배운 네 가지 단어 탐험 기술을 모두 모아 볼게요. 첫째, 단어 나누기예요. 긴 단어를 소리 덩어리로 읽어요. ba·na·na, com·pu·ter처럼요. 둘째, 접두사와 접미사예요. 단어 앞뒤 조각으로 뜻을 추측해요. un + happy, teach + er처럼요. 셋째, 단어의 역할이에요. 명사, 동사, 상태나 성질을 나타내는 말, 부사로 나누고, 넷째, 문맥으로 뜻을 찾아요. The friendly teacher helps the student. 는 친절한 선생님이 학생을 도와줘요라는 뜻이에요. 여기서 friendly는 teacher가 어떤지 설명하는 상태나 성질을 나타내는 말이고, helps는 행동을 나타내는 동사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 모르는 단어가 나오면 소리, 조각, 역할, 문맥 순서로 살펴보면 처음 보는 단어도 뜻을 짐작할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
+        "sec": 72,
+        "audioSrc": "audio/2-5.mp3"
       },
       "examples": [
         {
@@ -5080,7 +5272,7 @@
           "en": "explore",
           "ipa": "[ɪkˈsplɔːr]",
           "kr": "탐험하다",
-          "emoji": "🧭",
+          "img": "assets/img/clay-w2-explore.jpg",
           "ex": "We explore the school.",
           "exKr": "우리는 학교를 탐험해요."
         },
@@ -5088,7 +5280,7 @@
           "en": "discover",
           "ipa": "[dɪˈskʌvər]",
           "kr": "발견하다",
-          "emoji": "🔍",
+          "img": "assets/img/clay-w2-discover.jpg",
           "ex": "I discover a new word.",
           "exKr": "나는 새 단어를 발견해요."
         },
@@ -5096,7 +5288,7 @@
           "en": "carefully",
           "ipa": "[ˈkerfəli]",
           "kr": "조심스럽게",
-          "emoji": "🧐",
+          "img": "assets/img/clay-w2-carefully.jpg",
           "ex": "I read carefully.",
           "exKr": "나는 조심스럽게 읽어요."
         },
@@ -5104,7 +5296,7 @@
           "en": "friendly",
           "ipa": "[ˈfrendli]",
           "kr": "친절한",
-          "emoji": "🤝",
+          "img": "assets/img/clay-w2-friendly.jpg",
           "ex": "My teacher is friendly.",
           "exKr": "우리 선생님은 친절해요."
         },
@@ -5112,7 +5304,7 @@
           "en": "important",
           "ipa": "[ɪmˈpɔːrtnt]",
           "kr": "중요한",
-          "emoji": "⭐",
+          "img": "assets/img/clay-w2-important.jpg",
           "ex": "This book is important.",
           "exKr": "이 책은 중요해요."
         },
@@ -5120,7 +5312,7 @@
           "en": "different",
           "ipa": "[ˈdɪfrənt]",
           "kr": "다른",
-          "emoji": "🔀",
+          "img": "assets/img/clay-w2-different.jpg",
           "ex": "The two books are different.",
           "exKr": "두 책은 서로 달라요."
         }
@@ -5128,10 +5320,28 @@
       "practiceLabel": "연습 문제",
       "practice": [
         {
+          "type": "choice",
+          "q": "다음 중 소리 덩어리가 한 개인 단어는 무엇일까요?",
+          "sentence": "tired · happy · umbrella",
+          "options": [
+            "tired",
+            "happy",
+            "umbrella"
+          ],
+          "answer": 0,
+          "explain": "tired는 소리 덩어리가 한 개예요. happy는 두 개, umbrella는 세 개예요.",
+          "reviewTag": "나누기",
+          "relatedWords": [
+            "tired",
+            "happy",
+            "umbrella"
+          ]
+        },
+        {
           "type": "sort",
-          "q": "이번 주에 배운 단어를 품사에 따라 나누어 보세요.",
+          "q": "이번 주에 배운 단어를 역할에 따라 나누어 보세요.",
           "groups": [
-            "형용사",
+            "상태나 성질을 나타내는 말",
             "부사",
             "동사"
           ],
@@ -5157,8 +5367,8 @@
               "g": 2
             }
           ],
-          "explain": "friendly·important는 형용사, carefully는 부사, explore·discover는 동사예요.",
-          "reviewTag": "품사",
+          "explain": "friendly·important는 상태나 성질을 나타내는 말, carefully는 부사, explore·discover는 동사예요.",
+          "reviewTag": "역할",
           "relatedWords": [
             "friendly",
             "important",
@@ -5178,7 +5388,7 @@
           ],
           "answer": 0,
           "explain": "새 단어를 찾아낸다는 뜻이니까 discover, '발견하다'가 알맞아요.",
-          "reviewTag": "문맥",
+          "reviewTag": "단어",
           "relatedWords": [
             "discover",
             "explore",
@@ -5196,7 +5406,7 @@
           ],
           "answer": 0,
           "explain": "학교를 둘러보며 탐험한다는 뜻이니까 explore가 알맞아요.",
-          "reviewTag": "단어 뜻",
+          "reviewTag": "단어",
           "relatedWords": [
             "explore",
             "discover",
@@ -5213,8 +5423,8 @@
             "student"
           ],
           "answer": 0,
-          "explain": "선생님을 설명하는 형용사 friendly가 알맞아요. carefully는 부사, student는 명사예요.",
-          "reviewTag": "형용사",
+          "explain": "선생님을 설명하는 상태나 성질을 나타내는 말 friendly가 알맞아요. carefully는 부사, student는 명사예요.",
+          "reviewTag": "역할",
           "relatedWords": [
             "friendly",
             "carefully",
@@ -5233,7 +5443,7 @@
           ],
           "kr": "우리는 조심스럽게 책을 읽어요.",
           "explain": "주어 We + 부사 carefully + 동사 read + 목적어 a book 순서예요.",
-          "reviewTag": "문장 구조",
+          "reviewTag": "역할",
           "relatedWords": [
             "carefully"
           ]
@@ -5241,7 +5451,6 @@
         {
           "type": "reviewPrev",
           "q": "9강 복습: 문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요.",
-          "fromLesson": 9,
           "sentence": "I am ___. I drink water.",
           "options": [
             "thirsty",
@@ -5249,6 +5458,7 @@
             "happy"
           ],
           "answer": 0,
+          "fromLesson": 9,
           "explain": "물을 마시는 상황이니까 목이 마른, thirsty가 알맞아요.",
           "reviewTag": "문맥",
           "relatedWords": [
@@ -5285,14 +5495,15 @@
           ],
           "answer": 0,
           "explain": "different는 '다른'이라는 뜻이에요. 두 책이 서로 다르다는 문장이에요.",
-          "reviewTag": "단어 뜻",
+          "reviewTag": "단어",
           "relatedWords": [
-            "different"
+            "different",
+            "important"
           ]
         },
         {
           "type": "mc",
-          "q": "carefully의 품사는 무엇일까요?",
+          "q": "carefully는 문장에서 어떤 역할일까요?",
           "sentence": "We carefully read a book.",
           "options": [
             "명사",
@@ -5301,7 +5512,7 @@
           ],
           "answer": 2,
           "explain": "carefully는 읽는 방법을 설명하는 부사예요.",
-          "reviewTag": "부사",
+          "reviewTag": "역할",
           "relatedWords": [
             "carefully"
           ]
@@ -5316,8 +5527,8 @@
             "friendly"
           ],
           "answer": 0,
-          "explain": "책의 상태를 설명하는 형용사 important가 알맞아요.",
-          "reviewTag": "형용사",
+          "explain": "책이 어떤지 설명하는 상태나 성질을 나타내는 말 important가 알맞아요. carefully는 부사, friendly도 상태나 성질을 나타내는 말이에요.",
+          "reviewTag": "역할",
           "relatedWords": [
             "important",
             "carefully",
@@ -5327,7 +5538,6 @@
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "그 학생은 책을 읽어요.",
           "tokens": [
             "The",
             "student",
@@ -5335,8 +5545,9 @@
             "a",
             "book."
           ],
-          "explain": "주어 The student + 동사 reads + 목적어 a book 순서로 만들어요.",
-          "reviewTag": "문장 구조",
+          "kr": "그 학생은 책을 읽어요.",
+          "explain": "주어 The student + 동사 reads + 목적어 a book 순서예요.",
+          "reviewTag": "역할",
           "relatedWords": [
             "student"
           ]
@@ -5344,18 +5555,18 @@
       ],
       "summary": [
         "긴 단어는 소리 덩어리로 나누어 읽어요. (ba·na·na)",
-        "접두사와 접미사, 품사, 문맥은 모르는 단어의 뜻을 찾는 네 가지 기술이에요.",
+        "접두사·접미사, 단어의 역할, 문맥은 모르는 단어 뜻을 찾는 네 가지 기술이에요.",
         "모르는 단어가 나오면 소리 → 조각 → 역할 → 문맥 순서로 살펴봐요."
       ],
       "weekMission": [
         "긴 단어를 소리 덩어리로 나누어 읽을 수 있어요.",
         "접두사와 접미사로 단어의 뜻을 추측할 수 있어요.",
-        "명사·동사·형용사·부사를 구별할 수 있어요.",
+        "명사·동사·상태나 성질을 나타내는 말·부사를 구별할 수 있어요.",
         "문맥에서 모르는 단어의 뜻을 찾을 수 있어요.",
         "배운 단어로 짧은 문장을 읽을 수 있어요."
       ],
-      "nextTeaser": "다음 주 예고: 형용사와 꾸밈말을 붙여 영어 문장을 더 풍성하게 만들어 봐요!",
-      "audioScript": "축하해요. 여러분은 지금까지 네 가지 단어 탐험 기술을 배웠어요. 첫째, 긴 단어를 작은 소리 덩어리로 나누어 읽기예요. 둘째, 접두사와 접미사로 단어의 뜻을 추측하기예요. 셋째, 명사와 동사, 형용사, 부사의 역할을 구별하기예요. 넷째, 문장 속 힌트를 이용해 모르는 단어의 뜻을 찾기예요. 오늘은 이 네 가지 기술을 모두 사용해 볼 거예요. I am a friendly student. 에서 friendly는 student를 설명하는 형용사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 이번 주에 가장 중요한 것은 단어를 외우는 방법을 익혔다는 거예요. 모르는 단어가 나오면 읽을 수 있는 부분부터 읽고, 단어 앞뒤 조각을 살펴보고, 문장에서 역할을 확인하고, 주변 문장에서 힌트를 찾아보세요. 오늘의 미션을 성공하면 2주차 단어 탐험가 배지를 받을 수 있어요. 오늘은 여기까지예요. 수고했어요.",
+      "nextTeaser": "다음 주 예고: 3주차 문장 만들기 — 대명사와 동사로 영어 문장을 더 풍성하게 만들어 봐요!",
+      "audioScript": "안녕하세요. 2주차 마지막 시간이에요. 지금까지 배운 네 가지 단어 탐험 기술을 모두 모아 볼게요. 첫째, 단어 나누기예요. 긴 단어를 소리 덩어리로 읽어요. ba·na·na, com·pu·ter처럼요. 둘째, 접두사와 접미사예요. 단어 앞뒤 조각으로 뜻을 추측해요. un + happy, teach + er처럼요. 셋째, 단어의 역할이에요. 명사, 동사, 상태나 성질을 나타내는 말, 부사로 나누고, 넷째, 문맥으로 뜻을 찾아요. The friendly teacher helps the student. 는 친절한 선생님이 학생을 도와줘요라는 뜻이에요. 여기서 friendly는 teacher가 어떤지 설명하는 상태나 성질을 나타내는 말이고, helps는 행동을 나타내는 동사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 모르는 단어가 나오면 소리, 조각, 역할, 문맥 순서로 살펴보면 처음 보는 단어도 뜻을 짐작할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -5409,8 +5620,8 @@
                 "note": "조각으로 뜻 추측"
               },
               {
-                "a": "품사",
-                "b": "명사·동사·형용사·부사",
+                "a": "단어의 역할",
+                "b": "명사·동사·부사·상태나 성질을 나타내는 말",
                 "note": "문장 속 역할"
               },
               {
@@ -5435,7 +5646,7 @@
           "en": "umbrella",
           "ipa": "[ʌmˈbrelə]",
           "kr": "우산",
-          "emoji": "☂️",
+          "img": "assets/img/umbrella.jpg",
           "ex": "I open my umbrella.",
           "exKr": "나는 우산을 펴요.",
           "isReview": true,
@@ -5445,7 +5656,7 @@
           "en": "tired",
           "ipa": "[ˈtaɪərd]",
           "kr": "피곤한",
-          "emoji": "😪",
+          "img": "assets/img/clay-tired.jpg",
           "ex": "I am tired.",
           "exKr": "나는 피곤해요.",
           "isReview": true,
@@ -5455,9 +5666,9 @@
           "en": "student",
           "ipa": "[ˈstjuːdnt]",
           "kr": "학생",
-          "emoji": "🧑‍🎓",
-          "ex": "The student is happy.",
-          "exKr": "그 학생은 행복해요.",
+          "img": "assets/img/clay-student.jpg",
+          "ex": "The student reads books.",
+          "exKr": "그 학생은 책을 읽어요.",
           "isReview": true,
           "fromLesson": 2
         },
@@ -5465,7 +5676,7 @@
           "en": "happy",
           "ipa": "[ˈhæpi]",
           "kr": "행복한",
-          "emoji": "😊",
+          "img": "assets/img/clay-happy.jpg",
           "ex": "I am happy.",
           "exKr": "나는 행복해요.",
           "isReview": true,
@@ -5475,7 +5686,7 @@
           "en": "beautiful",
           "ipa": "[ˈbjuːtɪfl]",
           "kr": "아름다운",
-          "emoji": "🌷",
+          "img": "assets/img/clay-w2-beautiful.jpg",
           "ex": "The flower is beautiful.",
           "exKr": "그 꽃은 아름다워요.",
           "isReview": true,
