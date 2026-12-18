@@ -35,8 +35,8 @@
         "audioSrc": "audio/1-1.mp3",
         "miniChecks": [
           {
-            "afterLine": 3,
-            "title": "중간 확인 · 주어와 동사",
+            "afterLine": 4,
+            "title": "중간 확인 · 개념 ① 주어와 목적어",
             "questions": [
               {
                 "id": "mc1",
@@ -55,17 +55,56 @@
               },
               {
                 "id": "mc2",
-                "prompt": "She smiles.에서 동사는 무엇일까요?",
+                "prompt": "Tom eats an apple.에서 목적어는 무엇일까요?",
                 "options": [
-                  "She",
-                  "smiles",
-                  "happy"
+                  "Tom",
+                  "eats",
+                  "an apple"
+                ],
+                "answer": 2,
+                "explain": "'무엇을 먹어요?'에 답하는 an apple이 목적어예요. eats는 동사예요.",
+                "reviewTag": "목적어 찾기",
+                "relatedWords": [
+                  "eat",
+                  "apple"
+                ]
+              }
+            ]
+          },
+          {
+            "afterLine": 5,
+            "title": "중간 확인 · 개념 ② 동사와 목적어",
+            "questions": [
+              {
+                "id": "mc3",
+                "prompt": "Tom reads a book.에서 동사는 무엇일까요?",
+                "options": [
+                  "Tom",
+                  "reads",
+                  "a book"
                 ],
                 "answer": 1,
-                "explain": "'미소 짓다'라는 행동을 나타내는 smiles가 동사예요. She는 주어예요.",
+                "explain": "'무엇을 해'를 나타내는 reads가 동사예요. Tom은 주어, a book은 목적어예요.",
                 "reviewTag": "동사 찾기",
                 "relatedWords": [
-                  "run"
+                  "read",
+                  "book"
+                ]
+              },
+              {
+                "id": "mc4",
+                "prompt": "They like apples.에서 목적어는 무엇일까요?",
+                "options": [
+                  "They",
+                  "like",
+                  "apples"
+                ],
+                "answer": 2,
+                "explain": "동사 like 뒤에서 '무엇을?'에 답하는 apples가 목적어예요.",
+                "reviewTag": "목적어 찾기",
+                "relatedWords": [
+                  "like",
+                  "apple"
                 ]
               }
             ]
@@ -73,6 +112,24 @@
         ]
       },
       "examples": [
+        {
+          "en": "I eat an apple.",
+          "kr": "나는 사과를 먹어요.",
+          "blocks": [
+            {
+              "text": "I",
+              "role": "subject"
+            },
+            {
+              "text": "eat",
+              "role": "verb"
+            },
+            {
+              "text": "an apple.",
+              "role": "object"
+            }
+          ]
+        },
         {
           "en": "I run.",
           "kr": "나는 달려요.",
@@ -83,20 +140,6 @@
             },
             {
               "text": "run.",
-              "role": "verb"
-            }
-          ]
-        },
-        {
-          "en": "She smiles.",
-          "kr": "그녀는 미소 지어요.",
-          "blocks": [
-            {
-              "text": "She",
-              "role": "subject"
-            },
-            {
-              "text": "smiles.",
               "role": "verb"
             }
           ]
@@ -120,19 +163,19 @@
           ]
         },
         {
-          "en": "We read books.",
-          "kr": "우리는 책을 읽어요.",
+          "en": "Tom reads a book.",
+          "kr": "톰은 책을 읽어요.",
           "blocks": [
             {
-              "text": "We",
+              "text": "Tom",
               "role": "subject"
             },
             {
-              "text": "read",
+              "text": "reads",
               "role": "verb"
             },
             {
-              "text": "books.",
+              "text": "a book.",
               "role": "object"
             }
           ]
@@ -161,16 +204,16 @@
           "ipa": "[laɪk]",
           "kr": "좋아하다",
           "img": "assets/img/heart.jpg",
-          "ex": "I like pizza.",
-          "exKr": "나는 피자를 좋아해요."
+          "ex": "I like apples.",
+          "exKr": "나는 사과를 좋아해요."
         },
         {
           "en": "read",
           "ipa": "[riːd]",
           "kr": "읽다",
           "img": "assets/img/books.jpg",
-          "ex": "We read books.",
-          "exKr": "우리는 책을 읽어요."
+          "ex": "She reads books.",
+          "exKr": "그녀는 책을 읽어요."
         },
         {
           "en": "apple",
@@ -185,73 +228,60 @@
           "ipa": "[bʊk]",
           "kr": "책",
           "img": "assets/img/books.jpg",
-          "ex": "I read a book.",
-          "exKr": "나는 책을 읽어요."
+          "ex": "I read this book.",
+          "exKr": "나는 이 책을 읽어요."
         }
       ],
       "practiceLabel": "연습 문제",
       "practice": [
         {
           "type": "choice",
-          "q": "다음 문장에서 동사는 무엇일까요?",
-          "sentence": "Mina runs fast.",
+          "q": "다음 중 목적어가 없는 문장은 무엇일까요?",
+          "sentence": "I run. · I eat an apple. · Mina reads a book.",
           "options": [
-            "Mina",
-            "runs",
-            "fast"
+            "I run.",
+            "I eat an apple.",
+            "Mina reads a book."
           ],
-          "answer": 1,
-          "explain": "'runs'는 '달리다'라는 뜻의 동사예요. 'Mina'는 주어예요.",
-          "reviewTag": "동사 찾기",
+          "answer": 0,
+          "explain": "I run.은 '나는 달려요'로 동사 뒤에 남는 말이 없이 목적어가 없어요. I eat an apple.의 an apple과 Mina reads a book.의 a book은 목적어예요.",
+          "reviewTag": "목적어 찾기",
           "relatedWords": [
-            "run"
+            "run",
+            "eat",
+            "apple",
+            "read",
+            "book"
           ]
         },
         {
-          "type": "choice",
-          "q": "다음 문장에서 주어는 무엇일까요?",
-          "sentence": "My sister likes apples.",
+          "type": "blank",
+          "q": "빈칸에 알맞은 말은 무엇일까요?",
+          "sentence": "We ___ apples.",
           "options": [
-            "My sister",
-            "likes",
-            "apples"
+            "eat",
+            "book",
+            "apple"
           ],
           "answer": 0,
-          "explain": "'My sister(내 여동생)'가 '누가 하는지'를 알려주는 주어예요.",
-          "reviewTag": "주어 찾기",
+          "explain": "'먹다'라는 동사 eat이 들어가요. We eat apples. = 우리는 사과를 먹어요.",
+          "reviewTag": "동사 찾기",
           "relatedWords": [
-            "like"
+            "eat",
+            "apple"
           ]
         },
         {
           "type": "order",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
           "tokens": [
-            "I",
-            "read",
-            "a",
-            "book."
+            "Mina",
+            "likes",
+            "apples."
           ],
-          "kr": "나는 책을 읽어요.",
-          "explain": "주어 I + 동사 read + 목적어 a book 순서예요.",
+          "kr": "미나는 사과를 좋아해요.",
+          "explain": "누가(Mina) → 무엇을 해(likes) → 무엇을(apples) 순서예요. 주어 Mina가 한 명이라 동사 뒤에 -s가 붙은 likes를 써요.",
           "reviewTag": "문장 구조",
-          "relatedWords": [
-            "read",
-            "book"
-          ]
-        },
-        {
-          "type": "choice",
-          "q": "다음 문장에서 목적어는 무엇일까요?",
-          "sentence": "They like apples.",
-          "options": [
-            "They",
-            "like",
-            "apples"
-          ],
-          "answer": 2,
-          "explain": "'무엇을 좋아해요?'라는 질문에 답하는 'apples'가 목적어예요.",
-          "reviewTag": "목적어 찾기",
           "relatedWords": [
             "like",
             "apple"
@@ -261,7 +291,7 @@
       "quiz": [
         {
           "type": "mc",
-          "q": "영어 문장에서 행동이나 상태를 나타내는 것은 무엇일까요?",
+          "q": "영어 문장에서 ‘무엇을 해’를 나타내는 것은 무엇일까요?",
           "sentence": "주어 · 동사 · 목적어",
           "options": [
             "주어",
@@ -269,7 +299,7 @@
             "목적어"
           ],
           "answer": 1,
-          "explain": "동사는 주어가 무엇을 하는지 알려주는 말이에요.",
+          "explain": "동사는 ‘무엇을 해’를 나타내는 말이에요. 주어는 '누가', 목적어는 '무엇을'이에요.",
           "reviewTag": "동사 찾기",
           "relatedWords": [
             "eat",
@@ -278,49 +308,50 @@
         },
         {
           "type": "mc",
-          "q": "Tom likes pizza.에서 주어는 무엇일까요?",
-          "sentence": "Tom likes pizza.",
+          "q": "Tom likes apples. 에서 주어는 무엇일까요?",
+          "sentence": "Tom likes apples.",
           "options": [
             "Tom",
             "likes",
-            "pizza"
+            "apples"
           ],
           "answer": 0,
-          "explain": "누가 피자를 좋아하는지 알려주는 'Tom'이 주어예요.",
+          "explain": "누가 사과를 좋아하는지 알려주는 Tom이 주어예요. likes는 동사, apples는 목적어예요.",
           "reviewTag": "주어 찾기",
           "relatedWords": [
-            "like"
+            "like",
+            "apple"
           ]
         },
         {
           "type": "mc",
           "q": "다음 문장의 동사는 무엇일까요?",
-          "sentence": "She reads a book.",
+          "sentence": "Mina eats an apple.",
           "options": [
-            "She",
-            "reads",
-            "book"
+            "Mina",
+            "eats",
+            "an apple"
           ],
           "answer": 1,
-          "explain": "'reads'는 읽는다는 행동을 나타내는 동사예요.",
+          "explain": "'먹는다'는 행동을 나타내는 eats가 동사예요. Mina는 주어, an apple은 목적어예요.",
           "reviewTag": "동사 찾기",
           "relatedWords": [
-            "read",
-            "book"
+            "eat",
+            "apple"
           ]
         },
         {
-          "type": "blank",
-          "q": "빈칸에 알맞은 말은 무엇일까요?",
-          "sentence": "We ___ books.",
+          "type": "mc",
+          "q": "다음 문장의 목적어는 무엇일까요?",
+          "sentence": "I read a book.",
           "options": [
-            "books",
+            "I",
             "read",
-            "apple"
+            "a book"
           ],
-          "answer": 1,
-          "explain": "빈칸에는 '읽다'라는 뜻의 동사 read가 들어가요. 'We read books.'는 '우리는 책을 읽어요'라는 뜻이에요.",
-          "reviewTag": "동사 찾기",
+          "answer": 2,
+          "explain": "행동 read가 향하는 대상인 a book이 목적어예요. I는 주어, read는 동사예요.",
+          "reviewTag": "목적어 찾기",
           "relatedWords": [
             "read",
             "book"
@@ -336,7 +367,7 @@
             "an",
             "apple."
           ],
-          "explain": "영어 문장은 주어(Tom) + 동사(eats) + 목적어(an apple) 순서로 만들어요.",
+          "explain": "주어 Tom + 동사 eats + 목적어 an apple 순서예요.",
           "reviewTag": "문장 구조",
           "relatedWords": [
             "eat",
@@ -406,8 +437,8 @@
         "instruction": "음성을 듣고 두 번 따라 말해요.",
         "sentences": [
           "I run.",
-          "I eat an apple.",
-          "We read books."
+          "Tom eats an apple.",
+          "They read books."
         ]
       },
       "reviewWords": []
