@@ -1724,14 +1724,14 @@
         {
           "type": "blank",
           "q": "빈칸에 알맞은 말을 골라 넣어요. (요리하다)",
-          "sentence": "My mom ___ dinner.",
+          "sentence": "My friends ___ dinner at six.",
           "options": [
-            "cooks",
             "cook",
+            "cooks",
             "cooking"
           ],
           "answer": 0,
-          "explain": "'요리하다'는 cook이에요. 주어가 한 명이라 cooks를 써요. My mom cooks dinner.",
+          "explain": "'요리하다'는 cook이에요. 여러 명이 주어라서 원래 모양 cook을 써요. My friends cook dinner at six.",
           "reviewTag": "단어",
           "relatedWords": [
             "cook"
@@ -1776,12 +1776,12 @@
           "q": "현재형 문장으로 알맞은 것은 무엇일까요?",
           "sentence": "매일 밤 하는 일",
           "options": [
-            "My sister watch TV.",
-            "My sister watches TV at night.",
-            "My sister is watch TV."
+            "My friends watch TV.",
+            "My friends watch TV at night.",
+            "My friends is watch TV."
           ],
           "answer": 1,
-          "explain": "한 사람이 주어라서 watches를 쓰고, be동사 is는 함께 쓰지 않아요.",
+          "explain": "여러 명이 주어라서 원래 모양 watch를 쓰고, be동사 is는 함께 쓰지 않아요. at night은 '밤에'라는 뜻이에요.",
           "reviewTag": "현재형",
           "relatedWords": [
             "watch"
@@ -1792,13 +1792,13 @@
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
           "tokens": [
             "My",
-            "brother",
-            "sleeps",
+            "friends",
+            "sleep",
             "at",
             "ten."
           ],
-          "kr": "내 동생은 열 시에 자요.",
-          "explain": "주어 My brother + 동사 sleeps + 나머지 말 at ten 순서예요.",
+          "kr": "내 친구들은 열 시에 자요.",
+          "explain": "주어 My friends + 동사 sleep + 나머지 말 at ten 순서예요.",
           "reviewTag": "순서",
           "relatedWords": [
             "sleep"
