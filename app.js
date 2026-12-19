@@ -1087,9 +1087,20 @@
   function markStoryFinished(lec) {
     lec = lec || state.lec;
     if (!lec) return;
+    if (store.get(P + 'audio_done_' + lec.lesson.id, '') !== '1') store.set(P + 'audio_done_' + lec.lesson.id, '1');
     if (lec.storyFinished) return;
     lec.storyFinished = true;
     if (state.route === 'lecture' && lec.step === 0) refreshDock();
+  }
+  // 오늘의 단어에 한 번이라도 들어온 강은 다음에 이야기로 돌아와도 재청취 없이 다음 단계로 간다
+  function markWordsEntered(lec) {
+    lec = lec || state.lec;
+    if (!lec) return;
+    if (!lec.wordsEntered) {
+      lec.wordsEntered = true;
+      if (store.get(P + 'visited_words_' + lec.lesson.id, '') !== '1') store.set(P + 'visited_words_' + lec.lesson.id, '1');
+    }
+    if (!lec.storyFinished) lec.storyFinished = true;
   }
   function refreshDock() {
     var lec = state.lec; if (!lec) return;
@@ -1364,21 +1375,23 @@
     if (!isUnlocked(lesson)) { toast('이전 강의를 완료하면 열려요.'); return; }
     closeSheet();
     stopAudio();
+    var seenWords = store.get(P + 'visited_words_' + id, '') === '1';
+    var doneAudio = store.get(P + 'audio_done_' + id, '') === '1';
     state.lec = {
       lesson: lesson,
       step: 0,
       wordIdx: 0,
       wordAnim: '',
-      placed: [],
-      pracState: 'idle',
-      pracChosen: null,
-      bankOrder: null,
+      pracAns: null,
+      bankOrderAll: null,
+      pracResults: [],
+      pracScore: 0,
+      pracGraded: false,
       wordTestList: null,
-      wordTestIdx: 0,
-      wordTestChosen: null,
-      wordTestLocked: false,
+      wordTestAns: null,
       wordTestResults: [],
       wordTestScore: 0,
+      wordTestGraded: false,
       quizIdx: 0,
       quizChosen: null,
       quizLocked: false,
@@ -1391,13 +1404,12 @@
       quizRetry: false,
       quizCorrect: 0,
       miniChosen: {},
-      sortIdx: 0,
-      sortAssign: [],
       speakCounts: loadSpeakCounts(id),
       audioPos: 0,
       audioRate: 1,
       audioPlaying: false,
-      storyFinished: isDone(id),
+      wordsEntered: seenWords || isDone(id),
+      storyFinished: isDone(id) || seenWords || doneAudio,
       prevDone: isDone(id)
     };
     if (!replace) navStack.push({ route: state.route, weekId: state.weekId, tab: state.tab });
@@ -1418,16 +1430,59 @@
     if (same && arr.length > 1) arr.reverse();
     return arr;
   }
-  function enterPractice(idx) {
-    var lec = state.lec;
-    lec.step = 3 + idx;
-    lec.placed = [];
-    lec.pracState = 'idle';
-    lec.pracChosen = null;
-    lec.sortIdx = 0;
-    lec.sortAssign = [];
-    var p = lec.lesson.practice[idx];
-    lec.bankOrder = p.tokens ? shuffleTokens(p.tokens, lec.lesson.no * 97 + idx * 13 + 5) : null;
+  function enterPractice() {
+    var lec = state.lec; if (!lec) return;
+    var l = lec.lesson;
+    var n = practiceCount(l);
+    if (!lec.pracAns || lec.pracAns.length !== n) {
+      lec.pracAns = [];
+      lec.bankOrderAll = [];
+      for (var i = 0; i < n; i++) {
+        var p = l.practice[i] || {};
+        var t = p.type || 'order';
+        if (t === 'order') {
+          lec.pracAns.push({ placed: [] });
+          lec.bankOrderAll.push(shuffleTokens(p.tokens || [], l.no * 97 + i * 13 + 5));
+        } else if (t === 'sort') {
+          lec.pracAns.push({ assign: (p.items || []).map(function () { return null; }) });
+          lec.bankOrderAll.push(null);
+        } else {
+          lec.pracAns.push({ chosen: null });
+          lec.bankOrderAll.push(null);
+        }
+      }
+      lec.pracResults = [];
+      lec.pracScore = 0;
+      lec.pracGraded = false;
+    }
+    lec.step = 3;
+  }
+  function pracAnswered(p, a) {
+    var t = (p && p.type) || 'order';
+    if (!a) return false;
+    if (t === 'order') return !!a.placed && a.placed.length === (p.tokens || []).length;
+    if (t === 'sort') {
+      var items = p.items || [];
+      if (!a.assign || a.assign.length !== items.length) return false;
+      for (var i = 0; i < items.length; i++) if (a.assign[i] === null || a.assign[i] === undefined) return false;
+      return true;
+    }
+    return a.chosen !== null && a.chosen !== undefined;
+  }
+  function pracCorrect(p, a) {
+    var t = (p && p.type) || 'order';
+    if (!pracAnswered(p, a)) return false;
+    if (t === 'order') {
+      if (a.placed.length !== (p.tokens || []).length) return false;
+      for (var i = 0; i < a.placed.length; i++) if (a.placed[i] !== i) return false;
+      return true;
+    }
+    if (t === 'sort') {
+      var items = p.items || [];
+      for (var j = 0; j < items.length; j++) if (items[j].g !== a.assign[j]) return false;
+      return true;
+    }
+    return a.chosen === p.answer;
   }
   // 말하기 따라하기 체크(강의별 localStorage)
   function speakKey(id) { return P + 'speak_' + id; }
@@ -1482,82 +1537,91 @@
   }
   function lectureNext() {
     var lec = state.lec; if (!lec) return;
-    var qs = quizStepIndex(lec.lesson);
-    if (lec.step === 0) { stopAudio(); lec.step = 1; }
-    else if (lec.step === 1) { enterWordTest(0); }
+    var l = lec.lesson;
+    var qs = quizStepIndex(l);
+    if (lec.step === 0) { stopAudio(); lec.step = 1; markWordsEntered(lec); }
+    else if (lec.step === 1) {
+      if (lec.wordIdx < deckWords(l).length - 1) return;
+      enterWordTest();
+    }
     else if (lec.step === 2) {
-      if (!lec.wordTestLocked) return;
-      enterPractice(0);
+      if (!lec.wordTestGraded) return;
+      enterPractice();
     }
     else if (lec.step >= 3 && lec.step < qs) {
-      if (lec.pracState !== 'good') return;
-      if (lec.step < qs - 1) enterPractice(lec.step - 2);
-      else enterQuiz(null, false);
+      if (!lec.pracGraded) return;
+      state.quizInfo = null;
+      enterQuiz(null, false);
     }
     render();
     var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
   }
-  function placeToken(bankIdx) {
-    var lec = state.lec; if (!lec || lec.pracState === 'good') return;
-    if (lec.placed.indexOf(bankIdx) !== -1) return;
-    lec.placed.push(bankIdx);
-    if (lec.pracState === 'bad') lec.pracState = 'idle';
-    render();
-  }
-  function removePlaced(pos) {
-    var lec = state.lec; if (!lec || lec.pracState === 'good') return;
-    lec.placed.splice(pos, 1);
-    if (lec.pracState === 'bad') lec.pracState = 'idle';
-    render();
-  }
-  function checkPractice() {
-    var lec = state.lec; if (!lec) return;
-    var pIdx = lec.step - 3;
-    var p = lec.lesson.practice[pIdx];
-    var tokens = p.tokens;
-    if (lec.placed.length < tokens.length) { toast('단어를 모두 눌러 문장을 완성해 보세요.'); return; }
-    var ok = lec.placed.every(function (v, i) { return v === i; });
-    lec.pracState = ok ? 'good' : 'bad';
-    recordPracticeResult(pIdx, ok, { chosenText: lec.placed.map(function (i) { return tokens[i]; }).join(' ') });
-    render();
-  }
-  function resetPractice() {
-    var lec = state.lec; if (!lec) return;
-    lec.placed = []; lec.pracState = 'idle'; lec.pracChosen = null;
-    lec.sortIdx = 0; lec.sortAssign = [];
-    render();
-  }
-  function answerPractice(optIdx) {
-    var lec = state.lec; if (!lec) return;
+  function pickPracticeOpt(qi, oi) {
+    var lec = state.lec; if (!lec || lec.pracGraded) return;
     if (lec.step < 3 || lec.step >= quizStepIndex(lec.lesson)) return;
-    if (lec.pracState === 'good' || lec.pracState === 'bad') return;
-    var pIdx = lec.step - 3;
-    var p = lec.lesson.practice[pIdx];
-    lec.pracChosen = optIdx;
-    var ok = optIdx === p.answer;
-    lec.pracState = ok ? 'good' : 'bad';
-    recordPracticeResult(pIdx, ok, { chosen: optIdx });
-    render();
+    var p = lec.lesson.practice[qi]; if (!p) return;
+    var a = lec.pracAns && lec.pracAns[qi]; if (!a) return;
+    a.chosen = oi;
+    rerenderKeepScroll();
   }
-  function answerSort(groupIdx) {
-    var lec = state.lec; if (!lec) return;
+  function placeToken(qi, bankIdx) {
+    var lec = state.lec; if (!lec || lec.pracGraded) return;
     if (lec.step < 3 || lec.step >= quizStepIndex(lec.lesson)) return;
-    if (lec.pracState === 'good' || lec.pracState === 'bad') return;
-    var pIdx = lec.step - 3;
-    var p = lec.lesson.practice[pIdx];
-    if (!p || p.type !== 'sort') return;
+    var p = lec.lesson.practice[qi]; if (!p) return;
+    var a = lec.pracAns && lec.pracAns[qi]; if (!a || !a.placed) return;
+    var tokens = p.tokens || [];
+    if (a.placed.indexOf(bankIdx) !== -1 || a.placed.length >= tokens.length) return;
+    a.placed.push(bankIdx);
+    rerenderKeepScroll();
+  }
+  function removePlaced(qi, pos) {
+    var lec = state.lec; if (!lec || lec.pracGraded) return;
+    var a = lec.pracAns && lec.pracAns[qi]; if (!a || !a.placed) return;
+    a.placed.splice(pos, 1);
+    rerenderKeepScroll();
+  }
+  function pickSort(qi, itemIdx, groupIdx) {
+    var lec = state.lec; if (!lec || lec.pracGraded) return;
+    if (lec.step < 3 || lec.step >= quizStepIndex(lec.lesson)) return;
+    var p = lec.lesson.practice[qi]; if (!p || (p.type || 'order') !== 'sort') return;
     var items = p.items || [];
-    if (lec.sortAssign.length >= items.length) return;
+    if (itemIdx < 0 || itemIdx >= items.length) return;
     if (groupIdx < 0 || groupIdx >= (p.groups || []).length) return;
-    lec.sortAssign.push(groupIdx);
-    lec.sortIdx = lec.sortAssign.length;
-    if (lec.sortIdx >= items.length) {
-      var assign = lec.sortAssign.slice();
-      var ok = items.every(function (it, i) { return it.g === assign[i]; });
-      lec.pracState = ok ? 'good' : 'bad';
-      recordPracticeResult(pIdx, ok, { sortAssign: assign });
+    var a = lec.pracAns && lec.pracAns[qi]; if (!a) return;
+    if (!a.assign || a.assign.length !== items.length) a.assign = items.map(function () { return null; });
+    a.assign[itemIdx] = groupIdx;
+    rerenderKeepScroll();
+  }
+  function gradePractice() {
+    var lec = state.lec; if (!lec || lec.pracGraded) return;
+    var l = lec.lesson; var n = practiceCount(l);
+    if (!lec.pracAns || lec.pracAns.length !== n) return;
+    for (var i = 0; i < n; i++) {
+      if (!pracAnswered(l.practice[i], lec.pracAns[i])) { toast('아직 다 고르지 않은 문제가 있어요.'); return; }
     }
+    var score = 0;
+    lec.pracResults = [];
+    for (i = 0; i < n; i++) {
+      var p = l.practice[i]; var a = lec.pracAns[i]; var t = p.type || 'order';
+      var ok = pracCorrect(p, a);
+      lec.pracResults[i] = ok;
+      if (ok) score++;
+      if (t === 'order') recordPracticeResult(i, ok, { chosenText: a.placed.map(function (k) { return p.tokens[k]; }).join(' ') });
+      else if (t === 'sort') recordPracticeResult(i, ok, { sortAssign: a.assign.slice() });
+      else recordPracticeResult(i, ok, { chosen: a.chosen });
+    }
+    lec.pracScore = score;
+    lec.pracGraded = true;
     render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+  }
+  function retryPractice() {
+    var lec = state.lec; if (!lec) return;
+    lec.pracAns = null; lec.bankOrderAll = null;
+    lec.pracResults = []; lec.pracScore = 0; lec.pracGraded = false;
+    enterPractice();
+    render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
   }
 
   /* ---------------- word test (단어시험) ---------------- */
@@ -1580,33 +1644,53 @@
     });
     return out;
   }
-  function enterWordTest(idx) {
+  function enterWordTest() {
     var lec = state.lec; if (!lec) return;
+    markWordsEntered(lec);
     if (!lec.wordTestList) lec.wordTestList = buildWordTest(lec.lesson);
-    lec.step = 2;
-    lec.wordTestIdx = idx || 0;
-    lec.wordTestChosen = null;
-    lec.wordTestLocked = false;
-  }
-  function answerWordTest(optIdx) {
-    var lec = state.lec; if (!lec || lec.step !== 2 || lec.wordTestLocked) return;
-    var q = lec.wordTestList[lec.wordTestIdx];
-    var correct = optIdx === q.answer;
-    lec.wordTestChosen = optIdx;
-    lec.wordTestLocked = true;
-    lec.wordTestResults[lec.wordTestIdx] = correct;
-    if (correct) lec.wordTestScore++;
-    render();
-  }
-  function wordTestNext() {
-    var lec = state.lec; if (!lec || lec.step !== 2 || !lec.wordTestLocked) return;
-    if (lec.wordTestIdx < lec.wordTestList.length - 1) {
-      lec.wordTestIdx++;
-      lec.wordTestChosen = null;
-      lec.wordTestLocked = false;
-      render();
-      var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+    if (!lec.wordTestAns || lec.wordTestAns.length !== lec.wordTestList.length) {
+      lec.wordTestAns = lec.wordTestList.map(function () { return null; });
+      lec.wordTestResults = [];
+      lec.wordTestScore = 0;
+      lec.wordTestGraded = false;
     }
+    lec.step = 2;
+  }
+  function pickWordTest(qi, oi) {
+    var lec = state.lec; if (!lec || lec.step !== 2 || lec.wordTestGraded) return;
+    if (!lec.wordTestList || !lec.wordTestList[qi]) return;
+    lec.wordTestAns[qi] = oi;
+    rerenderKeepScroll();
+  }
+  function gradeWordTest() {
+    var lec = state.lec; if (!lec || lec.wordTestGraded) return;
+    var l = lec.lesson; var list = lec.wordTestList || []; var n = list.length;
+    if (!lec.wordTestAns || lec.wordTestAns.length !== n) return;
+    for (var i = 0; i < n; i++) if (lec.wordTestAns[i] === null || lec.wordTestAns[i] === undefined) { toast('아직 답을 고르지 않은 문제가 있어요.'); return; }
+    var score = 0;
+    lec.wordTestResults = [];
+    for (i = 0; i < n; i++) {
+      var q = list[i]; var chosen = lec.wordTestAns[i]; var ok = chosen === q.answer;
+      lec.wordTestResults[i] = ok;
+      if (ok) score++;
+      var key = wrongKey(l.id, 'wt' + i);
+      if (ok) { store.del(key); }
+      else {
+        store.set(key, JSON.stringify({ lessonId: l.id, qIndex: 'wt' + i, source: 'wordTest', tag: '단어', reviewTag: '단어', topic: l.quizTag, relatedWords: [q.en], q: "'" + q.en + "'의 뜻은 무엇일까요?", sentence: '', type: 'choice', options: q.options, answer: q.answer, chosen: chosen, explain: "'" + q.en + "'의 뜻은 '" + q.kr + "'예요.", at: Date.now() }));
+      }
+    }
+    lec.wordTestScore = score;
+    lec.wordTestGraded = true;
+    render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
+  }
+  function retryWordTest() {
+    var lec = state.lec; if (!lec) return;
+    lec.wordTestAns = lec.wordTestList ? lec.wordTestList.map(function () { return null; }) : null;
+    lec.wordTestResults = []; lec.wordTestScore = 0; lec.wordTestGraded = false;
+    lec.step = 2;
+    render();
+    var sc = document.getElementById('screen'); if (sc) sc.scrollTop = 0;
   }
 
   /* ---------------- quiz ---------------- */
@@ -1758,7 +1842,6 @@
       '<div class="login-bottom">' +
       '<button class="btn pill student" data-act="login-student">' + I.user + '<span>학생 로그인</span><span class="arrow">→</span></button>' +
       '<button class="btn pill guardian" data-act="login-guardian">' + I.users + '<span>보호자 로그인</span></button>' +
-      '<button class="link-btn" data-act="open-signup">계정이 없나요?</button>' +
       '<button class="link-btn sync-link" data-act="sync-open">' + I.cloud + ' 가족 진도 연동' + (syncState.key ? ' · ' + esc(syncState.key) : '') + '</button>' +
       '</div>' +
       '</div>';
@@ -1893,12 +1976,14 @@
   }
 
   function stepsBarHTML(step, nPractice) {
+    var qs = 3 + (nPractice || 3);
+    var cur = step >= qs ? 4 : (step >= 3 ? 3 : step);
+    var total = 5;
     var h = '<div class="steps-bar">';
-    var total = 3 + (nPractice || 3) + 1;
     for (var i = 0; i < total; i++) {
       var cls = i < 2 ? 'wide' : '';
-      if (i < step) cls += ' done';
-      else if (i === step) cls += ' cur';
+      if (i < cur) cls += ' done';
+      else if (i === cur) cls += ' cur';
       h += '<span class="' + cls + '"></span>';
     }
     return h + '</div>';
@@ -2001,6 +2086,7 @@
     var sub = nRev ? ('새 단어 ' + nNew + '개 + 복습 단어 ' + nRev + '개 = ' + deck.length + '개를 익혀요.') : ('오늘 배울 주요 단어 ' + nNew + '개를 익혀요.');
     return '<h3 class="h-step">2. 오늘의 단어</h3>' +
       '<p class="h-sub">' + sub + '</p>' +
+      '<div class="words-back-row"><button class="btn outline small story-back-btn" data-act="story-back">← 오늘의 이야기로 돌아가기</button></div>' +
       '<div class="flash-wrap">' +
       '<button class="flash-nav prev" data-act="word-prev" aria-label="이전 단어"' + (idx === 0 ? ' disabled' : '') + '>' + I.chevL + '</button>' +
       '<div class="flashcard ' + (lec.wordAnim === 'l' ? 'slide-l' : lec.wordAnim === 'r' ? 'slide-r' : '') + (w.isReview ? ' is-review' : '') + '">' +
@@ -2020,122 +2106,165 @@
       '<div class="kr">' + esc(w.exKr) + '</div></div>';
   }
 
+  function batchResultHeroHTML(title, score, total, desc) {
+    var pct = total ? Math.round(score / total * 100) : 0;
+    var allOk = total > 0 && score === total;
+    var cls = allOk ? ' good' : (pct < 60 ? ' low' : '');
+    return '<div class="result-hero batch-hero">' +
+      '<div class="score-ring' + cls + '"><span class="pct">' + pct + '%</span><span class="raw">' + score + ' / ' + total + '</span></div>' +
+      '<h1 class="result-title">' + esc(title) + '</h1>' +
+      '<p class="result-desc">' + desc + '</p>' +
+      '<div class="batch-stat-row"><span class="bs ok">✓ 정답 ' + score + '</span><span class="bs no">✗ 오답 ' + (total - score) + '</span></div>' +
+      '</div>';
+  }
+
   function wordTestStepHTML(l, lec) {
     if (!lec.wordTestList) lec.wordTestList = buildWordTest(l);
-    var qi = lec.wordTestIdx;
-    var q = lec.wordTestList[qi];
-    var total = lec.wordTestList.length;
-    var locked = lec.wordTestLocked;
-    var chosen = lec.wordTestChosen;
-    var correct = locked && chosen === q.answer;
+    if (!lec.wordTestAns || lec.wordTestAns.length !== lec.wordTestList.length) {
+      lec.wordTestAns = lec.wordTestList.map(function () { return null; });
+      lec.wordTestResults = []; lec.wordTestScore = 0; lec.wordTestGraded = false;
+    }
+    var list = lec.wordTestList, total = list.length;
     var letters = optLetters();
-    var h = '<h3 class="h-step">2. 오늘의 단어</h3>' +
-      '<div class="tag-chip">단어시험 &nbsp;|&nbsp; ' + (qi + 1) + ' / ' + total + '</div>' +
-      (q.isReview ? '<div class="prev-badge">🔁 ' + (q.fromLesson ? q.fromLesson + '강' : '이전 강') + ' 복습 단어</div>' : '') +
-      '<div class="quiz-progress-dots">' + lec.wordTestList.map(function (_, i) {
-        var r = lec.wordTestResults[i];
-        var cls = r === undefined ? (i === qi ? 'on' : '') : (r ? 'on' : 'miss');
-        return '<i class="' + cls + '"></i>';
-      }).join('') + '</div>' +
-      '<p class="prompt">영어 단어의 뜻은 무엇일까요?</p>' +
-      '<div class="sentence-box wordtest-word"><div class="wt-row"><span class="wt-en">' + esc(q.en) + '</span>' +
-      '<button class="speaker-btn" data-act="wt-speak" aria-label="발음 듣기">' + I.speaker + '</button></div>' +
-      (q.ipa ? '<div class="wt-ipa">' + esc(q.ipa) + '</div>' : '') + '</div>' +
-      '<div class="quiz-options">';
-    q.options.forEach(function (opt, i) {
-      var cls = 'opt';
-      if (locked) {
-        if (i === q.answer) cls += ' correct';
-        else if (i === chosen) cls += ' wrong';
-      }
-      h += '<button class="' + cls + '" data-act="wt-opt" data-i="' + i + '"' + (locked ? ' disabled' : '') + '>' +
-        '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
+    var ans = lec.wordTestAns;
+    var graded = !!lec.wordTestGraded;
+    var res = lec.wordTestResults || [];
+    var h;
+
+    if (graded) {
+      h = '<h3 class="h-step">2. 오늘의 단어</h3>' +
+        '<div class="tag-chip">단어시험 채점 결과 &nbsp;|&nbsp; ' + total + '문제</div>' +
+        batchResultHeroHTML('단어시험 결과', lec.wordTestScore, total, "틀린 단어는 오답 노트와 단어 카드에서 한 번 더 확인해 봐요.");
+      h += '<div class="batch-list" id="wordTestResultList">';
+      list.forEach(function (q, qi) {
+        var ok = !!res[qi];
+        var chosen = ans[qi];
+        h += '<div class="q-card ' + (ok ? 'is-correct' : 'is-wrong') + '" data-q="' + qi + '" id="wtQ' + qi + '">' +
+          '<div class="q-card-head"><span class="q-no">Q' + (qi + 1) + '</span>' +
+          (q.isReview ? '<span class="q-badge review">🔁 ' + (q.fromLesson ? q.fromLesson + '강' : '이전 강') + ' 복습</span>' : '') +
+          '<span class="q-tag">단어</span>' +
+          '<span class="q-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ 정답' : '✗ 오답') + '</span></div>' +
+          '<div class="wt-word-line"><span class="wt-en">' + esc(q.en) + '</span>' +
+          '<button class="speaker-btn small" data-act="wt-speak" data-q="' + qi + '" aria-label="발음 듣기">' + I.speaker + '</button>' +
+          (q.ipa ? '<span class="wt-ipa">' + esc(q.ipa) + '</span>' : '') + '</div>' +
+          '<div class="quiz-options">';
+        q.options.forEach(function (opt, oi) {
+          var cls = 'opt';
+          if (oi === q.answer) cls += ' correct';
+          else if (oi === chosen) cls += ' wrong';
+          h += '<button class="' + cls + '" disabled><span class="letter">' + letters[oi] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
+        });
+        h += '</div>' +
+          '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><span class="fb-icon">' + (ok ? I.check : I.x) + '</span><div>' +
+          '<div class="fb-t">' + (ok ? '정답이에요!' : '아쉬워요!') + '</div>' +
+          '<div class="fb-d">' + (ok
+            ? "'" + esc(q.en) + "'는 '" + esc(q.kr) + "'라는 뜻이에요."
+            : "정답은 " + letters[q.answer] + " '" + esc(q.kr) + "'예요. '" + esc(q.en) + "'는 '" + esc(q.kr) + "'라는 뜻이에요.") + '</div></div></div>' +
+          '</div>';
+      });
+      h += '</div>';
+      return h;
+    }
+
+    h = '<h3 class="h-step">2. 오늘의 단어</h3>' +
+      '<div class="tag-chip">단어시험 &nbsp;|&nbsp; ' + total + '문제</div>' +
+      '<p class="batch-intro">모든 문제의 답을 고른 뒤 아래 <b>채점하기</b>를 눌러요. 고른 답은 다시 바꿀 수 있어요.</p>' +
+      '<div class="batch-list" id="wordTestList">';
+    list.forEach(function (q, qi) {
+      var sel = ans[qi];
+      var picked = sel !== null && sel !== undefined;
+      h += '<div class="q-card" data-q="' + qi + '" id="wtQ' + qi + '">' +
+        '<div class="q-card-head"><span class="q-no">Q' + (qi + 1) + '</span>' +
+        (q.isReview ? '<span class="q-badge review">🔁 ' + (q.fromLesson ? q.fromLesson + '강' : '이전 강') + ' 복습</span>' : '') +
+        '<span class="q-pick ' + (picked ? 'on' : '') + '">' + (picked ? '✓ 선택 완료' : '답을 골라요') + '</span></div>' +
+        '<div class="wt-word-line"><span class="wt-en">' + esc(q.en) + '</span>' +
+        '<button class="speaker-btn small" data-act="wt-speak" data-q="' + qi + '" aria-label="발음 듣기">' + I.speaker + '</button>' +
+        (q.ipa ? '<span class="wt-ipa">' + esc(q.ipa) + '</span>' : '') + '</div>' +
+        '<div class="quiz-options">';
+      q.options.forEach(function (opt, oi) {
+        var on = sel === oi;
+        h += '<button class="opt' + (on ? ' selected' : '') + '" data-act="wt-opt" data-q="' + qi + '" data-i="' + oi + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="letter">' + letters[oi] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
+      });
+      h += '</div></div>';
     });
     h += '</div>';
-    if (locked) {
-      if (correct) {
-        h += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">\'' + esc(q.en) + '\'는 \'' + esc(q.kr) + '\'라는 뜻이에요.</div></div></div>';
-      } else {
-        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요!</div><div class="fb-d">\'' + esc(q.en) + '\'의 뜻은 \'' + esc(q.kr) + '\'예요. 단어 카드에서 한 번 더 확인해 봐요.</div></div></div>';
-      }
-    }
     return h;
   }
 
-  function practiceStepHTML(l, lec) {
-    var pIdx = lec.step - 3;
-    var p = l.practice[pIdx];
-    var total = practiceCount(l);
+  function practiceCardHTML(l, lec, i) {
+    var p = l.practice[i];
     var type = p.type || 'order';
-    var pTitle = practiceTitle(l);
+    var a = lec.pracAns && lec.pracAns[i];
+    var graded = !!lec.pracGraded;
+    var ok = graded && !!(lec.pracResults && lec.pracResults[i]);
+    var letters = optLetters();
+    var h = '<div class="q-card' + (graded ? (ok ? ' is-correct' : ' is-wrong') : '') + '" data-q="' + i + '" id="pQ' + i + '">' +
+      '<div class="q-card-head"><span class="q-no">Q' + (i + 1) + '</span>' +
+      (type === 'reviewPrev' ? '<span class="q-badge review">🔁 ' + (p.fromLesson ? p.fromLesson + '강' : '이전 강') + ' 복습</span>' : '') +
+      (type === 'replaceNoun' ? '<span class="q-badge review">✏️ 밑줄 친 명사 → 대명사</span>' : '') +
+      (graded
+        ? '<span class="q-tag">' + esc(p.reviewTag || l.quizTag || '연습') + '</span><span class="q-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ 정답' : '✗ 오답') + '</span>'
+        : '<span class="q-pick ' + (pracAnswered(p, a) ? 'on' : '') + '">' + (pracAnswered(p, a) ? '✓ 답 완료' : '답을 골라요') + '</span>') +
+      '</div>';
+
     if (type === 'order') {
-      if (!lec.bankOrder) lec.bankOrder = shuffleTokens(p.tokens, l.no * 97 + pIdx * 13 + 5);
-      var built = lec.placed.map(function (i) { return p.tokens[i]; }).join(' ');
-      var h = '<h3 class="h-step">3. ' + esc(pTitle) + '</h3>' +
-        '<div class="tag-chip">' + esc(pTitle) + ' &nbsp;|&nbsp; ' + (pIdx + 1) + ' / ' + total + '</div>' +
-        '<p class="prompt">단어를 순서대로 눌러<br>문장을 완성해요.<span class="kr-hint">뜻: ' + esc(p.kr) + '</span></p>' +
-        '<div class="sentence-box' + (lec.placed.length ? '' : ' empty') + '">' + (lec.placed.length ? esc(built) : '아래 단어를 순서대로 눌러 보세요') + '</div>';
-      if (lec.placed.length) {
-        h += '<div class="slots">' + lec.placed.map(function (bi, pos) {
-          return '<button class="slot-chip" data-act="p-built" data-pos="' + pos + '">' + esc(p.tokens[bi]) + '</button>';
+      var placed = (a && a.placed) || [];
+      var built = placed.map(function (k) { return p.tokens[k]; }).join(' ');
+      h += '<p class="prompt">' + esc(p.q) + '<span class="kr-hint">뜻: ' + esc(p.kr) + '</span></p>' +
+        '<div class="sentence-box' + (placed.length ? '' : ' empty') + '">' + (placed.length ? esc(built) : '아래 단어를 순서대로 눌러 보세요') + '</div>';
+      if (placed.length) {
+        h += '<div class="slots">' + placed.map(function (bi, pos) {
+          return '<button class="slot-chip' + (graded ? (ok ? ' ok' : ' no') : '') + '" data-act="p-built" data-q="' + i + '" data-pos="' + pos + '"' + (graded ? ' disabled' : '') + '>' + esc(p.tokens[bi]) + '</button>';
         }).join('') + '</div>';
       } else {
         h += '<div class="slots"><span class="placeholder-line">— 탭해서 단어를 고르세요 —</span></div>';
       }
-      h += '<div class="bank">' + lec.bankOrder.map(function (bi) {
-        var used = lec.placed.indexOf(bi) !== -1;
-        return '<button class="bank-chip' + (used ? ' used' : '') + '" data-act="p-token" data-i="' + bi + '">' + esc(p.tokens[bi]) + '</button>';
-      }).join('') + '</div>';
-
-      if (lec.pracState === 'good') {
-        h += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">\'' + esc(p.tokens.join(' ')) + '\' 문장을 완성했어요. ' + esc(p.kr) + '</div></div></div>';
-      } else if (lec.pracState === 'bad') {
-        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">순서가 조금 달라요</div><div class="fb-d">단어를 눌러 빼고, 다시 순서대로 놓아 보세요.</div></div></div>';
+      if (!graded) {
+        var bank = (lec.bankOrderAll && lec.bankOrderAll[i]) || [];
+        h += '<div class="bank">' + bank.map(function (bi) {
+          var used = placed.indexOf(bi) !== -1;
+          return '<button class="bank-chip' + (used ? ' used' : '') + '" data-act="p-token" data-q="' + i + '" data-i="' + bi + '">' + esc(p.tokens[bi]) + '</button>';
+        }).join('') + '</div>';
       }
-      return h;
+      if (graded) {
+        h += '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><span class="fb-icon">' + (ok ? I.check : I.x) + '</span><div>' +
+          '<div class="fb-t">' + (ok ? '정답이에요!' : '아쉬워요!') + '</div>' +
+          '<div class="fb-d">' + (ok ? '' : "정답은 '" + esc(p.tokens.join(' ')) + "'이에요. ") + esc(p.explain || '') + '</div></div></div>';
+      }
+      return h + '</div>';
     }
 
     if (type === 'sort') {
       var items = p.items || [], groups = p.groups || [];
-      var n = items.length;
-      var lockedS = lec.pracState === 'good' || lec.pracState === 'bad';
-      var si = lockedS ? n : Math.min(lec.sortIdx || 0, n - 1);
-      var hs = '<h3 class="h-step">3. ' + esc(pTitle) + '</h3>' +
-        '<div class="tag-chip">' + esc(pTitle) + ' &nbsp;|&nbsp; ' + (pIdx + 1) + ' / ' + total + '</div>' +
-        (p.reviewTag ? '<div class="prev-badge">📌 복습 포인트 · ' + esc(p.reviewTag) + '</div>' : '') +
-        '<p class="prompt">' + esc(p.q) + '</p>' +
-        '<div class="sort-progress">' + (lockedS ? n + ' / ' + n + ' 분류 완료' : '카드 ' + (si + 1) + ' / ' + n) + '</div>';
-      if (!lockedS) {
-        hs += '<div class="sort-card"><div class="sort-item">' + esc(items[si].t) + '</div></div>' +
-          '<div class="sort-groups">' + groups.map(function (g, gi) {
-            return '<button class="sort-group" data-act="p-sort" data-g="' + gi + '">' + esc(g) + '</button>';
-          }).join('') + '</div>';
+      var assign = (a && a.assign) || [];
+      h += '<p class="prompt">' + esc(p.q) + '</p><div class="sort-list">';
+      items.forEach(function (it, j) {
+        var sel = (assign[j] !== null && assign[j] !== undefined) ? assign[j] : null;
+        var itemOk = sel === it.g;
+        h += '<div class="sort-row' + (graded ? (itemOk ? ' ok' : ' no') : '') + '">' +
+          '<div class="sort-item-text">' + esc(it.t) + (graded ? (itemOk ? ' <span class="sr-mark ok">✓</span>' : ' <span class="sr-mark no">✗</span>') : '') + '</div>' +
+          '<div class="sort-picks">';
+        groups.forEach(function (g, gi) {
+          var cls = 'sort-pick';
+          if (graded) {
+            if (gi === it.g) cls += ' correct';
+            else if (gi === sel) cls += ' wrong';
+          } else if (sel === gi) cls += ' selected';
+          h += '<button class="' + cls + '" data-act="p-sort-pick" data-q="' + i + '" data-item="' + j + '" data-g="' + gi + '"' + (graded ? ' disabled' : '') + ' aria-pressed="' + (sel === gi ? 'true' : 'false') + '">' + esc(g) + '</button>';
+        });
+        h += '</div></div>';
+      });
+      h += '</div>';
+      if (graded) {
+        h += '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><span class="fb-icon">' + (ok ? I.check : I.x) + '</span><div>' +
+          '<div class="fb-t">' + (ok ? '정답이에요!' : '아쉬워요!') + '</div>' +
+          '<div class="fb-d">' + esc(p.explain || '') + '</div></div></div>';
       }
-      var shown = lockedS ? n : (lec.sortAssign || []).length;
-      if (shown > 0) {
-        hs += '<div class="sort-done-list">';
-        for (var k = 0; k < shown; k++) {
-          var asg = lec.sortAssign[k];
-          var gd = items[k].g === asg;
-          hs += '<span class="sort-chip' + (lockedS ? (gd ? ' ok' : ' no') : '') + '">' + esc(items[k].t) + ' <b>→ ' + esc(groups[asg] || '') + '</b></span>';
-        }
-        hs += '</div>';
-      }
-      if (lockedS) {
-        if (lec.pracState === 'good') {
-          hs += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">' + esc(p.explain || '') + '</div></div></div>';
-        } else {
-          var ansMap = items.map(function (it) { return it.t + ' → ' + (groups[it.g] || ''); }).join(' · ');
-          hs += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요!</div><div class="fb-d">정답은 ' + esc(ansMap) + '. ' + esc(p.explain || '') + '</div></div></div>';
-        }
-      }
-      return hs;
+      return h + '</div>';
     }
 
-    var chosen = lec.pracChosen;
-    var locked = lec.pracState === 'good' || lec.pracState === 'bad';
-    var okay = lec.pracState === 'good';
-    var letters = optLetters();
+    var chosen = a ? a.chosen : null;
     var sentenceHtml = esc(p.sentence || '');
     if (type === 'replaceNoun' && p.noun) {
       var nounEsc = esc(p.noun);
@@ -2144,35 +2273,97 @@
     if (type === 'blank' || type === 'replaceNoun' || type === 'reviewPrev') {
       if (sentenceHtml.indexOf('___') !== -1) {
         var fill = (chosen !== null && chosen !== undefined) ? esc(p.options[chosen]) : '___';
-        var bcls = locked ? (okay ? 'blank-slot good' : 'blank-slot bad') : 'blank-slot';
+        var bcls = 'blank-slot' + (graded ? (ok ? ' good' : ' bad') : '');
         sentenceHtml = sentenceHtml.replace('___', '<span class="' + bcls + '">' + fill + '</span>');
       }
     }
-    var h2 = '<h3 class="h-step">3. ' + esc(pTitle) + '</h3>' +
-      '<div class="tag-chip">' + esc(pTitle) + ' &nbsp;|&nbsp; ' + (pIdx + 1) + ' / ' + total + '</div>' +
-      (type === 'reviewPrev' ? '<div class="prev-badge">🔁 ' + (p.fromLesson ? p.fromLesson + '강' : '이전 강') + ' 복습</div>' : '') +
-      (type === 'replaceNoun' ? '<div class="prev-badge">✏️ 밑줄 친 명사 → 대명사</div>' : '') +
-      '<p class="prompt">' + esc(p.q) + '</p>' +
+    h += '<p class="prompt">' + esc(p.q) + '</p>' +
       '<div class="sentence-box"><span>' + sentenceHtml + '</span></div>' +
       '<div class="quiz-options">';
-    p.options.forEach(function (opt, i) {
+    p.options.forEach(function (opt, oi) {
       var cls = 'opt';
-      if (locked) {
-        if (i === p.answer) cls += ' correct';
-        else if (i === chosen) cls += ' wrong';
-      }
-      h2 += '<button class="' + cls + '" data-act="p-opt" data-i="' + i + '"' + (locked ? ' disabled' : '') + '>' +
-        '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
+      if (graded) {
+        if (oi === p.answer) cls += ' correct';
+        else if (oi === chosen) cls += ' wrong';
+      } else if (chosen === oi) cls += ' selected';
+      h += '<button class="' + cls + '" data-act="p-opt" data-q="' + i + '" data-i="' + oi + '"' + (graded ? ' disabled' : '') + ' aria-pressed="' + (chosen === oi ? 'true' : 'false') + '">' +
+        '<span class="letter">' + letters[oi] + '</span><span class="txt">' + esc(opt) + '</span><span class="radio"><i></i></span></button>';
     });
-    h2 += '</div>';
-    if (locked) {
-      if (okay) {
-        h2 += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">' + esc(p.explain || '') + '</div></div></div>';
-      } else {
-        h2 += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요!</div><div class="fb-d">정답은 ' + letters[p.answer] + ' \'' + esc(p.options[p.answer]) + '\'이에요. ' + esc(p.explain || '') + '</div></div></div>';
-      }
+    h += '</div>';
+    if (graded) {
+      h += '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><span class="fb-icon">' + (ok ? I.check : I.x) + '</span><div>' +
+        '<div class="fb-t">' + (ok ? '정답이에요!' : '아쉬워요!') + '</div>' +
+        '<div class="fb-d">' + (ok ? '' : '정답은 ' + letters[p.answer] + " '" + esc(p.options[p.answer]) + "'이에요. ") + esc(p.explain || '') + '</div></div></div>';
     }
-    return h2;
+    return h + '</div>';
+  }
+
+  function practiceBatchHTML(l, lec) {
+    var n = practiceCount(l);
+    if (!lec.pracAns || lec.pracAns.length !== n) enterPractice();
+    var graded = !!lec.pracGraded;
+    var pTitle = practiceTitle(l);
+    var h = '<h3 class="h-step">3. ' + esc(pTitle) + '</h3>' +
+      '<div class="tag-chip">' + esc(pTitle) + ' &nbsp;|&nbsp; ' + n + '문제</div>';
+    if (graded) {
+      h += batchResultHeroHTML('연습 문제 결과', lec.pracScore, n, "틀린 문제는 오답 노트에서 다시 풀어 볼 수 있어요.");
+    } else {
+      h += '<p class="batch-intro">모든 문제의 답을 고른 뒤 아래 <b>채점하기</b>를 눌러요. 고른 답과 배열은 다시 바꿀 수 있어요.</p>';
+    }
+    h += '<div class="batch-list" id="practiceList">';
+    for (var i = 0; i < n; i++) h += practiceCardHTML(l, lec, i);
+    h += '</div>';
+    return h;
+  }
+
+  function lectureDockHTML(l, lec) {
+    var btn;
+    var qs = quizStepIndex(l);
+    if (lec.step === 0) {
+      // 오늘의 이야기: 재생 버튼만 보이고, 끝까지 들으면 '다음'이 더해진다 (음성이 없는 강은 '다음'만)
+      if (!storyAudioSrc(lec)) {
+        return '<div class="cta-dock"><button class="btn primary" data-act="lecture-next">다음 <span class="arrow">→</span></button></div>';
+      }
+      var playBtn = '<button class="btn ' + (lec.storyFinished ? 'outline' : 'primary') + '" id="dockPlay" data-act="audio-toggle">' +
+        (lec.audioPlaying ? '일시정지 ⏸' : '강의 재생하기 ▶') + '</button>';
+      if (lec.storyFinished) {
+        btn = '<div class="cta-row">' + playBtn +
+          '<button class="btn primary" data-act="lecture-next">다음 <span class="arrow">→</span></button></div>';
+      } else {
+        btn = playBtn;
+      }
+    } else if (lec.step === 1) {
+      var deckN = deckWords(l).length;
+      if (lec.wordIdx >= deckN - 1) btn = '<button class="btn primary" data-act="lecture-next">단어 시험 보기 <span class="arrow">›</span></button>';
+      else btn = '<button class="btn primary" data-act="word-next">다음 단어 <span class="arrow">›</span></button>';
+    } else if (lec.step === 2) {
+      if (lec.wordTestGraded) {
+        return '<div class="cta-dock"><div class="cta-row">' +
+          '<button class="btn outline" data-act="wt-retry">다시 풀기</button>' +
+          '<button class="btn primary" data-act="lecture-next">연습 문제로 <span class="arrow">›</span></button></div></div>';
+      }
+      var nWt = (lec.wordTestList || []).length;
+      var doneWt = 0;
+      (lec.wordTestAns || []).forEach(function (a) { if (a !== null && a !== undefined) doneWt++; });
+      if (nWt > 0 && doneWt >= nWt) btn = '<button class="btn primary" data-act="wt-grade">채점하기 <span class="arrow">›</span></button>';
+      else btn = '<div class="cta-hint">' + doneWt + ' / ' + nWt + ' 문제 선택 · 아직 ' + (nWt - doneWt) + '문제 남았어요</div><button class="btn primary" disabled>채점하기</button>';
+    } else if (lec.step >= 3 && lec.step < qs) {
+      if (lec.pracGraded) {
+        return '<div class="cta-dock"><div class="cta-row">' +
+          '<button class="btn outline" data-act="p-retry">다시 풀기</button>' +
+          '<button class="btn primary" data-act="lecture-next">오늘의 퀴즈로 <span class="arrow">›</span></button></div></div>';
+      }
+      var nP = practiceCount(l), doneP = 0;
+      for (var i = 0; i < nP; i++) if (pracAnswered(l.practice[i], lec.pracAns && lec.pracAns[i])) doneP++;
+      if (nP > 0 && doneP >= nP) btn = '<button class="btn primary" data-act="p-grade">채점하기 <span class="arrow">›</span></button>';
+      else btn = '<div class="cta-hint">' + doneP + ' / ' + nP + ' 문제 완료 · 아직 ' + (nP - doneP) + '문제 남았어요</div><button class="btn primary" disabled>채점하기</button>';
+    } else {
+      var q = l.quiz[lec.quizIdx]; var qt = quizType(q);
+      if (!lec.quizLocked) btn = '<button class="btn primary" disabled>' + (qt === 'arrange' ? '단어를 순서대로 눌러 주세요' : '보기를 선택해 주세요') + '</button>';
+      else if (lec.quizList && lec.quizPos < lec.quizList.length - 1) btn = '<button class="btn primary" data-act="q-next">다음 문제 <span class="arrow">›</span></button>';
+      else btn = '<button class="btn primary" data-act="q-next">결과 보기 <span class="arrow">›</span></button>';
+    }
+    return '<div class="cta-dock">' + btn + '</div>';
   }
 
   function quizStepHTML(l, lec) {
@@ -2261,53 +2452,6 @@
     return h;
   }
 
-  function lectureDockHTML(l, lec) {
-    var btn;
-    var qs = quizStepIndex(l);
-    if (lec.step === 0) {
-      // 오늘의 이야기: 재생 버튼만 보이고, 끝까지 들으면 '다음'이 더해진다 (음성이 없는 강은 '다음'만)
-      if (!storyAudioSrc(lec)) {
-        return '<div class="cta-dock"><button class="btn primary" data-act="lecture-next">다음 <span class="arrow">→</span></button></div>';
-      }
-      var playBtn = '<button class="btn ' + (lec.storyFinished ? 'outline' : 'primary') + '" id="dockPlay" data-act="audio-toggle">' +
-        (lec.audioPlaying ? '일시정지 ⏸' : '강의 재생하기 ▶') + '</button>';
-      if (lec.storyFinished) {
-        btn = '<div class="cta-row">' + playBtn +
-          '<button class="btn primary" data-act="lecture-next">다음 <span class="arrow">→</span></button></div>';
-      } else {
-        btn = playBtn;
-      }
-    } else if (lec.step === 1) {
-      btn = '<button class="btn primary" data-act="lecture-next">단어시험 보기 <span class="arrow">›</span></button>';
-    } else if (lec.step === 2) {
-      if (!lec.wordTestLocked) btn = '<button class="btn primary" disabled>보기를 선택해 주세요</button>';
-      else if (lec.wordTestIdx < lec.wordTestList.length - 1) btn = '<button class="btn primary" data-act="wt-next">다음 문제 <span class="arrow">›</span></button>';
-      else btn = '<button class="btn primary" data-act="lecture-next">연습 문제로 <span class="arrow">›</span></button>';
-    } else if (lec.step >= 3 && lec.step < qs) {
-      var p = l.practice[lec.step - 3];
-      var ptype = p.type || 'order';
-      if (ptype === 'order') {
-        if (lec.pracState === 'good') btn = '<button class="btn primary" data-act="lecture-next">다음 <span class="arrow">›</span></button>';
-        else if (lec.pracState === 'bad') btn = '<button class="btn primary" data-act="p-reset">다시 해 보기</button>';
-        else btn = '<button class="btn primary" data-act="p-check">확인 <span class="arrow">›</span></button>';
-      } else if (ptype === 'sort') {
-        if (lec.pracState === 'good') btn = '<button class="btn primary" data-act="lecture-next">' + (lec.step < qs - 1 ? '다음 문제' : '퀴즈로 가기') + ' <span class="arrow">›</span></button>';
-        else if (lec.pracState === 'bad') btn = '<button class="btn primary" data-act="p-reset">다시 해 보기</button>';
-        else btn = '<button class="btn primary" disabled>분류 버튼을 눌러 주세요</button>';
-      } else {
-        if (lec.pracState === 'good') btn = '<button class="btn primary" data-act="lecture-next">' + (lec.step < qs - 1 ? '다음 문제' : '퀴즈로 가기') + ' <span class="arrow">›</span></button>';
-        else if (lec.pracState === 'bad') btn = '<button class="btn primary" data-act="p-reset">다시 해 보기</button>';
-        else btn = '<button class="btn primary" disabled>보기를 선택해 주세요</button>';
-      }
-    } else {
-      var q = l.quiz[lec.quizIdx]; var qt = quizType(q);
-      if (!lec.quizLocked) btn = '<button class="btn primary" disabled>' + (qt === 'arrange' ? '단어를 순서대로 눌러 주세요' : '보기를 선택해 주세요') + '</button>';
-      else if (lec.quizList && lec.quizPos < lec.quizList.length - 1) btn = '<button class="btn primary" data-act="q-next">다음 문제 <span class="arrow">›</span></button>';
-      else btn = '<button class="btn primary" data-act="q-next">결과 보기 <span class="arrow">›</span></button>';
-    }
-    return '<div class="cta-dock">' + btn + '</div>';
-  }
-
   function viewLecture() {
     var lec = state.lec;
     if (!lec) { setRoute('home'); return viewHome(); }
@@ -2317,7 +2461,7 @@
     if (lec.step === 0) body = storyStepHTML(l, lec);
     else if (lec.step === 1) body = wordsStepHTML(l, lec);
     else if (lec.step === 2) body = wordTestStepHTML(l, lec);
-    else if (lec.step < qs) body = practiceStepHTML(l, lec);
+    else if (lec.step < qs) body = practiceBatchHTML(l, lec);
     else body = quizStepHTML(l, lec);
 
     return '<div class="screen lecture-screen anim-in">' +
@@ -2878,16 +3022,26 @@
         if (!lec) break;
         stopAudio();
         var qsToc = quizStepIndex(lec.lesson);
+        if (st >= 1) markWordsEntered(lec);
         if (st === 0) lec.step = 0;
         else if (st === 1) lec.step = 1;
-        else if (st === 2) enterWordTest(0);
-        else if (st === 3) enterPractice(0);
+        else if (st === 2) enterWordTest();
+        else if (st === 3) enterPractice();
         else if (st === qsToc) { state.quizInfo = null; lec.quizResults = []; enterQuiz(null, false); }
         render();
         break;
       }
       case 'toc-to-list': closeSheet(); stopAudio(); switchTab('lectures'); break;
       case 'lecture-next': lectureNext(); break;
+      case 'story-back':
+        if (lec && lec.step === 1) {
+          stopAudio();
+          markWordsEntered(lec);
+          lec.step = 0;
+          render();
+          var scSb = document.getElementById('screen'); if (scSb) scSb.scrollTop = 0;
+        }
+        break;
       case 'audio-toggle': toggleAudio(); break;
       case 'audio-speed': cycleAudioSpeed(); break;
       case 'audio-seek': seekAudio(e.clientX); break;
@@ -2895,7 +3049,7 @@
         if (lec && lec.wordIdx > 0) { lec.wordIdx--; lec.wordAnim = 'r'; render(); }
         break;
       case 'word-next':
-        if (lec && lec.wordIdx < deckWords(lec.lesson).length - 1) { lec.wordIdx++; lec.wordAnim = 'l'; render(); }
+        if (lec && lec.step === 1 && lec.wordIdx < deckWords(lec.lesson).length - 1) { lec.wordIdx++; lec.wordAnim = 'l'; render(); }
         break;
       case 'speak-word':
         if (lec) { var ww = deckWords(lec.lesson)[lec.wordIdx]; if (ww) speakText(ww.en, el); }
@@ -2928,16 +3082,20 @@
                         parseInt(el.getAttribute('data-i'), 10));
         break;
       case 'wt-speak':
-        if (lec && lec.wordTestList) speakText(lec.wordTestList[lec.wordTestIdx].en, el);
+        if (lec && lec.wordTestList) {
+          var wqi = parseInt(el.getAttribute('data-q'), 10) || 0;
+          if (lec.wordTestList[wqi]) speakText(lec.wordTestList[wqi].en, el);
+        }
         break;
-      case 'wt-opt': answerWordTest(parseInt(el.getAttribute('data-i'), 10)); break;
-      case 'wt-next': wordTestNext(); break;
-      case 'p-token': if (lec) placeToken(parseInt(el.getAttribute('data-i'), 10)); break;
-      case 'p-built': if (lec) removePlaced(parseInt(el.getAttribute('data-pos'), 10)); break;
-      case 'p-check': checkPractice(); break;
-      case 'p-reset': resetPractice(); break;
-      case 'p-opt': answerPractice(parseInt(el.getAttribute('data-i'), 10)); break;
-      case 'p-sort': answerSort(parseInt(el.getAttribute('data-g'), 10)); break;
+      case 'wt-opt': pickWordTest(parseInt(el.getAttribute('data-q'), 10) || 0, parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'wt-grade': gradeWordTest(); break;
+      case 'wt-retry': retryWordTest(); break;
+      case 'p-token': if (lec) placeToken(parseInt(el.getAttribute('data-q'), 10) || 0, parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'p-built': if (lec) removePlaced(parseInt(el.getAttribute('data-q'), 10) || 0, parseInt(el.getAttribute('data-pos'), 10)); break;
+      case 'p-grade': gradePractice(); break;
+      case 'p-retry': retryPractice(); break;
+      case 'p-opt': pickPracticeOpt(parseInt(el.getAttribute('data-q'), 10) || 0, parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'p-sort-pick': if (lec) pickSort(parseInt(el.getAttribute('data-q'), 10) || 0, parseInt(el.getAttribute('data-item'), 10), parseInt(el.getAttribute('data-g'), 10)); break;
       case 'q-opt': answerQuiz(parseInt(el.getAttribute('data-i'), 10)); break;
       case 'q-token': placeQuizToken(parseInt(el.getAttribute('data-i'), 10)); break;
       case 'q-placed': removeQuizPlaced(parseInt(el.getAttribute('data-pos'), 10)); break;
@@ -3096,7 +3254,7 @@
       case 'reset-data': openResetSheet(); break;
       case 'confirm-reset':
         closeSheet();
-        ['xp', 'nickname'].concat(store.keys(P + 'done_'), store.keys(P + 'quiz_'), store.keys(P + 'wrong_'), store.keys(P + 'practice_'), store.keys(P + 'speak_')).forEach(function (k) {
+        ['xp', 'nickname'].concat(store.keys(P + 'done_'), store.keys(P + 'quiz_'), store.keys(P + 'wrong_'), store.keys(P + 'practice_'), store.keys(P + 'speak_'), store.keys(P + 'visited_words_'), store.keys(P + 'audio_done_')).forEach(function (k) {
           store.del(k.indexOf(P) === 0 ? k : P + k);
         });
         toast('학습 데이터를 초기화했어요');

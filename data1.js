@@ -2153,7 +2153,7 @@
           ],
           "answer": 0,
           "explain": "'읽다'는 일반동사 read예요. 여러 명(We)이 주어라도 동사의 원래 모양 read를 써요. am, is는 be동사라서 함께 쓰지 않아요. We read a letter. = 우리는 편지를 읽어요.",
-          "reviewTag": "목적어",
+          "reviewTag": "동사",
           "relatedWords": [
             "read",
             "letter"

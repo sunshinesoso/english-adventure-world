@@ -1890,18 +1890,20 @@
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "내 친구들은 매일 춤을 춰요.",
+          "kr": "내 친구들은 매일 손을 씻어요.",
           "tokens": [
             "My",
             "friends",
-            "dance",
+            "wash",
+            "their",
+            "hands",
             "every",
             "day."
           ],
-          "explain": "주어 My friends + 동사 dance + 나머지 말 every day 순서예요.",
+          "explain": "주어 My friends + 동사 wash + 목적어 their hands + every day 순서예요. wash는 '씻다'예요. My friends wash their hands every day. = 내 친구들은 매일 손을 씻어요.",
           "reviewTag": "순서",
           "relatedWords": [
-            "dance"
+            "wash"
           ]
         }
       ],
@@ -2340,11 +2342,8 @@
           ],
           "answer": 1,
           "explain": "동사 calls 뒤에서 행동을 받는 대상에는 목적격 me를 써요. She calls me. = 그녀는 나를 불러요. Her는 소유격이라 주어 자리에 쓸 수 없어요.",
-          "reviewTag": "동사",
-          "relatedWords": [
-            "mine",
-            "friend"
-          ]
+          "reviewTag": "대명사",
+          "relatedWords": []
         },
         {
           "type": "blank",
