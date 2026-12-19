@@ -570,7 +570,7 @@
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 말은 무엇일까요?",
+          "q": "빈칸에 알맞은 말은 무엇일까요? (자전거)",
           "sentence": "I like my new ___.",
           "options": [
             "bike",
@@ -589,14 +589,14 @@
         {
           "type": "blank",
           "q": "빈칸에 알맞은 말은 무엇일까요?",
-          "sentence": "I read three ___ every week.",
+          "sentence": "I read three ___ at school.",
           "options": [
             "books",
             "book",
             "bookes"
           ],
           "answer": 0,
-          "explain": "three처럼 둘 이상이면 복수형 books를 써요. I read three books every week. = 나는 일주일에 책 세 권을 읽어요.",
+          "explain": "three처럼 둘 이상이면 복수형 books를 써요. I read three books at school. = 나는 학교에서 책 세 권을 읽어요.",
           "reviewTag": "복수형",
           "relatedWords": [
             "book",
@@ -674,17 +674,17 @@
         {
           "type": "mc",
           "q": "다음 중 복수형이 바르게 된 것은 무엇일까요?",
-          "sentence": "bike → ___",
+          "sentence": "class → ___",
           "options": [
-            "bikees",
-            "bikes",
-            "bike"
+            "classs",
+            "classes",
+            "classies"
           ],
           "answer": 1,
-          "explain": "bike의 복수형은 bikes예요. 보통 -s를 붙여요.",
+          "explain": "s로 끝나는 class에는 -es를 붙여 classes가 돼요. class → classes.",
           "reviewTag": "복수형",
           "relatedWords": [
-            "bike"
+            "class"
           ]
         },
         {
@@ -1692,11 +1692,11 @@
           "sentence": "My friends ___ soccer every day.",
           "options": [
             "play",
-            "plays",
+            "am",
             "is"
           ],
           "answer": 0,
-          "explain": "여러 명이 주어라서 동사의 원래 모양 play를 써요. be동사 is는 함께 쓰지 않아요.",
+          "explain": "여러 명(My friends)이 주어라서 동사의 원래 모양 play를 써요. am, is는 be동사라서 함께 쓰지 않아요. My friends play soccer every day. = 내 친구들은 매일 축구를 해요.",
           "reviewTag": "일반동사",
           "relatedWords": [
             "play",
@@ -2092,7 +2092,7 @@
               "g": 1
             },
             {
-              "t": "The park is big.",
+              "t": "The flower is cute.",
               "g": 2
             },
             {
@@ -2105,6 +2105,7 @@
           "relatedWords": [
             "like",
             "park",
+            "flower",
             "play",
             "happy"
           ]
@@ -2144,14 +2145,14 @@
         {
           "type": "blank",
           "q": "빈칸에 알맞은 말은 무엇일까요?",
-          "sentence": "I read ___ before bed.",
+          "sentence": "We ___ a letter.",
           "options": [
-            "a letter",
-            "is",
-            "am"
+            "read",
+            "am",
+            "is"
           ],
           "answer": 0,
-          "explain": "읽는 대상인 목적어 자리에는 명사 a letter가 와요. is, am은 be동사라서 동사 read와 함께 쓰지 않아요.",
+          "explain": "'읽다'는 일반동사 read예요. 여러 명(We)이 주어라도 동사의 원래 모양 read를 써요. am, is는 be동사라서 함께 쓰지 않아요. We read a letter. = 우리는 편지를 읽어요.",
           "reviewTag": "목적어",
           "relatedWords": [
             "read",
@@ -4063,14 +4064,14 @@
         {
           "type": "choice",
           "q": "문맥을 보고 excited의 뜻을 골라 보세요.",
-          "sentence": "My mom gives me a gift. I am excited.",
+          "sentence": "We play soccer. We are excited.",
           "options": [
             "신이 난",
             "목이 마른",
             "졸린"
           ],
           "answer": 0,
-          "explain": "선물을 받아 기분이 좋은 상황이에요. 그래서 excited는 '신이 난'이에요.",
+          "explain": "축구를 해서 기분이 좋은 상황이에요. 그래서 excited는 '신이 난'이에요. We are excited. = 우리는 신이 나요.",
           "reviewTag": "문맥",
           "relatedWords": [
             "excited"
@@ -4198,14 +4199,14 @@
         {
           "type": "mc",
           "q": "문맥을 보고 thirsty의 뜻을 골라 보세요.",
-          "sentence": "I run a lot. I am thirsty.",
+          "sentence": "I play soccer. I am thirsty.",
           "options": [
             "목이 마른",
             "졸린",
             "신이 난"
           ],
           "answer": 0,
-          "explain": "많이 달린 뒤에 물이 필요한 상황이니까 thirsty는 '목이 마른'이에요.",
+          "explain": "축구를 하고 나서 물이 필요한 상황이니까 thirsty는 '목이 마른'이에요. I am thirsty. = 나는 목이 말라요.",
           "reviewTag": "문맥",
           "relatedWords": [
             "thirsty"
@@ -4707,14 +4708,14 @@
         {
           "type": "mc",
           "q": "문맥을 보고 friendly의 뜻을 골라 보세요.",
-          "sentence": "My teacher smiles at everyone. She is friendly.",
+          "sentence": "Amy is friendly. She is kind.",
           "options": [
             "친절한",
             "중요한",
             "다른"
           ],
           "answer": 0,
-          "explain": "모두에게 웃어 주는 모습이니까 friendly는 '친절한'이에요.",
+          "explain": "뒤 문장 She is kind.에서 kind가 '친절한'이라는 힌트를 줘요. 그래서 friendly는 '친절한'이에요.",
           "reviewTag": "문맥",
           "relatedWords": [
             "friendly"

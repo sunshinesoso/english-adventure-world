@@ -693,11 +693,11 @@
           ],
           "items": [
             {
-              "t": "his",
+              "t": "my",
               "g": 0
             },
             {
-              "t": "hers",
+              "t": "mine",
               "g": 1
             },
             {
@@ -717,11 +717,10 @@
               "g": 1
             }
           ],
-          "explain": "his·your·their는 뒤에 명사가 오는 소유격, hers·yours·theirs는 명사 없이 혼자 쓰는 소유대명사예요.",
+          "explain": "my·your·their는 뒤에 명사가 오는 소유격, mine·yours·theirs는 명사 없이 혼자 쓰는 소유대명사예요.",
           "reviewTag": "소유격",
           "relatedWords": [
-            "his",
-            "hers",
+            "mine",
             "yours",
             "theirs"
           ]
@@ -1233,14 +1232,14 @@
         {
           "type": "blank",
           "q": "빈칸에 알맞은 말을 골라 넣어요. (앉다)",
-          "sentence": "My friend ___ on the chair.",
+          "sentence": "My friends ___ on the chair.",
           "options": [
-            "sits",
             "sit",
+            "am",
             "is"
           ],
           "answer": 0,
-          "explain": "'앉다'는 일반동사 sit이에요. 주어가 한 명이라 sits를 써요. My friend sits on the chair.",
+          "explain": "'앉다'는 일반동사 sit이에요. 여러 명(My friends)이 주어라서 동사의 원래 모양 sit을 써요. am, is는 be동사라서 함께 쓰지 않아요. My friends sit on the chair. = 내 친구들은 의자에 앉아요.",
           "reviewTag": "일반동사",
           "relatedWords": [
             "sit",
@@ -1284,18 +1283,19 @@
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 단어를 골라 넣어요. (춤추다)",
-          "sentence": "My sister ___ very well.",
+          "q": "빈칸에 알맞은 단어를 골라 넣어요. (춤춰요)",
+          "sentence": "The students ___ at school.",
           "options": [
-            "dances",
             "dance",
+            "am",
             "is"
           ],
           "answer": 0,
-          "explain": "'춤추다'는 dance예요. 주어가 한 명이라 dances를 써요. My sister dances very well.",
+          "explain": "'춤추다'는 일반동사 dance예요. 여러 명(The students)이 주어라서 동사의 원래 모양 dance를 써요. am, is는 be동사라서 함께 쓰지 않아요. The students dance at school. = 학생들은 학교에서 춤을 춰요.",
           "reviewTag": "단어",
           "relatedWords": [
-            "dance"
+            "dance",
+            "student"
           ]
         },
         {
@@ -1386,15 +1386,15 @@
         },
         {
           "type": "blank",
-          "q": "빈칸에 알맞은 동사를 골라 넣어요. (춤추다)",
-          "sentence": "My sister ___ every day.",
+          "q": "빈칸에 알맞은 동사를 골라 넣어요. (춤춰요)",
+          "sentence": "My friends ___ every day.",
           "options": [
-            "dances",
             "dance",
-            "am"
+            "am",
+            "is"
           ],
           "answer": 0,
-          "explain": "춤추는 행동이니까 일반동사 dances가 알맞아요. My sister dances every day.",
+          "explain": "'춤추다'는 일반동사 dance예요. 여러 명(My friends)이 주어라서 동사의 원래 모양 dance를 써요. am, is는 be동사라서 함께 쓰지 않아요. My friends dance every day. = 내 친구들은 매일 춤을 춰요.",
           "reviewTag": "일반동사",
           "relatedWords": [
             "dance"
@@ -1776,12 +1776,12 @@
           "q": "현재형 문장으로 알맞은 것은 무엇일까요?",
           "sentence": "매일 밤 하는 일",
           "options": [
-            "My friends watch TV.",
             "My friends watch TV at night.",
-            "My friends is watch TV."
+            "My friends am watch TV at night.",
+            "My friends is watch TV at night."
           ],
-          "answer": 1,
-          "explain": "여러 명이 주어라서 원래 모양 watch를 쓰고, be동사 is는 함께 쓰지 않아요. at night은 '밤에'라는 뜻이에요.",
+          "answer": 0,
+          "explain": "여러 명이 주어라서 원래 모양 watch를 쓰고, be동사 am·is는 함께 쓰지 않아요. at night은 '밤에'라는 뜻이에요. My friends watch TV at night. = 내 친구들은 밤에 TV를 봐요.",
           "reviewTag": "현재형",
           "relatedWords": [
             "watch"
@@ -2262,14 +2262,14 @@
         {
           "type": "blank",
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (숙제)",
-          "sentence": "She does her ___ after school.",
+          "sentence": "She does her ___ at school.",
           "options": [
             "homework",
             "classroom",
             "sentence"
           ],
           "answer": 0,
-          "explain": "'숙제'는 homework예요. She does her homework after school. = 그녀는 방과 후에 숙제를 해요.",
+          "explain": "'숙제'는 homework예요. She does her homework at school. = 그녀는 학교에서 숙제를 해요.",
           "reviewTag": "단어",
           "relatedWords": [
             "homework",
@@ -2332,18 +2332,18 @@
         {
           "type": "mc",
           "q": "다음 중 올바른 문장은 무엇일까요?",
-          "sentence": "My dog dance well. · My dog dances well. · My dog is dance well.",
+          "sentence": "She calls I. · She calls me. · Her calls me.",
           "options": [
-            "My dog dance well.",
-            "My dog dances well.",
-            "My dog is dance well."
+            "She calls I.",
+            "She calls me.",
+            "Her calls me."
           ],
           "answer": 1,
-          "explain": "한 마리가 주어라서 dances를 쓰고, 일반동사 dance와 be동사 is는 함께 쓰지 않아요.",
+          "explain": "동사 calls 뒤에서 행동을 받는 대상에는 목적격 me를 써요. She calls me. = 그녀는 나를 불러요. Her는 소유격이라 주어 자리에 쓸 수 없어요.",
           "reviewTag": "동사",
           "relatedWords": [
-            "favorite",
-            "sentence"
+            "mine",
+            "friend"
           ]
         },
         {
