@@ -265,8 +265,7 @@
   /* ================= ☁️ 가족 진도 연동 (Supabase) ================= */
   var SYNC_URL = 'https://bjmysmhlddbykcxntgfa.supabase.co';
   var SYNC_API_KEY = 'sb_publishable_P6lpue29XGT6hrsu2elDsA_OGwzkMLk';
-  var SYNC_DEFAULT_KEY = 'YANGFAM';
-  var SYNC_CFG_KEY = P + 'family_key';        // 기기 로컬: 가족 코드
+  var SYNC_CFG_KEY = P + 'family_key';        // 기기 로컬: 가족 코드 (저장돼 있는 기기만 연동한다)
   var SYNC_META_KEY = P + 'family_meta';      // 기기 로컬: 키별 수정 시각·마지막 동기화 상태
   var SYNC_OFF_KEY = P + 'family_disabled';   // 기기 로컬: 사용자가 직접 '연동 해제'했는지
   var SYNC_PUSH_DELAY = 1300;
@@ -274,6 +273,7 @@
 
   /* ================= 🤖 영어 전용 AI 튜터 ================= */
   var TUTOR_FN_URL = SYNC_URL + '/functions/v1/english-tutor';
+  var TUTOR_FAMILY_KEY = 'YANGFAM';             // AI 튜터 하루 20회 한도는 기존처럼 가족 단위로 묶는다 (진도 연동과는 별개)
   var TUTOR_USAGE_KEY = P + 'ai_tutor_usage';   // {"d":"2026-12-17","n":3} — eaw_progress 블롭으로 함께 동기화된다
   var TUTOR_LIMIT = 20;
   var TUTOR_TIMEOUT = 18000;
@@ -315,7 +315,7 @@
   function tutorCountText() { return '오늘 남은 질문: ' + tutorLeft() + '/' + TUTOR_LIMIT + '회'; }
 
   var syncState = {
-    key: '', idx: {}, at: 0, err: '', disabled: false, auto: false,
+    key: '', idx: {}, at: 0, err: '', disabled: false, fromUrl: false,
     job: null, pushTimer: null, applying: false
   };
 
@@ -329,14 +329,48 @@
   function syncCode(raw) {
     return String(raw === null || raw === undefined ? '' : raw).replace(/\s+/g, '').toUpperCase();
   }
+  function syncValidCode(code) {
+    return !!code && code.length >= 4 && code.length <= 24 && /^[A-Z0-9]+$/.test(code);
+  }
+  // 주소의 ?family=코드 (대소문자·공백은 syncCode로 정리한다)
+  function syncUrlFamily() {
+    var search = '';
+    try { search = String(window.location.search || ''); } catch (e) { return ''; }
+    var m = /[?&]family=([^&#]*)/.exec(search);
+    if (!m) return '';
+    var raw = m[1].replace(/\+/g, ' ');
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    var code = syncCode(raw);
+    return syncValidCode(code) ? code : '';
+  }
+  // 링크로 받은 코드를 주소에서 지운다 (다른 쿼리는 그대로 둔다)
+  function syncStripUrlFamily() {
+    try {
+      if (!window.history || !window.history.replaceState) return;
+      var kept = String(window.location.search || '').replace(/^\?/, '').split('&').filter(function (p) {
+        return p && !/^family($|=)/i.test(p);
+      });
+      window.history.replaceState(window.history.state, '', window.location.pathname + (kept.length ? '?' + kept.join('&') : '') + (window.location.hash || ''));
+    } catch (e) {}
+  }
   function syncLoad() {
     var stored = store.get(SYNC_CFG_KEY, null);
     var off = !!store.get(SYNC_OFF_KEY, '');
+    var fromUrl = syncUrlFamily();
     syncState.disabled = off;
-    syncState.auto = false;
-    if (stored) syncState.key = syncCode(stored);
-    else if (!off) { syncState.key = SYNC_DEFAULT_KEY; syncState.auto = true; }
-    else syncState.key = '';
+    syncState.fromUrl = false;
+    // 새 기기는 연동하지 않은 상태(기기 내 저장만)로 시작한다. 가족 코드가 저장된 기기만 연동을 유지한다.
+    syncState.key = stored ? syncCode(stored) : '';
+    if (fromUrl) {
+      if (fromUrl !== syncState.key) {
+        syncState.key = fromUrl;
+        syncState.disabled = false;
+        syncState.fromUrl = true;
+        store.set(SYNC_CFG_KEY, fromUrl);
+        store.del(SYNC_OFF_KEY);
+      }
+      syncStripUrlFamily();
+    }
     var m = null;
     try { m = JSON.parse(store.get(SYNC_META_KEY, 'null')); } catch (e) { m = null; }
     m = (m && typeof m === 'object') ? m : {};
@@ -563,7 +597,7 @@
   }
   function syncConnect(raw) {
     var code = syncCode(raw);
-    if (code.length < 4 || code.length > 24 || !/^[A-Z0-9]+$/.test(code)) {
+    if (!syncValidCode(code)) {
       toast('가족 코드는 영문·숫자 4자리 이상으로 정해 주세요.');
       return;
     }
@@ -588,7 +622,7 @@
     syncState.at = 0;
     syncState.err = '';
     syncState.disabled = true;
-    syncState.auto = false;
+    syncState.fromUrl = false;
     if (syncState.pushTimer) { clearTimeout(syncState.pushTimer); syncState.pushTimer = null; }
     store.del(SYNC_CFG_KEY);
     store.set(SYNC_OFF_KEY, '1');
@@ -655,14 +689,14 @@
       sheetHead('☁️ 가족 진도 연동', '같은 가족 코드를 넣은 기기끼리 학습 진도·점수·오답이 저절로 맞춰져요.') +
       status +
       '<div class="sync-field"><label for="syncCode">가족 코드</label>' +
-      '<input id="syncCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="예: YANGFAM" value="' + esc(syncState.key) + '"></div>' +
+      '<input id="syncCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="예: MYFAM1" value="' + esc(syncState.key) + '"></div>' +
       '<div class="sheet-actions" style="flex-direction:column">' +
       '<button class="btn primary" data-act="sync-connect">' + (on ? '이 코드로 연동하기' : '연동하기') + '</button>' +
       (on ? '<button class="btn outline" data-act="sync-now">지금 새로고침</button>' : '') +
       (on ? '<button class="btn" style="background:var(--red-bg);color:#B33A3A" data-act="sync-off">연동 해제</button>' : '') +
       '<button class="btn outline" data-act="sheet-close">닫기</button>' +
       '</div>' +
-      '<p class="sync-help">처음 여는 기기에는 가족 코드 <b>' + SYNC_DEFAULT_KEY + '</b>이 자동으로 들어 있어요. 다른 코드로 바꾸거나 연동을 끌 수 있어요. 가족 코드는 이 기기에만 저장돼요.<br>인터넷이 막힌 화면(피클 미니앱)에서는 연동이 안 될 수 있고, 브라우저로 연 웹앱에서는 그대로 동작해요.</p>'
+      '<p class="sync-help">가족 코드는 우리 가족만 아는 코드로 정해 보세요(예: MYFAM1). 같은 코드를 넣은 기기끼리 진도가 저절로 맞춰져요. 다른 사람과는 코드를 나누지 마세요. 가족 코드는 이 기기에만 저장돼요.<br>인터넷이 막힌 화면(피클 미니앱)에서는 연동이 안 될 수 있고, 브라우저로 연 웹앱에서는 그대로 동작해요.</p>'
     );
   }
   function openSyncOffSheet() {
@@ -672,7 +706,18 @@
   }
   function syncBoot() {
     if (!syncState.key) return;
-    setTimeout(function () { syncKick(); }, 500);
+    var fromUrl = syncState.fromUrl;
+    syncState.fromUrl = false;
+    setTimeout(function () {
+      if (fromUrl) toast('☁️ 가족 코드로 연결하는 중…');
+      syncKick().then(function (r) {
+        if (!fromUrl) return;
+        if (!r || r.error) toast('지금은 연결이 안 돼요. 기기에 저장해 두고 다시 시도할게요.');
+        else if (r.changed > 0) toast('가족 진도를 불러왔어요');
+        else if (r.pushed) toast('이 기기의 진도를 가족 코드에 올렸어요');
+        else toast('가족 진도와 맞췄어요');
+      });
+    }, 500);
   }
   document.addEventListener('visibilitychange', function () {
     if (!syncState.key) return;
@@ -804,7 +849,7 @@
     var payload = {
       question: q,
       lessonContext: tutorContext(),
-      familyKey: syncState.key || SYNC_DEFAULT_KEY
+      familyKey: syncState.key || TUTOR_FAMILY_KEY
     };
     var opts = {
       method: 'POST',
