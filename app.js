@@ -8,6 +8,11 @@
   WEEKS.forEach(function (w) {
     w.lessons.forEach(function (l) { l.weekId = w.id; l.weekTitle = w.title; ALL.push(l); LESSONS[l.id] = l; });
   });
+  // 강 번호(fromLesson, 1-based)를 '{주차}-{차시}' 표기로 바꾼다 (예: 3 → '1-3', 13 → '3-3').
+  function lessonLabel(no) {
+    for (var i = 0; i < ALL.length; i++) { if (ALL[i].no === no) return ALL[i].id; }
+    return no ? (no + '강') : '';
+  }
 
   var WORD_BANK = {};
   WEEKS.forEach(function (w) { w.lessons.forEach(function (l) { (l.words || []).concat(l.reviewWords || []).forEach(function (wd) { if (wd && wd.en && !WORD_BANK[wd.en]) WORD_BANK[wd.en] = wd; }); }); });
@@ -2090,7 +2095,7 @@
       '<div class="flash-wrap">' +
       '<button class="flash-nav prev" data-act="word-prev" aria-label="이전 단어"' + (idx === 0 ? ' disabled' : '') + '>' + I.chevL + '</button>' +
       '<div class="flashcard ' + (lec.wordAnim === 'l' ? 'slide-l' : lec.wordAnim === 'r' ? 'slide-r' : '') + (w.isReview ? ' is-review' : '') + '">' +
-      (w.isReview ? '<span class="fc-badge">🔁 복습' + (w.fromLesson ? ' · ' + w.fromLesson + '강' : '') + '</span>' : '') +
+      (w.isReview ? '<span class="fc-badge">🔁 복습' + (w.fromLesson ? ' · ' + lessonLabel(w.fromLesson) : '') + '</span>' : '') +
       '<div class="fc-word-row"><span class="fc-word">' + esc(w.en) + '</span><button class="speaker-btn" data-act="speak-word" aria-label="발음 듣기">' + I.speaker + '</button></div>' +
       '<div class="fc-ipa">' + esc(w.ipa) + '</div>' +
       '<div class="fc-kr">' + esc(w.kr) + '</div>' +
@@ -2141,7 +2146,7 @@
         var chosen = ans[qi];
         h += '<div class="q-card ' + (ok ? 'is-correct' : 'is-wrong') + '" data-q="' + qi + '" id="wtQ' + qi + '">' +
           '<div class="q-card-head"><span class="q-no">Q' + (qi + 1) + '</span>' +
-          (q.isReview ? '<span class="q-badge review">🔁 ' + (q.fromLesson ? q.fromLesson + '강' : '이전 강') + ' 복습</span>' : '') +
+          (q.isReview ? '<span class="q-badge review">🔁 ' + (q.fromLesson ? lessonLabel(q.fromLesson) : '이전 강') + ' 복습</span>' : '') +
           '<span class="q-tag">단어</span>' +
           '<span class="q-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ 정답' : '✗ 오답') + '</span></div>' +
           '<div class="wt-word-line"><span class="wt-en">' + esc(q.en) + '</span>' +
@@ -2175,7 +2180,7 @@
       var picked = sel !== null && sel !== undefined;
       h += '<div class="q-card" data-q="' + qi + '" id="wtQ' + qi + '">' +
         '<div class="q-card-head"><span class="q-no">Q' + (qi + 1) + '</span>' +
-        (q.isReview ? '<span class="q-badge review">🔁 ' + (q.fromLesson ? q.fromLesson + '강' : '이전 강') + ' 복습</span>' : '') +
+        (q.isReview ? '<span class="q-badge review">🔁 ' + (q.fromLesson ? lessonLabel(q.fromLesson) : '이전 강') + ' 복습</span>' : '') +
         '<span class="q-pick ' + (picked ? 'on' : '') + '">' + (picked ? '✓ 선택 완료' : '답을 골라요') + '</span></div>' +
         '<div class="wt-word-line"><span class="wt-en">' + esc(q.en) + '</span>' +
         '<button class="speaker-btn small" data-act="wt-speak" data-q="' + qi + '" aria-label="발음 듣기">' + I.speaker + '</button>' +
@@ -2201,7 +2206,7 @@
     var letters = optLetters();
     var h = '<div class="q-card' + (graded ? (ok ? ' is-correct' : ' is-wrong') : '') + '" data-q="' + i + '" id="pQ' + i + '">' +
       '<div class="q-card-head"><span class="q-no">Q' + (i + 1) + '</span>' +
-      (type === 'reviewPrev' ? '<span class="q-badge review">🔁 ' + (p.fromLesson ? p.fromLesson + '강' : '이전 강') + ' 복습</span>' : '') +
+      (type === 'reviewPrev' ? '<span class="q-badge review">🔁 ' + (p.fromLesson ? lessonLabel(p.fromLesson) : '이전 강') + ' 복습</span>' : '') +
       (type === 'replaceNoun' ? '<span class="q-badge review">✏️ 밑줄 친 명사 → 대명사</span>' : '') +
       (graded
         ? '<span class="q-tag">' + esc(p.reviewTag || l.quizTag || '연습') + '</span><span class="q-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ 정답' : '✗ 오답') + '</span>'

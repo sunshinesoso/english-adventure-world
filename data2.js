@@ -291,7 +291,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 3,
-          "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣는 문제예요.",
+          "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣는 문제예요.",
           "sentence": "My teachers ___ kind.",
           "options": [
             "is",
@@ -1317,7 +1317,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 3,
-          "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣는 문제예요.",
+          "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣는 문제예요.",
           "sentence": "My friends ___ angry.",
           "options": [
             "is",
@@ -1807,7 +1807,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 13,
-          "q": "13강 복습: 다음 중 일반동사는 무엇일까요?",
+          "q": "3-3 복습: 다음 중 일반동사는 무엇일까요?",
           "sentence": "am · dance · are",
           "options": [
             "am",
@@ -2299,7 +2299,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 14,
-          "q": "14강 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
+          "q": "3-4 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
           "sentence": "My friends ___ up early.",
           "options": [
             "wake",

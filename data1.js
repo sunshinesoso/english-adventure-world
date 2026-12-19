@@ -622,6 +622,7 @@
         },
         {
           "type": "reviewPrev",
+          "fromLesson": 1,
           "q": "1-1 복습: My friend reads a book.에서 '읽다'를 뜻하는 단어는 무엇일까요?",
           "sentence": "My friend reads a book.",
           "options": [
@@ -674,18 +675,16 @@
         {
           "type": "mc",
           "q": "다음 중 복수형이 바르게 된 것은 무엇일까요?",
-          "sentence": "class → ___",
+          "sentence": "bus → ___",
           "options": [
-            "classs",
-            "classes",
-            "classies"
+            "buss",
+            "buses",
+            "busies"
           ],
           "answer": 1,
-          "explain": "s로 끝나는 class에는 -es를 붙여 classes가 돼요. class → classes.",
+          "explain": "s로 끝나는 bus에는 -es를 붙여 buses가 돼요. bus → buses.",
           "reviewTag": "복수형",
-          "relatedWords": [
-            "class"
-          ]
+          "relatedWords": []
         },
         {
           "type": "mc",
@@ -1145,6 +1144,7 @@
         },
         {
           "type": "reviewPrev",
+          "fromLesson": 2,
           "q": "1-2 복습: '학교'를 뜻하는 단어는 무엇일까요?",
           "sentence": "student · school · class",
           "options": [
@@ -1604,6 +1604,7 @@
         },
         {
           "type": "reviewPrev",
+          "fromLesson": 3,
           "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
           "sentence": "The students ___ sad.",
           "options": [
@@ -2128,6 +2129,7 @@
         },
         {
           "type": "reviewPrev",
+          "fromLesson": 4,
           "q": "1-4 복습: 빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "My brothers ___ English.",
           "options": [
@@ -2669,7 +2671,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 1,
-          "q": "1강 복습: My friend reads two books.에서 주어는 무엇일까요?",
+          "q": "1-1 복습: My friend reads two books.에서 주어는 무엇일까요?",
           "sentence": "My friend reads two books.",
           "options": [
             "My friend",
@@ -3143,7 +3145,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 3,
-          "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
+          "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
           "sentence": "The students ___ kind.",
           "options": [
             "is",
@@ -3164,14 +3166,14 @@
             "My",
             "brother",
             "is",
-            "kind."
+            "unhappy."
           ],
-          "kr": "내 남동생은 친절해요.",
-          "explain": "주어 My brother + be동사 is + 상태를 설명하는 kind 순서예요.",
+          "kr": "내 남동생은 행복하지 않아요.",
+          "explain": "주어 My brother + be동사 is + un-이 붙은 unhappy 순서예요. un-은 '반대'의 뜻을 더해요. My brother is unhappy. = 내 남동생은 행복하지 않아요.",
           "reviewTag": "단어",
           "relatedWords": [
-            "happy",
-            "unhappy"
+            "unhappy",
+            "happy"
           ]
         }
       ],
@@ -3247,17 +3249,17 @@
         {
           "type": "arrange",
           "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
-          "kr": "내 여동생은 친절해요.",
+          "kr": "내 여동생은 부주의해요.",
           "tokens": [
             "My",
             "sister",
             "is",
-            "kind."
+            "careless."
           ],
-          "explain": "주어 My sister + be동사 is + 상태를 설명하는 kind 순서예요.",
+          "explain": "주어 My sister + be동사 is + care에 -less가 붙은 careless 순서예요. -less는 '~이 없는'이라는 뜻을 더해요. My sister is careless. = 내 여동생은 부주의해요.",
           "reviewTag": "접미사",
           "relatedWords": [
-            "kind"
+            "careless"
           ]
         }
       ],
@@ -3648,7 +3650,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 3,
-          "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
+          "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
           "sentence": "My dog ___ cute.",
           "options": [
             "are",
@@ -4080,14 +4082,14 @@
         {
           "type": "blank",
           "q": "문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요. (우산)",
-          "sentence": "It is very cold. I open my ___.",
+          "sentence": "It is raining. I open my ___.",
           "options": [
             "umbrella",
             "apple",
             "book"
           ],
           "answer": 0,
-          "explain": "눈이나 비가 올 때 펴는 물건은 umbrella, '우산'이에요.",
+          "explain": "비가 오는 상황이에요. 비가 올 때 펴는 물건은 umbrella, '우산'이에요. It is raining. I open my umbrella. = 비가 와요. 나는 우산을 펴요.",
           "reviewTag": "문맥",
           "relatedWords": [
             "umbrella"
@@ -4164,7 +4166,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 3,
-          "q": "3강 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
+          "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
           "sentence": "My friends ___ happy.",
           "options": [
             "are",
@@ -4687,7 +4689,7 @@
         {
           "type": "reviewPrev",
           "fromLesson": 9,
-          "q": "9강 복습: 문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요.",
+          "q": "2-4 복습: 문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요.",
           "sentence": "My dog is ___. He drinks water.",
           "options": [
             "thirsty",
