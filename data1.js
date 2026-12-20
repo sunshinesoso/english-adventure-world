@@ -1588,7 +1588,7 @@
         },
         {
           "type": "choice",
-          "q": "빈칸에 알맞은 말은 무엇일까요?",
+          "q": "빈칸에 알맞은 말을 골라 넣어요. (자다)",
           "sentence": "We ___ at night.",
           "options": [
             "sleep",
@@ -4115,10 +4115,10 @@
         },
         {
           "type": "sort",
-          "q": "사람이 느끼는 것과 사물·날씨에 쓰는 말로 나누어 보세요.",
+          "q": "사람이 느끼는 것과 날씨·물건에 쓰는 말로 나누어 보세요.",
           "groups": [
             "사람이 느끼는 것",
-            "사물·날씨"
+            "날씨·물건"
           ],
           "items": [
             {
@@ -4138,7 +4138,7 @@
               "g": 1
             }
           ],
-          "explain": "excited·tired는 사람이 느끼는 말이에요. cold는 날씨에, umbrella는 물건에 쓰는 말이에요.",
+          "explain": "excited·tired는 사람이 느끼는 말이에요. cold는 'It is cold.'처럼 날씨에, umbrella는 물건에 쓰는 말이에요.",
           "reviewTag": "단어",
           "relatedWords": [
             "excited",
