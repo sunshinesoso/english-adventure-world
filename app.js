@@ -3442,9 +3442,76 @@
   if (speechSupported && window.speechSynthesis.getVoices) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
   if (speechSupported) { try { window.speechSynthesis.onvoiceschanged = function () {}; } catch (e) {} }
 
+  /* ================= 🧹 옛 4~8주차 스텁 기록 자동 초기화 (A안 · 1회성) ================= */
+  // 4주차 배포 전 라이브(89ee527)에는 4-1~8-5가 옛 스텁으로 있었고 새 앱과 같은 저장 키(eaw_done_4-1 등)를 썼다.
+  // 배포 후 처음 실행할 때 1회만: 4-1~4-5의 옛 스텁 기록과 잠겨 있는 5-1~8-5의 모든 기록을 지운다.
+  //  - 원본은 가족 동기화 대상이 아닌 기기 로컬 키(legacy_w4_backup_v1)에 백업한다.
+  //  - 삭제는 store.del()로 해서 클라우드(eaw_progress)에도 삭제 표시(tombstone)가 전파된다.
+  //  - 옛 완료 강 수 × 100 XP만큼 eaw_xp에서 차감한다(0 미만 없음). 1~3주차(1-1~3-5) 기록·오답·XP는 건드리지 않는다.
+  //  - 새 4주차 기록(practice_4-x === '7' 또는 T0 이후 시각의 done/quiz/오답)만 있는 기기와
+  //    이미 마이그레이션한 기기(legacy_w4_migrated_v1)는 건드리지 않는다.
+  var LEGACY_MIGRATE_KEY = 'legacy_w4_migrated_v1';  // 기기 로컬 마커 (eaw_ 접두사가 아니어서 동기화 제외)
+  var LEGACY_BACKUP_KEY = 'legacy_w4_backup_v1';     // 지운 원본 보관 (동기화 제외)
+  var LEGACY_W4_T0 = Date.parse('2026-12-22T00:00:00+09:00');  // 배포 기준 시각 T0 (이 시각 전 4주차 기록 = 옛 스텁)
+  var LEGACY_W4_IDS = ['4-1', '4-2', '4-3', '4-4', '4-5', '5-1', '5-2', '5-3', '5-4', '5-5', '6-1', '6-2', '6-3', '6-4', '6-5', '7-1', '7-2', '7-3', '7-4', '7-5', '8-1', '8-2', '8-3', '8-4', '8-5'];
+  function legacyWrongKeysOf(lid) { return store.keys(P + 'wrong_' + lid + '_'); }
+  function legacyLessonKeysOf(lid) {
+    return [P + 'done_' + lid, P + 'quiz_' + lid, P + 'practice_' + lid, P + 'visited_words_' + lid, P + 'audio_done_' + lid, P + 'speak_' + lid];
+  }
+  // 4-1~4-5 기록이 새 4주차 것인가: 연습 7문항(practice_4-x === '7') 또는 T0 이후 시각의 기록(또는 새 앱에만 있는 말하기 기록)
+  function legacyIsNewW4(lid) {
+    var pr = store.get(P + 'practice_' + lid, '');
+    if (pr === '7') return true;    // 새 4주차 연습 7문항
+    if (pr === '3') return false;   // 옛 스텁 연습 3문항 — 시각과 무관하게 옛 기록
+    var d = store.get(P + 'done_' + lid, '');
+    if (d) { var dt = Date.parse(d); if (isFinite(dt) && dt >= LEGACY_W4_T0) return true; }
+    var q = getQuizRecord(lid);
+    if (q && Number(q.at) >= LEGACY_W4_T0) return true;
+    var wks = legacyWrongKeysOf(lid);
+    for (var i = 0; i < wks.length; i++) {
+      try { var w = JSON.parse(store.get(wks[i], 'null')); if (w && Number(w.at) >= LEGACY_W4_T0) return true; } catch (e) {}
+    }
+    if (store.get(P + 'speak_' + lid, null) !== null) return true;
+    return false;
+  }
+  // 4-1~4-5 한 강의 옛 스텁 기록이 남아 있는가 (새 기록은 제외)
+  function legacyIsOldW4(lid) {
+    if (legacyIsNewW4(lid)) return false;
+    if (store.get(P + 'practice_' + lid, '') === '3') return true;   // 옛 스텁 연습 3문항
+    var keys = legacyLessonKeysOf(lid).concat(legacyWrongKeysOf(lid));
+    for (var i = 0; i < keys.length; i++) if (store.get(keys[i], null) !== null) return true;
+    return false;
+  }
+  function legacyW4Migrate() {
+    try {
+      if (localStorage.getItem(LEGACY_MIGRATE_KEY)) return false;   // 이미 1회 실행함 (멱등)
+      var removed = {}, keys = [], oldDone = 0;
+      LEGACY_W4_IDS.forEach(function (lid) {
+        if (lid.indexOf('4-') === 0 && !legacyIsOldW4(lid)) return;   // 새 4주차 기록(또는 기록 없음)은 유지
+        legacyLessonKeysOf(lid).concat(legacyWrongKeysOf(lid)).forEach(function (k) {
+          var v = store.get(k, null);
+          if (v === null) return;
+          removed[k] = v; keys.push(k);
+          if (k === P + 'done_' + lid) oldDone++;
+        });
+      });
+      var xpBefore = getXp();
+      var deducted = oldDone * XP_PER_LESSON;
+      var xpAfter = Math.max(0, xpBefore - deducted);
+      if (keys.length) {
+        localStorage.setItem(LEGACY_BACKUP_KEY, JSON.stringify({ v: 1, at: new Date().toISOString(), xpBefore: xpBefore, xpAfter: xpAfter, deducted: deducted, keys: removed }));
+      }
+      keys.forEach(function (k) { store.del(k); });   // 삭제 표시(tombstone)가 가족 동기화 클라우드에도 전파된다
+      if (deducted > 0) store.set(P + 'xp', xpAfter);
+      localStorage.setItem(LEGACY_MIGRATE_KEY, JSON.stringify({ v: 1, at: new Date().toISOString(), removed: keys.length, deducted: deducted }));
+      return keys.length > 0;
+    } catch (e) { return false; }
+  }
+
   /* ================= boot ================= */
   function boot() {
     syncLoad();
+    legacyW4Migrate();
     var role = store.get(roleKey(), '');
     if (role === 'student' || role === 'guardian') {
       state.role = role;
