@@ -3107,6 +3107,7 @@
     h += '<p class="mc-cap">' + esc(c.diagramCap) + '</p>';
     h += '<div class="mc-goal"><b>이걸 배우면</b> ' + esc(c.goal) + '</div>';
     h += '<div class="mc-intro">' + esc(c.intro) + '</div>';
+    if (c.keys && c.keys.length) { h += '<div class="mc-box mc-keys" data-testid="math-concept-keys"><h3>먼저 콕! 핵심 ' + c.keys.length + '줄</h3>' + c.keys.map(function (kt) { return '<div class="mc-key"><span>✓</span>' + esc(kt) + '</div>'; }).join('') + '</div>'; }
     h += '<div class="mc-sections">';
     c.sections.forEach(function (s, i) {
       h += '<section class="mc-sec"><h3><span class="mc-num">' + (i + 1) + '</span>' + esc(s.h) + '</h3>' +

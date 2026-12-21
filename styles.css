@@ -1831,6 +1831,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin-top: 14px; padding: 14px 15px; border-radius: 16px; background: var(--m-orange-soft); border-left: 4px solid var(--m-orange);
   font-size: 15px; line-height: 1.8; color: #2F2013; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere;
 }
+.mc-box.mc-keys { margin-top: 14px; background: #FFF7E6; border: 1.5px solid #F6D9A0; padding: 13px 14px 12px; }
+.mc-keys h3 { color: #8A5A00; }
+.mc-key { display: flex; gap: 7px; font-size: 14px; line-height: 1.6; color: #4A3610; font-weight: 700; margin-top: 6px; word-break: keep-all; overflow-wrap: anywhere; }
+.mc-key span { flex: 0 0 auto; color: #D99A1E; font-weight: 800; }
 .mc-sections { margin-top: 6px; }
 .mc-sec { margin-top: 22px; }
 .mc-sec h3 {
