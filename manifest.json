@@ -1,6 +1,6 @@
 {
-  "name": "English Adventure World",
-  "short_name": "English World",
+  "name": "English & Math Adventure World",
+  "short_name": "English & Math",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

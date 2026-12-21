@@ -1720,3 +1720,200 @@ ul { margin: 0; padding: 0; list-style: none; }
   /* 오늘의 이야기 2단: 지문 상자도 오른쪽 칸에 */
   .lec-body:has(.story-img) > .passage-box { grid-column: 2; margin-top: 0; }
 }
+
+/* ================= 🧮 중1 수학 챌린지 (오렌지 톤 · 영어 40강 진도와 분리) ================= */
+:root {
+  --m-orange: #EA580C;
+  --m-orange-d: #C2410C;
+  --m-orange-deep: #7C2D12;
+  --m-orange-soft: #FFF4E8;
+  --m-orange-line: #FDBA74;
+  --m-cream: #FFF8F0;
+}
+#tabbar [data-tab="math"].active { color: var(--m-orange-d); }
+.brand.brand-lm { font-size: 15.5px; line-height: 1.16; letter-spacing: -.02em; }
+
+/* 홈 — 중1 수학 챌린지 카드 */
+.math-home-card {
+  display: block; width: calc(100% - 36px); margin: 14px 18px 0; text-align: left;
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+  border: 1.5px solid var(--m-orange-line); border-radius: var(--r-lg);
+  padding: 15px 14px 14px; box-shadow: 0 6px 18px rgba(234, 88, 12, .10);
+  transition: transform .08s ease;
+}
+.math-home-card:active { transform: scale(.985); }
+.mh-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mh-tag {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+  background: var(--m-orange); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+}
+.mh-pct { font-size: 11.5px; font-weight: 800; color: var(--m-orange-d); white-space: nowrap; }
+.mh-title { display: block; font-size: 17px; font-weight: 800; color: var(--m-orange-deep); letter-spacing: -.02em; margin-top: 8px; }
+.mh-sub { display: block; font-size: 12px; color: #9A3412; font-weight: 600; margin-top: 3px; line-height: 1.45; }
+.mh-units { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.mh-unit { display: block; background: rgba(255, 255, 255, .88); border: 1px solid #FED7AA; border-radius: 10px; padding: 7px 9px 8px; min-width: 0; }
+.mh-ut { display: block; font-size: 12px; font-weight: 800; color: var(--m-orange-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-ut b {
+  display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #FDBA74; color: #7C2D12;
+  font-size: 10px; text-align: center; line-height: 16px; margin-right: 2px;
+}
+.mh-us { display: block; font-size: 10.5px; color: var(--m-orange-d); font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-ubar { display: block; height: 4px; border-radius: 3px; background: #FFE4C7; margin-top: 5px; overflow: hidden; }
+.mh-ubar i { display: block; height: 100%; border-radius: 3px; background: var(--m-orange); }
+.mh-cta {
+  display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 11px; height: 42px; border-radius: 12px;
+  background: var(--m-orange); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.01em;
+}
+
+/* 중1 수학 목록 */
+.math-screen { background: linear-gradient(180deg, #FFF3E4 0%, var(--bg) 22%); padding-bottom: 18px; }
+.math-head .brand { color: var(--m-orange-deep); }
+.math-hero {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 100%); color: #fff; border-radius: 22px;
+  padding: 16px 16px 15px; box-shadow: 0 10px 22px rgba(234, 88, 12, .22);
+}
+.math-hero .mh-tag { background: rgba(255, 255, 255, .22); }
+.math-hero .mh-t { font-size: 19px; font-weight: 800; letter-spacing: -.02em; margin-top: 8px; }
+.math-hero .mh-d { font-size: 12.5px; opacity: .95; margin-top: 4px; line-height: 1.5; font-weight: 600; }
+.math-hero .mh-line { font-size: 13px; margin-top: 10px; font-weight: 700; }
+.math-hero .mh-line b { font-size: 20px; font-weight: 800; }
+.math-hero .mh-line span { opacity: .92; font-weight: 600; font-size: 12px; }
+.math-bar { height: 8px; border-radius: 6px; background: rgba(255, 255, 255, .28); overflow: hidden; margin-top: 8px; }
+.math-bar i { display: block; height: 100%; border-radius: 6px; background: #fff; transition: width .5s ease; }
+.math-screen .section-title { color: #4A2A12; }
+.math-screen .section-title .more { color: var(--m-orange-d); }
+.math-unit-card {
+  background: #fff; border-radius: var(--r-md); box-shadow: var(--shadow); padding: 13px 13px 12px;
+  margin-bottom: 11px; border: 1px solid #FDE6CC;
+}
+.mu-main { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; }
+.mu-no {
+  width: 34px; height: 34px; border-radius: 11px; background: var(--m-orange-soft); color: var(--m-orange-d);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; flex: 0 0 auto; border: 1.5px solid #FED7AA;
+}
+.mu-meta { flex: 1 1 auto; min-width: 0; }
+.mu-t { display: block; font-size: 16px; font-weight: 800; color: #3B1F0B; letter-spacing: -.02em; }
+.mu-s { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.mu-bar { display: block; height: 6px; border-radius: 4px; background: #FFE9D2; margin-top: 8px; overflow: hidden; }
+.mu-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #F97316, #FDBA74); }
+.mu-stat { display: block; font-size: 11.5px; color: #8A6A52; font-weight: 600; margin-top: 6px; }
+.mu-stat b { color: var(--m-orange-d); }
+.mu-stat em { font-style: normal; color: #B91C1C; font-weight: 800; }
+.mu-chev { color: #D6B99C; flex: 0 0 auto; display: inline-flex; }
+.mu-chev svg { width: 20px; height: 20px; }
+.mu-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.mu-p { flex: 1 1 auto; min-width: 0; height: 40px; font-size: 13px; border-radius: 12px; padding: 0 10px; white-space: normal; line-height: 1.2; }
+.mu-s2 { flex: 0 0 auto; }
+.btn.mu-wrong { flex: 0 0 auto; height: 40px; font-size: 13px; border-radius: 12px; padding: 0 12px; background: #FEF2F2; color: #B91C1C; border: 1.5px solid #FCA5A5; }
+.btn.math-primary { background: var(--m-orange); color: #fff; box-shadow: 0 8px 18px rgba(234, 88, 12, .24); }
+.btn.math-primary:active { background: var(--m-orange-d); }
+.math-foot { font-size: 11.5px; color: var(--muted); line-height: 1.6; font-weight: 600; margin: 14px 4px 0; }
+.math-foot b { color: var(--m-orange-d); }
+
+/* 한 입 개념 */
+.math-concept-screen { padding-bottom: 0; }
+.math-concept-body { padding: 18px 18px 160px; }
+.mc-kicker {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px;
+  background: var(--m-orange-soft); color: var(--m-orange-d); font-size: 11.5px; font-weight: 800; border: 1px solid #FED7AA;
+}
+.mc-title { font-size: 28px; font-weight: 800; letter-spacing: -.03em; color: #2B1405; margin-top: 9px; }
+.mc-sub { font-size: 13.5px; color: #8A6A52; font-weight: 600; margin-top: 3px; }
+.mc-goal {
+  margin-top: 14px; padding: 12px 13px; border-radius: 14px; background: #fff; border: 1.5px solid #FDE6CC;
+  font-size: 13.5px; line-height: 1.55; color: #3B2A1A; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere;
+}
+.mc-goal b { color: var(--m-orange-d); margin-right: 4px; }
+.mc-diagram { margin-top: 14px; background: #fff; border-radius: 20px; padding: 8px; box-shadow: var(--shadow); border: 1px solid #FDE6CC; }
+.mc-diagram svg { display: block; width: 100%; height: auto; }
+.mc-cap { font-size: 12px; color: #8A6A52; line-height: 1.55; font-weight: 600; margin: 8px 4px 0; word-break: keep-all; overflow-wrap: anywhere; }
+.mc-intro {
+  margin-top: 14px; padding: 14px 15px; border-radius: 16px; background: var(--m-orange-soft); border-left: 4px solid var(--m-orange);
+  font-size: 15px; line-height: 1.8; color: #2F2013; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere;
+}
+.mc-sections { margin-top: 6px; }
+.mc-sec { margin-top: 22px; }
+.mc-sec h3 {
+  display: flex; align-items: flex-start; gap: 9px; font-size: 17.5px; font-weight: 800; letter-spacing: -.02em;
+  color: #2B1405; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere;
+}
+.mc-num {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--m-orange); color: #fff;
+  font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.mc-sec p {
+  font-size: 15px; line-height: 1.85; color: #2F2013; margin-top: 9px; font-weight: 500;
+  word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -.005em;
+}
+.mc-box { margin-top: 22px; padding: 15px 15px 14px; border-radius: 18px; }
+.mc-box h3 { font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 4px; }
+.mc-steps { background: #fff; border: 1.5px solid #FDE6CC; box-shadow: var(--shadow-sm); }
+.mc-steps h3 { color: var(--m-orange-d); }
+.mc-steps ol { margin: 8px 0 0; padding-left: 22px; }
+.mc-steps li { font-size: 14px; line-height: 1.7; color: #2F2013; font-weight: 500; margin-top: 6px; word-break: keep-all; overflow-wrap: anywhere; }
+.mc-traps { background: #FEF5F5; border: 1.5px solid #F9D5D5; }
+.mc-traps h3 { color: #B91C1C; }
+.mc-trap { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #F3C8C8; }
+.mc-trap:first-of-type { border-top: 0; padding-top: 4px; }
+.mc-trap b { display: block; font-size: 13.5px; font-weight: 800; color: #9F1D1D; word-break: keep-all; overflow-wrap: anywhere; }
+.mc-trap p { font-size: 13.5px; line-height: 1.65; color: #4B2A2A; margin-top: 3px; font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
+.mc-examples { background: #fff; border: 1.5px solid #FDE6CC; box-shadow: var(--shadow-sm); }
+.mc-examples h3 { color: var(--m-orange-d); }
+.mc-ex { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #F3DCC3; }
+.mc-ex:first-of-type { border-top: 0; padding-top: 6px; margin-top: 4px; }
+.mc-ex-q { font-size: 14px; font-weight: 800; color: #2B1405; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.mc-ex-q span {
+  display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 7px; background: var(--m-orange-soft);
+  color: var(--m-orange-d); font-size: 11.5px; font-weight: 800;
+}
+.mc-ex-steps { margin: 7px 0 0; padding-left: 20px; }
+.mc-ex-steps li { font-size: 13.5px; line-height: 1.65; color: #3B2A1A; font-weight: 500; margin-top: 3px; word-break: keep-all; overflow-wrap: anywhere; }
+.mc-ex-a { margin-top: 7px; font-size: 13.5px; color: #14532D; font-weight: 700; }
+.mc-ex-a b { font-size: 15px; font-weight: 800; color: #065F46; }
+.mc-summary { background: #FFF7E6; border: 1.5px solid #F6D9A0; }
+.mc-summary h3 { color: #8A5A00; }
+.mc-sum { display: flex; gap: 7px; font-size: 13.5px; line-height: 1.6; color: #4A3610; font-weight: 600; margin-top: 7px; word-break: keep-all; overflow-wrap: anywhere; }
+.mc-sum span { flex: 0 0 auto; color: #D99A1E; font-weight: 800; }
+.math-dock { padding-bottom: calc(env(safe-area-inset-bottom) + 16px); }
+
+/* 문제 풀기 */
+.math-quiz-head { gap: 4px; }
+.math-recon-btn {
+  flex: 0 0 auto; height: 34px; padding: 0 10px; border-radius: 10px; background: var(--m-orange-soft);
+  color: var(--m-orange-d); border: 1.5px solid var(--m-orange-line); font-size: 12px; font-weight: 800; white-space: nowrap; letter-spacing: -.02em;
+}
+.math-recon-btn:active { background: #FFE6CC; }
+.mq-progress { display: flex; gap: 4px; padding: 8px 20px 0; }
+.mq-progress i { flex: 1 1 0; height: 5px; border-radius: 3px; background: #F3DFC9; }
+.mq-progress i.ok { background: #16A34A; }
+.mq-progress i.miss { background: #F87171; }
+.mq-progress i.cur { background: var(--m-orange); box-shadow: 0 0 0 2px rgba(234, 88, 12, .16); }
+.math-quiz-body { padding-top: 16px; }
+.mq-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.mq-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 8px; background: var(--m-orange); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
+.mq-tag.soft { background: var(--m-orange-soft); color: var(--m-orange-d); border: 1px solid #FED7AA; }
+.mq-q { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: #22140A; margin-top: 12px; word-break: keep-all; overflow-wrap: anywhere; }
+.math-quiz-body .quiz-options { margin-top: 16px; }
+.math-quiz-body .opt .txt { word-break: keep-all; overflow-wrap: anywhere; }
+.math-quiz-body .feedback .fb-t { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 결과 · 오답 해설 */
+.math-result-screen { padding-bottom: 0; }
+.math-result-screen .result-desc b { color: var(--m-orange-d); }
+.res-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.res-badge.ok { background: var(--green-bg); color: var(--green-d); }
+.res-badge.bad { background: var(--red-bg); color: #B33A3A; }
+.math-review-card.is-ok { border-left: 4px solid #6FCB97; }
+.math-review-card.is-bad { border-left: 4px solid #F87171; }
+.math-review-card .tg.soft { background: #F1F5F9; color: #5B6B7E; }
+.math-review-card .exp { word-break: keep-all; overflow-wrap: anywhere; }
+.math-review-card .q { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 개념 다시 보기 시트 */
+.sheet .math-sheet-concept { margin-top: 10px; }
+.sheet .math-sheet-concept .mc-diagram { box-shadow: none; }
+.sheet .math-sheet-concept .mc-title { display: none; }
+
+/* 결과 화면: 오답 해설을 길게 읽은 뒤 아래 버튼을 누르도록 결과 도크는 고정하지 않는다 */
+.math-result-screen .cta-dock { position: static; background: none; padding-top: 6px; padding-left: 0; padding-right: 0; padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
+.math-result-screen .page-pad { padding-bottom: 6px; }

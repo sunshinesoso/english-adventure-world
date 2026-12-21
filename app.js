@@ -1,4 +1,4 @@
-/* English Adventure World — app logic */
+/* English & Math Adventure World — app logic (영어 40강 + 중1 수학 131문항) */
 (function () {
   'use strict';
 
@@ -317,7 +317,9 @@
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.3 7V4.8h5.4V7"/><path d="M6.5 7l.9 12.2h9.2L17.5 7"/><path d="M10.2 11v4.5M13.8 11v4.5"/></svg>',
     logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10"/><path d="M9.5 12h10.5M16 7.8l4.2 4.2L16 16.2"/></svg>',
     cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 18.3h9.7a3.8 3.8 0 0 0 .3-7.6 5.6 5.6 0 0 0-10.7-1.1A3.6 3.6 0 0 0 7.4 18.3z"/></svg>',
-    compass: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 7.5v4M32 52.5v4M7.5 32h4M52.5 32h4M14.7 14.7l2.8 2.8M46.5 46.5l2.8 2.8M49.3 14.7l-2.8 2.8M17.5 46.5l-2.8 2.8"/><path d="M22.5 41.5l7.2-16.6 16.6-7.2-7.2 16.6-16.6 7.2z" fill="currentColor" fill-opacity=".14"/><path d="M29.7 24.9l9.4 9.4"/><path d="M22.5 41.5l4.4-4.4M37.3 26.9l4.4-4.4"/></svg>'
+    compass: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M32 7.5v4M32 52.5v4M7.5 32h4M52.5 32h4M14.7 14.7l2.8 2.8M46.5 46.5l2.8 2.8M49.3 14.7l-2.8 2.8M17.5 46.5l-2.8 2.8"/><path d="M22.5 41.5l7.2-16.6 16.6-7.2-7.2 16.6-16.6 7.2z" fill="currentColor" fill-opacity=".14"/><path d="M29.7 24.9l9.4 9.4"/><path d="M22.5 41.5l4.4-4.4M37.3 26.9l4.4-4.4"/></svg>',
+    calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="3.2"/><rect x="7.6" y="6" width="8.8" height="3.6" rx="1"/><path d="M8.2 13.2h.01M12 13.2h.01M15.8 13.2h.01M8.2 16.8h.01M12 16.8h.01M15.8 16.8h.01"/></svg>',
+    calcFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 3h9A3.5 3.5 0 0 1 20 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 17.5v-11A3.5 3.5 0 0 1 7.5 3zm.5 3.2a1 1 0 0 0 0 2h8a1 1 0 0 0 0-2H8zm.4 5.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm3.6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm3.6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM8.4 15.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm3.6 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2zm3.6 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2z"/></svg>'
   };
 
   /* ---------------- state ---------------- */
@@ -356,7 +358,7 @@
   var TUTOR_LIMIT_MSG = '오늘은 더 이상 대답할 수 없어! 내일 다시 질문해 줘 😊';
   var TUTOR_OFFLINE_MSG = 'AI 튜터 연결 준비 중이에요! 웹앱에서 곧 사용할 수 있어요.';
   var TUTOR_ERROR_MSG = '지금 튜터가 잠깐 쉬고 있어요. 조금 뒤에 다시 물어봐 줘!';
-  var TUTOR_GREETING = '안녕! 나는 English Adventure World의 영어 튜터야 🤖 영어 단어·문법·발음, 그리고 오늘 배우는 강의 내용이 궁금하면 뭐든 물어봐!';
+  var TUTOR_GREETING = '안녕! 나는 English & Math Adventure World의 영어 튜터야 🤖 영어 단어·문법·발음, 그리고 오늘 배우는 강의 내용이 궁금하면 뭐든 물어봐!';
   var TUTOR_CHIPS = ['이 단어 뜻이 뭐야?', '현재형과 과거형 차이', '이 문장 해석해 줘'];
   var tutorState = { msgs: [], busy: false, dirty: false };
 
@@ -1007,7 +1009,7 @@
     if (params) for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) state[k] = params[k];
   }
   function pushAndRoute(route, params) {
-    navStack.push({ route: state.route, weekId: state.weekId, tab: state.tab });
+    navStack.push({ route: state.route, weekId: state.weekId, tab: state.tab, mathUnitId: state.mathUnitId });
     setRoute(route, params);
     render();
   }
@@ -1022,6 +1024,7 @@
     try { sessionStorage.setItem('eaw_tab', tab); } catch (e) {}
     if (tab === 'home') setRoute('home');
     else if (tab === 'lectures') setRoute('lectures');
+    else if (tab === 'math') setRoute('math');
     else if (tab === 'record') setRoute('report');
     else if (tab === 'profile') setRoute('profile');
     render();
@@ -1895,7 +1898,7 @@
 
   function tabbarHTML() {
     if (!state.role || state.role === 'guardian') return '';
-    if (['home', 'lectures', 'report', 'profile'].indexOf(state.route) === -1) return '';
+    if (['home', 'lectures', 'math', 'report', 'profile'].indexOf(state.route) === -1) return '';
     var t = state.tab;
     function item(id, label, icon, fill) {
       var on = t === id;
@@ -1903,6 +1906,7 @@
     }
     return item('home', '홈', I.home, I.homeFill) +
       item('lectures', '강의', I.book, I.bookFill) +
+      item('math', '중1 수학', I.calc, I.calcFill) +
       item('record', '학습기록', I.noteFill, I.noteFill) +
       item('profile', '내 정보', I.user, I.userFill);
   }
@@ -1911,8 +1915,8 @@
     return '<div class="login-screen">' +
       '<div class="login-top">' +
       '<div class="login-compass">' + I.compass + '</div>' +
-      '<h1 class="login-title">English<br>Adventure World</h1>' +
-      '<p class="login-sub">중학교 영어, 지금부터 차근차근</p>' +
+      '<h1 class="login-title">English &amp; Math<br>Adventure World</h1>' +
+      '<p class="login-sub">중학교 영어·수학, 지금부터 차근차근</p>' +
       '</div>' +
       '<div class="login-hero"><img src="assets/img/login-hero.jpg" alt=""></div>' +
       '<div class="login-bottom">' +
@@ -1928,10 +1932,10 @@
     var next = nextLesson();
     var wc = wrongCount();
     var h = '<div class="screen home-screen anim-in">' +
-      '<div class="home-header"><div class="brand">English Adventure World</div>' +
+      '<div class="home-header"><div class="brand brand-lm">English &amp; Math<br>Adventure World</div>' +
       '<div class="hh-actions">' + syncChipHTML() +
       '<button class="icon-btn" data-act="open-notices" aria-label="알림">' + I.bell + '</button></div></div>' +
-      '<div class="home-greeting"><h1>오늘도<br>영어 탐험을 시작해요! <span class="wave">👋</span></h1></div>' +
+      '<div class="home-greeting"><h1>오늘도<br>영어·수학 탐험을 시작해요! <span class="wave">👋</span></h1></div>' +
       '<div class="level-card">' +
       '<div class="hex-thumb"><img src="assets/img/login-hero.jpg" alt=""></div>' +
       '<div class="level-info">' +
@@ -1940,7 +1944,7 @@
       '<div class="bar"><i style="width:' + li.pct + '%"></i></div>' +
       '</div></div>';
 
-    h += '<div class="today-card"><h3>오늘의 학습</h3>';
+    h += '<div class="today-card"><h3>오늘의 영어 학습</h3>';
     if (next) {
       h += '<button class="today-inner" data-act="open-lesson" data-id="' + next.id + '">' +
         '<span class="today-icon">' + I.bookOpen + '</span>' +
@@ -1961,6 +1965,21 @@
         '<span class="sub" style="display:block">멋진 탐험가예요. 오답 노트를 복습해 보세요.</span></span></div>';
     }
     h += '</div>';
+
+    // 🧮 중1 수학 챌린지 — 영어 40강 진도·XP와 분리된 별도 카드(오렌지 톤)
+    var msAll = mathAllStats();
+    h += '<button class="math-home-card" data-act="math-open">' +
+      '<span class="mh-tag-row"><span class="mh-tag">별도 진도 · 중1 수학 ' + mathTotalQ() + '문항</span><span class="mh-pct">' + msAll.ok + ' / ' + msAll.total + ' 마스터</span></span>' +
+      '<span class="mh-title">🧮 지훈이 중1 수학 챌린지</span>' +
+      '<span class="mh-sub">영어 진도·XP와 섞이지 않고 5개 유형을 따로 풀어요</span>' +
+      '<span class="mh-units">' + mathUnits().map(function (u) {
+        var st = mathStats(u);
+        return '<span class="mh-unit"><span class="mh-ut"><b>' + u.no + '</b> ' + esc(u.title) + '</span>' +
+          '<span class="mh-us">' + st.ok + '/' + st.total + (st.wrong ? ' · 오답 ' + st.wrong : ' · ' + (st.seen ? '개념 봄' : '개념 전')) + '</span>' +
+          '<span class="mh-ubar"><i style="width:' + st.pct + '%"></i></span></span>';
+      }).join('') + '</span>' +
+      '<span class="mh-cta">개념 보고 중1 수학 풀기 <span class="arrow">→</span></span>' +
+      '</button>';
 
     if (state.role !== 'guardian') {
       h += '<button class="tutor-card" data-act="tutor-open">' +
@@ -2863,12 +2882,12 @@
     var guardian = state.role === 'guardian';
     if (guardian) {
       return '<div class="screen anim-in" style="background:linear-gradient(180deg,#E9F0FB 0%,var(--bg) 26%)">' +
-        '<div class="home-header" style="padding-left:20px"><div class="brand">English Adventure World</div>' +
+        '<div class="home-header" style="padding-left:20px"><div class="brand brand-lm">English &amp; Math<br>Adventure World</div>' +
         '<div class="hh-actions">' + syncChipHTML(true) +
         '<button class="icon-btn" data-act="logout" aria-label="로그아웃">' + I.logout + '</button></div></div>' +
         '<div class="pad" style="padding-top:8px"><span class="guardian-chip">' + I.shield + ' 보호자 모드</span>' +
         '<h1 class="page-title" style="font-size:25px;margin-top:10px">학습 리포트</h1>' +
-        '<p style="font-size:13.5px;color:var(--muted);font-weight:600;margin-top:6px">' + esc(getNickname()) + ' · 예비중1 · 중학교 영어 첫걸음</p></div>' +
+        '<p style="font-size:13.5px;color:var(--muted);font-weight:600;margin-top:6px">' + esc(getNickname()) + ' · 예비중1 · 중학교 영어·수학 첫걸음</p></div>' +
         '<div class="page-pad" style="padding-top:14px">' + statsHTML() +
         '<div class="guardian-note">' + I.shield + '&nbsp; ' + (syncState.key ? '같은 가족 코드를 넣은 기기끼리 학습 기록이 저절로 맞춰져요. 아이 기기에서 학습한 내용이 이 화면에도 나타나요.' : '학습 기록은 이 기기의 미니앱에 저장돼요. 아이가 같은 기기에서 학습하면 이 화면에 바로 반영돼요.') + '</div>' +
         syncCardHTML() +
@@ -2928,7 +2947,7 @@
       '<div class="page-pad" style="padding-top:10px">' +
       '<div class="card"><div class="profile-card">' +
       '<div class="avatar">' + (nick ? esc(nick.slice(0, 1)) : '🧭') + '</div>' +
-      '<div style="flex:1;min-width:0"><div class="nm">' + esc(nick) + '</div><div class="ds">예비중1 · 중학교 영어 첫걸음</div>' +
+      '<div style="flex:1;min-width:0"><div class="nm">' + esc(nick) + '</div><div class="ds">예비중1 · 중학교 영어·수학 첫걸음</div>' +
       '<div class="ds" style="margin-top:4px">Lv. ' + li.level + ' · ' + li.total + ' XP · 완료 ' + doneCount() + ' / 40강</div></div>' +
       '</div>';
     if (state.editingName) {
@@ -2946,7 +2965,324 @@
       '<button class="menu-row danger" data-act="reset-data"><span class="mi">' + I.trash + '</span><span class="mt">학습 데이터 초기화<small>XP · 완료 강의 · 오답 노트 모두 지우기</small></span></button>' +
       '<button class="menu-row" data-act="logout"><span class="mi">' + I.logout + '</span><span class="mt">로그아웃</span></button>' +
       '</div>' +
-      '<div class="app-foot">English Adventure World<br>8주 40강 · 강의당 +100 XP · 500 XP마다 레벨 업<br>학습 기록은 ' + (syncState.key ? '가족 코드(' + esc(syncState.key) + ')로 연동된 클라우드와 이 기기에 저장돼요' : '이 미니앱(기기)에 저장돼요') + '</div>' +
+      '<div class="app-foot">English &amp; Math Adventure World<br>영어 8주 40강 + 중1 수학 5유형 131문항 · 강의당 +100 XP · 500 XP마다 레벨 업<br>학습 기록은 ' + (syncState.key ? '가족 코드(' + esc(syncState.key) + ')로 연동된 클라우드와 이 기기에 저장돼요' : '이 미니앱(기기)에 저장돼요') + '</div>' +
+      '</div></div>';
+    return h;
+  }
+
+  /* ================= 🧮 중1 수학 챌린지 (영어 40강 진도·XP와 분리) ================= */
+  // 저장 키는 모두 eaw_math_* (영어의 eaw_done_·eaw_quiz_·eaw_wrong_·eaw_xp 와 섞지 않는다. 가족 연동(eaw_progress)에는 같이 실린다)
+  //   eaw_math_ok_<unit>    : JSON { 문항id: 마스터 시각 }  — 한 번이라도 맞힌 문항
+  //   eaw_math_wrong_<unit> : JSON { 문항id: { chosen, at } } — 지금 다시 풀어야 할 오답
+  //   eaw_math_seen_<unit>  : 한 입 개념을 읽은 시각
+  //   eaw_math_round_<unit> : JSON 진행 중인 라운드(10문제) — 중간에 나가도 이어서 풀기
+  var MP = 'eaw_math_';
+  var MATH_ROUND_SIZE = 10;
+  var MATH_LEVELS = { 1: 'Lv.1 개념', 2: 'Lv.2 기본', 3: 'Lv.3 응용', 4: 'Lv.4 심화' };
+
+  function mathUnits() { return (window.EAW_MATH && window.EAW_MATH.units) || []; }
+  function mathUnit(uid) {
+    var us = mathUnits();
+    for (var i = 0; i < us.length; i++) if (us[i].id === uid) return us[i];
+    return null;
+  }
+  function mathTotalQ() { var n = 0; mathUnits().forEach(function (u) { n += u.questions.length; }); return n; }
+  function mathKey(name, uid) { return MP + name + '_' + uid; }
+  function mathGetMap(name, uid) {
+    try { var o = JSON.parse(store.get(mathKey(name, uid), 'null')); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
+  }
+  function mathSetMap(name, uid, o) { store.set(mathKey(name, uid), JSON.stringify(o)); }
+  function mathOkMap(uid) { return mathGetMap('ok', uid); }
+  function mathWrongMap(uid) { return mathGetMap('wrong', uid); }
+  function mathSeenAt(uid) { return store.get(mathKey('seen', uid), ''); }
+  function mathNow() { return new Date().toISOString(); }
+  function mathQById(u, qid) { for (var i = 0; i < u.questions.length; i++) if (u.questions[i].id === qid) return u.questions[i]; return null; }
+  function mathStats(u) {
+    var ok = mathOkMap(u.id), wr = mathWrongMap(u.id), total = u.questions.length;
+    var okN = 0, wrN = 0;
+    u.questions.forEach(function (q) { if (ok[q.id]) okN++; if (wr[q.id]) wrN++; });
+    return { total: total, ok: okN, wrong: wrN, seen: !!mathSeenAt(u.id), pct: total ? Math.round(okN / total * 100) : 0 };
+  }
+  function mathAllStats() {
+    var t = 0, ok = 0, wr = 0, seen = 0;
+    mathUnits().forEach(function (u) { var s = mathStats(u); t += s.total; ok += s.ok; wr += s.wrong; if (s.seen) seen++; });
+    return { total: t, ok: ok, wrong: wr, seen: seen, units: mathUnits().length, pct: t ? Math.round(ok / t * 100) : 0 };
+  }
+  function mathSavedRound(uid) {
+    var u = mathUnit(uid); if (!u) return null;
+    try {
+      var r = JSON.parse(store.get(mathKey('round', uid), 'null'));
+      if (r && r.ids && r.ids.length && r.pos < r.ids.length && r.results
+          && r.ids.every(function (id) { return !!mathQById(u, id); })) return r;
+    } catch (e) {}
+    return null;
+  }
+  function mathSaveRound(r) { store.set(mathKey('round', r.unitId), JSON.stringify(r)); }
+  function mathClearRound(uid) { store.del(mathKey('round', uid)); }
+
+  function mathStartRound(uid, mode) {
+    var u = mathUnit(uid); if (!u) return;
+    var ok = mathOkMap(uid), wr = mathWrongMap(uid);
+    var ids = [];
+    if (mode === 'wrong') {
+      u.questions.forEach(function (q) { if (wr[q.id]) ids.push(q.id); });
+      if (!ids.length) { toast('다시 풀 오답이 없어요'); return; }
+    } else {
+      u.questions.forEach(function (q) { if (!ok[q.id]) ids.push(q.id); });
+      if (!ids.length) { u.questions.forEach(function (q) { ids.push(q.id); }); mode = 'review'; }   // 전부 마스터한 단원은 전체 복습
+    }
+    mathStartRoundIds(uid, ids.slice(0, MATH_ROUND_SIZE), mode);
+  }
+  function mathStartRoundIds(uid, ids, mode) {
+    var u = mathUnit(uid); if (!u) return;
+    ids = (ids || []).filter(function (id) { return !!mathQById(u, id); });
+    if (!ids.length) { toast('다시 풀 문제가 없어요'); return; }
+    var r = { unitId: uid, mode: mode || 'wrong', ids: ids.slice(0, MATH_ROUND_SIZE), pos: 0, results: [], graded: false, chosen: -1 };
+    mathSaveRound(r);
+    state.mathRound = r;
+    pushAndRoute('math-quiz', { mathUnitId: uid });
+  }
+  // 단원 카드의 '문제 풀기' — 저장된 라운드가 있으면 이어서, 없으면 새 라운드
+  function mathOpenQuiz(uid) {
+    var u = mathUnit(uid); if (!u) return;
+    var r = mathSavedRound(uid);
+    if (r) { state.mathRound = r; pushAndRoute('math-quiz', { mathUnitId: uid }); return; }
+    mathStartRound(uid, 'new');
+  }
+  function mathOpenConcept(uid) {
+    var u = mathUnit(uid); if (!u) return;
+    if (!mathSeenAt(uid)) store.set(mathKey('seen', uid), mathNow());
+    pushAndRoute('math-concept', { mathUnitId: uid });
+  }
+  function mathPick(i) {
+    var r = state.mathRound; if (!r || r.graded) return;
+    var u = mathUnit(r.unitId); if (!u) return;
+    var q = mathQById(u, r.ids[r.pos]); if (!q) return;
+    if (isNaN(i) || i < 0 || i >= q.choices.length) return;
+    var ok = i === q.answer;
+    r.chosen = i; r.graded = true;
+    r.results.push({ id: q.id, chosen: i, ok: ok });
+    var oks = mathOkMap(u.id), wr = mathWrongMap(u.id);
+    if (ok) {
+      if (!oks[q.id]) oks[q.id] = mathNow();     // 처음 맞힌 순간이 마스터 시각
+      if (wr[q.id]) delete wr[q.id];             // 오답에서 지움 (오답 재도전 성공 포함)
+    } else {
+      wr[q.id] = { chosen: i, at: mathNow() };
+    }
+    mathSetMap('ok', u.id, oks);
+    mathSetMap('wrong', u.id, wr);
+    mathSaveRound(r);
+    render();
+    // 긴 문제·보기에서도 채점 결과(정답/오답 해설)가 화면 안에 보이도록 부드럽게 내려 준다
+    var fbEl = document.querySelector('.math-quiz-screen .feedback');
+    if (fbEl && fbEl.scrollIntoView) { try { fbEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { fbEl.scrollIntoView(); } }
+  }
+  function mathNext() {
+    var r = state.mathRound; if (!r || !r.graded) return;
+    if (r.pos + 1 < r.ids.length) {
+      r.pos += 1; r.graded = false; r.chosen = -1;
+      mathSaveRound(r); render();
+      return;
+    }
+    var uid = r.unitId;
+    state.mathResult = { unitId: uid, mode: r.mode, results: r.results.slice() };
+    mathClearRound(uid);
+    state.mathRound = null;
+    navStack = [];
+    setRoute('math-result');
+    render();
+  }
+  function openMathConceptSheet() {
+    var r = state.mathRound;
+    var uid = (r && r.unitId) || state.mathUnitId;
+    var u = mathUnit(uid); if (!u) return;
+    openSheet(sheetHead('한 입 개념 · ' + esc(u.title), esc(u.sub) + ' · 문제를 풀다 막히면 언제든 다시 열어 봐요') +
+      '<div class="math-sheet-concept" data-testid="math-concept-sheet">' + mathConceptHTML(u) + '</div>' +
+      '<div class="sheet-actions"><button class="btn math-primary" data-act="sheet-close">문제로 돌아가기</button></div>');
+  }
+
+  function mathConceptHTML(u) {
+    var c = u.concept;
+    var h = '<div class="mc-diagram">' + c.diagram + '</div>';
+    h += '<p class="mc-cap">' + esc(c.diagramCap) + '</p>';
+    h += '<div class="mc-goal"><b>이걸 배우면</b> ' + esc(c.goal) + '</div>';
+    h += '<div class="mc-intro">' + esc(c.intro) + '</div>';
+    h += '<div class="mc-sections">';
+    c.sections.forEach(function (s, i) {
+      h += '<section class="mc-sec"><h3><span class="mc-num">' + (i + 1) + '</span>' + esc(s.h) + '</h3>' +
+        s.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</section>';
+    });
+    h += '</div>';
+    h += '<div class="mc-box mc-steps"><h3>🧭 풀이 순서</h3><ol>' + c.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>';
+    h += '<div class="mc-box mc-traps"><h3>⚠️ 자주 틀리는 함정</h3>' + c.traps.map(function (t) {
+      return '<div class="mc-trap"><b>' + esc(t.t) + '</b><p>' + esc(t.d) + '</p></div>';
+    }).join('') + '</div>';
+    h += '<div class="mc-box mc-examples"><h3>✏️ 예제로 확인하기</h3>' + c.examples.map(function (ex, i) {
+      return '<div class="mc-ex"><div class="mc-ex-q"><span>예제 ' + (i + 1) + '</span>' + esc(ex.q) + '</div>' +
+        '<ol class="mc-ex-steps">' + ex.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol>' +
+        '<div class="mc-ex-a">답: <b>' + esc(ex.a) + '</b></div></div>';
+    }).join('') + '</div>';
+    h += '<div class="mc-box mc-summary"><h3>📌 한눈에 정리</h3>' + c.summary.map(function (s) { return '<div class="mc-sum"><span>✓</span>' + esc(s) + '</div>'; }).join('') + '</div>';
+    return h;
+  }
+
+  function viewMath() {
+    var all = mathAllStats();
+    var h = '<div class="screen math-screen anim-in">' +
+      '<div class="home-header math-head"><div class="brand">🧮 중1 수학</div><div class="hh-actions">' + syncChipHTML() + '</div></div>' +
+      '<div class="page-pad">' +
+      '<div class="math-hero">' +
+      '<div class="mh-tag">별도 진도 · 영어 40강·XP와 분리</div>' +
+      '<div class="mh-t">지훈이 중1 수학 챌린지</div>' +
+      '<div class="mh-d">한 입 개념을 먼저 읽고 → 문제 풀기 → 오답 해설 순서로 5개 유형 ' + all.total + '문항을 풀어요.</div>' +
+      '<div class="mh-line"><b>' + all.ok + '</b> / ' + all.total + ' 문제 마스터 <span>· 오답 ' + all.wrong + '개 · 개념 본 유형 ' + all.seen + '/' + all.units + '</span></div>' +
+      '<div class="math-bar"><i style="width:' + all.pct + '%"></i></div>' +
+      '</div>' +
+      '<div class="section-title"><span>5개 유형</span><span class="more">개념 먼저 → 문제 풀기</span></div>';
+    mathUnits().forEach(function (u) {
+      var s = mathStats(u);
+      var saved = mathSavedRound(u.id);
+      var primary, pat;
+      if (!s.seen) { primary = '한 입 개념 먼저 보기'; pat = 'math-unit'; }
+      else if (saved) { primary = '이어서 문제 풀기 (' + saved.pos + '/' + saved.ids.length + ')'; pat = 'math-quiz-resume'; }
+      else if (s.ok < s.total) { primary = '문제 풀기 (' + (s.total - s.ok) + '문제 남음)'; pat = 'math-quiz-new'; }
+      else { primary = '복습 문제 풀기'; pat = 'math-quiz-new'; }
+      h += '<div class="math-unit-card" data-unit="' + u.id + '">' +
+        '<button class="mu-main" data-act="math-unit" data-unit="' + u.id + '">' +
+        '<span class="mu-no">' + u.no + '</span>' +
+        '<span class="mu-meta">' +
+        '<span class="mu-t">' + esc(u.title) + '</span>' +
+        '<span class="mu-s">' + esc(u.sub) + ' · ' + s.total + '문항</span>' +
+        '<span class="mu-bar"><i style="width:' + s.pct + '%"></i></span>' +
+        '<span class="mu-stat">' + (s.seen ? '개념 봄' : '개념 전') + ' · <b>' + s.ok + '/' + s.total + '</b> 마스터' + (s.wrong ? ' · <em>오답 ' + s.wrong + '</em>' : '') + '</span>' +
+        '</span>' +
+        '<span class="mu-chev">' + I.chevR + '</span>' +
+        '</button>' +
+        '<div class="mu-btns">' +
+        '<button class="btn small math-primary mu-p" data-act="' + pat + '" data-unit="' + u.id + '">' + primary + '</button>' +
+        (s.seen ? '<button class="btn small outline mu-s2" data-act="math-unit" data-unit="' + u.id + '">개념 다시 보기</button>' : '') +
+        (s.wrong ? '<button class="btn small mu-wrong" data-act="math-wrong-start" data-unit="' + u.id + '">오답 재도전 ' + s.wrong + '</button>' : '') +
+        '</div>' +
+        '</div>';
+    });
+    h += '<p class="math-foot">수학 문제는 영어 진도(eaw_done_)·XP(eaw_xp)·4주차 잠금과 섞이지 않게 <b>eaw_math_*</b>에 따로 저장돼요. 한 라운드는 ' + MATH_ROUND_SIZE + '문제씩이고, 맞힌 문제는 단원별 마스터로 쌓여요.</p>' +
+      '</div></div>';
+    return h;
+  }
+
+  function viewMathConcept() {
+    var u = mathUnit(state.mathUnitId);
+    if (!u) { setRoute('math'); return viewMath(); }
+    var s = mathStats(u);
+    var saved = mathSavedRound(u.id);
+    var cta = saved ? '이해했어요! 이어서 문제 풀기' : (s.ok >= s.total ? '이해했어요! 복습 문제 풀기' : '이해했어요! 문제 풀기');
+    return '<div class="screen math-screen math-concept-screen anim-in">' +
+      '<div class="lec-header">' +
+      '<button class="icon-btn" data-act="math-concept-back" aria-label="뒤로">' + I.chevL + '</button>' +
+      '<div class="lec-title"><div class="w">중1 수학 · ' + u.no + '번 유형</div><div class="t">한 입 개념 · ' + esc(u.title) + '</div></div>' +
+      '<button class="icon-btn" data-act="math-go-list" aria-label="중1 수학 목록">' + I.list + '</button>' +
+      '</div>' +
+      '<div class="lec-body math-concept-body">' +
+      '<div class="mc-kicker">한 입 개념 · ' + esc(u.tag) + '</div>' +
+      '<h1 class="mc-title">' + esc(u.title) + '</h1>' +
+      '<p class="mc-sub">' + esc(u.sub) + ' · ' + u.questions.length + '문항</p>' +
+      mathConceptHTML(u) +
+      '</div>' +
+      '<div class="cta-dock math-dock">' +
+      '<button class="btn math-primary" data-act="math-start-quiz" data-unit="' + u.id + '">' + cta + ' <span class="arrow">→</span></button>' +
+      (s.wrong ? '<button class="btn outline" style="margin-top:8px" data-act="math-wrong-start" data-unit="' + u.id + '">오답 재도전 (' + s.wrong + '문제)</button>' : '') +
+      '</div></div>';
+  }
+
+  function viewMathQuiz() {
+    var r = state.mathRound;
+    if (!r) { setRoute('math'); return viewMath(); }
+    var u = mathUnit(r.unitId);
+    if (!u) { setRoute('math'); return viewMath(); }
+    var q = mathQById(u, r.ids[r.pos]);
+    if (!q) { setRoute('math'); return viewMath(); }
+    var letters = optLetters();
+    var total = r.ids.length, idx = r.pos;
+    var modeLabel = r.mode === 'wrong' ? '오답 재도전' : (r.mode === 'review' ? '전체 복습' : '새 문제');
+    var h = '<div class="screen math-screen math-quiz-screen anim-in">' +
+      '<div class="lec-header math-quiz-head">' +
+      '<button class="icon-btn" data-act="math-quiz-close" aria-label="닫기">' + I.x + '</button>' +
+      '<div class="lec-title"><div class="w">중1 수학 · ' + esc(u.title) + ' · ' + modeLabel + '</div><div class="t">' + (idx + 1) + ' / ' + total + ' 문제</div></div>' +
+      '<button class="math-recon-btn" data-act="math-concept-sheet">📖 개념 다시 보기</button>' +
+      '</div>' +
+      '<div class="mq-progress">' + r.ids.map(function (id, k) {
+        var cls = k < idx ? ((r.results[k] && r.results[k].ok) ? 'ok' : 'miss') : (k === idx ? 'cur' : '');
+        return '<i class="' + cls + '"></i>';
+      }).join('') + '</div>' +
+      '<div class="lec-body math-quiz-body">' +
+      '<div class="mq-tags"><span class="mq-tag">' + esc(MATH_LEVELS[q.level] || '') + '</span><span class="mq-tag soft">' + esc(q.subType) + '</span><span class="mq-tag soft">' + u.no + '. ' + esc(u.title) + '</span></div>' +
+      '<div class="mq-q">' + esc(q.q) + '</div>' +
+      '<div class="quiz-options">';
+    q.choices.forEach(function (opt, i) {
+      var cls = 'opt';
+      if (r.graded) {
+        if (i === q.answer) cls += ' correct';
+        else if (i === r.chosen) cls += ' wrong';
+      }
+      h += '<button class="' + cls + '" data-act="math-pick" data-i="' + i + '"' + (r.graded ? ' disabled' : '') + '>' +
+        '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span>' +
+        '<span class="radio"><i></i></span></button>';
+    });
+    h += '</div>';
+    if (r.graded) {
+      var ok = r.chosen === q.answer;
+      if (ok) {
+        h += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">' + esc(q.explain) + '</div></div></div>';
+      } else {
+        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요! 정답은 ' + letters[q.answer] + ' \'' + esc(q.choices[q.answer]) + '\'이에요</div>' +
+          '<div class="fb-d"><b>내가 고른 답:</b> ' + letters[r.chosen] + ' ' + esc(q.choices[r.chosen]) + '<br>' + esc(q.explain) + '</div></div></div>';
+      }
+    }
+    h += '</div>';
+    if (r.graded) {
+      h += '<div class="cta-dock math-dock"><button class="btn math-primary" data-act="math-next">' + (idx + 1 >= total ? '결과 보기' : '다음 문제') + ' <span class="arrow">→</span></button></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function viewMathResult() {
+    var info = state.mathResult;
+    if (!info) { setRoute('math'); return viewMath(); }
+    var u = mathUnit(info.unitId);
+    if (!u) { setRoute('math'); return viewMath(); }
+    var total = info.results.length, score = 0;
+    info.results.forEach(function (x) { if (x.ok) score++; });
+    var pct = total ? Math.round(score / total * 100) : 0;
+    var wrongIds = info.results.filter(function (x) { return !x.ok; }).map(function (x) { return x.id; });
+    var s = mathStats(u);
+    var letters = optLetters();
+    var h = '<div class="screen math-screen math-result-screen anim-in">' +
+      '<div class="sub-header"><button class="icon-btn" data-act="math-to-list" aria-label="단원 목록">' + I.x + '</button><h2 style="flex:1">중1 수학 결과</h2><span class="tag-chip" style="margin-top:0">' + esc(u.title) + '</span></div>' +
+      '<div class="page-pad" style="padding-top:4px">' +
+      '<div class="result-hero">' +
+      '<div class="score-ring ' + (pct >= 80 ? 'good' : pct >= 60 ? 'mid' : 'low') + '"><span class="pct">' + pct + '%</span><span class="raw">' + score + ' / ' + total + '</span></div>' +
+      '<h1 class="result-title">' + total + '문제 중 ' + score + '문제를 맞혔어요!</h1>' +
+      '<p class="result-desc">' + (wrongIds.length ? '틀린 ' + wrongIds.length + '문제는 아래 해설을 읽고 <b>틀린 문제 다시 풀기</b>로 도전해요. 맞힌 문제는 마스터로 남아요.' : '전부 맞혔어요! 다음 문제로 이어서 풀어 봐요.') + '</p>' +
+      '</div>' +
+      '<div class="rule-card"><b>단원 진행</b> · ' + esc(u.title) + ' <b>' + s.ok + ' / ' + s.total + '</b> 마스터' + (s.wrong ? ' · 오답 ' + s.wrong + '개' : ' · 남은 오답 없음') + ' · 맞힌 문제는 오답에서 지워져요</div>' +
+      '<div class="section-title"><span>문제별 정답·오답 해설</span><span class="more">' + total + '문제</span></div>';
+    info.results.forEach(function (res, k) {
+      var q = mathQById(u, res.id); if (!q) return;
+      h += '<div class="wrong-card math-review-card ' + (res.ok ? 'is-ok' : 'is-bad') + '">' +
+        '<div class="tagline"><span class="tg-wrap"><span class="tg">' + (k + 1) + '번 문제 · ' + esc(MATH_LEVELS[q.level] || '') + '</span><span class="tg soft">' + esc(q.subType) + '</span></span>' +
+        '<span class="res-badge ' + (res.ok ? 'ok' : 'bad') + '">' + (res.ok ? '맞힘' : '틀림') + '</span></div>' +
+        '<div class="q">' + esc(q.q) + '</div>' +
+        '<div class="ans"><span class="' + (res.ok ? 'good' : 'bad') + '">내가 고른 답: ' + letters[res.chosen] + ' ' + esc(q.choices[res.chosen]) + '</span>' +
+        '<span class="good">정답: ' + letters[q.answer] + ' ' + esc(q.choices[q.answer]) + '</span></div>' +
+        '<div class="exp">' + esc(q.explain) + '</div>' +
+        '</div>';
+    });
+    h += '</div>' +
+      '<div class="cta-dock math-dock" style="flex-direction:column;gap:9px">' +
+      (wrongIds.length ? '<button class="btn math-primary" data-act="math-retry-wrong-result">틀린 문제 다시 풀기 (' + wrongIds.length + '문제)</button>' : '') +
+      (s.ok < s.total ? '<button class="btn outline" data-act="math-next-round">다음 문제 이어서 풀기 (' + (s.total - s.ok) + '문제 남음)</button>' : '') +
+      '<button class="btn outline" data-act="math-to-list">단원 목록으로</button>' +
       '</div></div>';
     return h;
   }
@@ -2972,6 +3308,10 @@
       case 'report': html = viewReport(); break;
       case 'badges': html = viewBadges(); break;
       case 'profile': html = viewProfile(); break;
+      case 'math': html = viewMath(); break;
+      case 'math-concept': html = viewMathConcept(); break;
+      case 'math-quiz': html = viewMathQuiz(); break;
+      case 'math-result': html = viewMathResult(); break;
       default: html = viewHome();
     }
     screen.innerHTML = html;
@@ -3002,6 +3342,10 @@
     var badges = computeBadges();
     var nextB = badges.filter(function (b) { return !b.earned; })[0];
     if (nextB) items.push({ ic: nextB.emoji, t: '다음 배지: ' + nextB.name, d: nextB.cond, target: 'badges' });
+    var ms = mathAllStats();
+    var nextMU = null;
+    for (var mi = 0; mi < mathUnits().length; mi++) { var mst = mathStats(mathUnits()[mi]); if (mst.wrong > 0 || !mst.seen || mst.ok < mst.total) { nextMU = mathUnits()[mi]; break; } }
+    if (ms.total && nextMU) items.push({ ic: '🧮', t: '중1 수학: ' + nextMU.no + '. ' + nextMU.title, d: '한 입 개념 → 문제 풀기 (' + ms.ok + ' / ' + ms.total + ' 마스터' + (ms.wrong ? ', 오답 ' + ms.wrong + '개' : '') + ')', target: 'math' });
     if (!next) items.push(hasComingSoon()
       ? { ic: '🧭', t: '4주차까지 모두 마쳤어요!', d: '5주차부터는 다음 업데이트에서 열려요', target: 'home' }
       : { ic: '🏆', t: '40강을 모두 완료했어요!', d: '정말 멋진 탐험가예요', target: 'report' });
@@ -3369,7 +3713,7 @@
       case 'reset-data': openResetSheet(); break;
       case 'confirm-reset':
         closeSheet();
-        ['xp', 'nickname'].concat(store.keys(P + 'done_'), store.keys(P + 'quiz_'), store.keys(P + 'wrong_'), store.keys(P + 'practice_'), store.keys(P + 'speak_'), store.keys(P + 'visited_words_'), store.keys(P + 'audio_done_')).forEach(function (k) {
+        ['xp', 'nickname'].concat(store.keys(P + 'done_'), store.keys(P + 'quiz_'), store.keys(P + 'wrong_'), store.keys(P + 'practice_'), store.keys(P + 'speak_'), store.keys(P + 'visited_words_'), store.keys(P + 'audio_done_'), store.keys(MP)).forEach(function (k) {
           store.del(k.indexOf(P) === 0 ? k : P + k);
         });
         toast('학습 데이터를 초기화했어요');
@@ -3384,7 +3728,35 @@
         else if (tg === 'wrong') pushAndRoute('wrong');
         else if (tg === 'badges') pushAndRoute('badges');
         else if (tg === 'report') switchTab('record');
+        else if (tg === 'math') switchTab('math');
         else switchTab('home');
+        break;
+      }
+      /* ---- 🧮 중1 수학 ---- */
+      case 'math-open': closeSheet(); switchTab('math'); break;
+      case 'math-unit': mathOpenConcept(el.getAttribute('data-unit')); break;
+      case 'math-concept-back': back(); break;
+      case 'math-go-list': switchTab('math'); break;
+      case 'math-start-quiz': mathOpenQuiz(el.getAttribute('data-unit') || state.mathUnitId); break;
+      case 'math-quiz-new': mathStartRound(el.getAttribute('data-unit') || state.mathUnitId, 'new'); break;
+      case 'math-quiz-resume': mathOpenQuiz(el.getAttribute('data-unit') || state.mathUnitId); break;
+      case 'math-wrong-start': mathStartRound(el.getAttribute('data-unit') || state.mathUnitId, 'wrong'); break;
+      case 'math-quiz-close': state.mathRound = null; switchTab('math'); break;
+      case 'math-concept-sheet': openMathConceptSheet(); break;
+      case 'math-pick': mathPick(parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'math-next': mathNext(); break;
+      case 'math-to-list': state.mathResult = null; switchTab('math'); break;
+      case 'math-retry-wrong-result': {
+        var mr = state.mathResult;
+        if (mr) {
+          var wids = mr.results.filter(function (x) { return !x.ok; }).map(function (x) { return x.id; });
+          mathStartRoundIds(mr.unitId, wids, 'wrong');
+        }
+        break;
+      }
+      case 'math-next-round': {
+        var mr2 = state.mathResult;
+        if (mr2) mathStartRound(mr2.unitId, 'new');
         break;
       }
     }
@@ -3519,8 +3891,8 @@
       else {
         var t = 'home';
         try { t = sessionStorage.getItem('eaw_tab') || 'home'; } catch (e) {}
-        state.tab = ['home', 'lectures', 'record', 'profile'].indexOf(t) !== -1 ? t : 'home';
-        setRoute(state.tab === 'home' ? 'home' : state.tab === 'lectures' ? 'lectures' : state.tab === 'record' ? 'report' : 'profile');
+        state.tab = ['home', 'lectures', 'math', 'record', 'profile'].indexOf(t) !== -1 ? t : 'home';
+        setRoute(state.tab === 'home' ? 'home' : state.tab === 'lectures' ? 'lectures' : state.tab === 'math' ? 'math' : state.tab === 'record' ? 'report' : 'profile');
       }
     } else {
       setRoute('login');
