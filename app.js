@@ -3,11 +3,14 @@
   'use strict';
 
   var WEEKS = window.EAW_WEEKS || [];
+  // data3.js(5~8주차 준비 중)·data4.js(4주차)가 어떤 순서로 실려도 주차·강 번호 순서대로 보이게 한다.
+  WEEKS.sort(function (a, b) { return a.id - b.id; });
   var ALL = [];
   var LESSONS = {};
   WEEKS.forEach(function (w) {
     w.lessons.forEach(function (l) { l.weekId = w.id; l.weekTitle = w.title; ALL.push(l); LESSONS[l.id] = l; });
   });
+  ALL.sort(function (a, b) { return a.no - b.no; });
   // 강 번호(fromLesson, 1-based)를 '{주차}-{차시}' 표기로 바꾼다 (예: 3 → '1-3', 13 → '3-3').
   function lessonLabel(no) {
     for (var i = 0; i < ALL.length; i++) { if (ALL[i].no === no) return ALL[i].id; }
@@ -61,20 +64,24 @@
     return out;
   }
   function wrongCount() { return store.keys(P + 'wrong_').length; }
+  // 아직 원고가 없는 강(5~8주차 '준비 중' 자리)은 이전 강을 완료해도 열지 않는다.
   function isUnlocked(l) {
     if (!l) return false;
+    if (l.comingSoon) return false;
     if (l.no <= 1) return true;
     var prev = ALL[l.no - 2];
     return !!prev && isDone(prev.id);
   }
   function nextLesson() {
-    for (var i = 0; i < ALL.length; i++) if (!isDone(ALL[i].id)) return ALL[i];
+    for (var i = 0; i < ALL.length; i++) if (!ALL[i].comingSoon && !isDone(ALL[i].id)) return ALL[i];
     return null;
   }
   function nextLessonAfter(l) {
     var n = ALL[l.no]; // ALL is in order, l.no is 1-based
-    return n || null;
+    return n && !n.comingSoon ? n : null;
   }
+  function hasComingSoon() { return ALL.some(function (l) { return !!l.comingSoon; }); }
+  function weekIsSoon(w) { return !!w && w.lessons.length > 0 && w.lessons.every(function (l) { return !!l.comingSoon; }); }
   function doneCount() { return ALL.filter(function (l) { return isDone(l.id); }).length; }
   function getNickname() { return store.get(P + 'nickname', '') || '영어 탐험가'; }
   function esc(s) {
@@ -135,6 +142,69 @@
       h += '</div>';
     });
     return h + '</div>';
+  }
+  /* ---------------- 지문(app.passage): 지문 상자 + 문항 연결 ---------------- */
+  // 데이터 모양: { title, sentences: [영어 문장...], kr: [한국어 뜻...] }
+  //   - 강 전체 지문: lesson.passage (4-5·5-5·6-5·8-5) 또는 lesson.story.passage
+  //   - 문항 전용 지문: 문항.passage (8-4처럼 문제마다 짧은 글이 따로 있을 때. 문자열 한 줄도 허용)
+  //   - 지문을 가리키는 문항: passageRef: true → 카드에 '지문 보기' 버튼이 붙고, 지문 상자에는 그 문항 링크가 붙는다.
+  //   story.analysis(문장 분석)와는 별개이며, story.analysis 변환은 쓰지 않는다.
+  function normalizePassage(p) {
+    if (!p) return null;
+    if (typeof p === 'string') p = { sentences: [p] };
+    var sents = p.sentences || p.lines || (p.text ? [p.text] : []);
+    if (typeof sents === 'string') sents = [sents];
+    if (!sents.length) return null;
+    return { title: p.title || '', sentences: sents, kr: p.kr || p.korean || [] };
+  }
+  function lessonPassage(l) {
+    if (!l) return null;
+    return normalizePassage(l.passage || (l.story && l.story.passage));
+  }
+  function passageLinks(l) {
+    var out = [];
+    if (!l) return out;
+    ['practice', 'quiz'].forEach(function (kind) {
+      (l[kind] || []).forEach(function (it, i) {
+        if (it && it.passageRef) out.push({ kind: kind, i: i });
+      });
+    });
+    return out;
+  }
+  function passageBoxHTML(p, opts) {
+    p = normalizePassage(p); if (!p) return '';
+    opts = opts || {};
+    var h = '<div class="passage-box' + (opts.inline ? ' inline' : '') + '"' + (opts.id ? ' id="' + esc(opts.id) + '"' : '') + '>' +
+      '<div class="ps-head"><span class="ps-badge">📖 지문</span>' + (p.title ? '<span class="ps-title">' + esc(p.title) + '</span>' : '') + '</div>' +
+      '<ol class="ps-lines">';
+    p.sentences.forEach(function (s, i) {
+      h += '<li class="ps-line"><div class="ps-en"><span class="ps-no">' + (i + 1) + '</span><span class="ps-text">' + esc(s) + '</span>' +
+        '<button class="speaker-btn small" data-act="speak-passage" data-text="' + esc(s) + '" aria-label="지문 문장 듣기">' + I.speaker + '</button></div>' +
+        (p.kr[i] ? '<div class="ps-kr">' + esc(p.kr[i]) + '</div>' : '') + '</li>';
+    });
+    h += '</ol>';
+    if (opts.lesson) {
+      var links = passageLinks(opts.lesson);
+      if (links.length) {
+        h += '<div class="ps-links"><span class="ps-links-label">이 지문으로 푸는 문제</span>' + links.map(function (lk) {
+          return '<button class="ps-link" data-act="passage-jump" data-kind="' + lk.kind + '" data-i="' + lk.i + '">' +
+            (lk.kind === 'quiz' ? '퀴즈' : '연습') + ' Q' + (lk.i + 1) + '</button>';
+        }).join('') + '</div>';
+      }
+    }
+    return h + '</div>';
+  }
+  function passageChipHTML(l, it) {
+    if (!it || !it.passageRef || it.passage) return '';
+    if (!lessonPassage(l)) return '';
+    return '<button class="ps-chip" data-act="passage-open">📖 지문 보기</button>';
+  }
+  function openPassageSheet() {
+    var lec = state.lec; if (!lec) return;
+    var l = lec.lesson; var p = lessonPassage(l); if (!p) return;
+    openSheet(sheetHead('📖 오늘의 지문', p.title ? (l.no + '강 · ' + p.title) : (l.weekId + '주차 ' + l.no + '강 지문')) +
+      passageBoxHTML(p, {}) +
+      '<div class="sheet-actions"><button class="btn primary" data-act="sheet-close">문제로 돌아가기</button></div>');
   }
   // 이 강에 붙은 중간 확인 문제들 (파트로 나뉜 강은 파트별 미니 체크를 순서대로 모은다)
   function allMiniChecks(l) {
@@ -1377,6 +1447,7 @@
   function startLecture(id, replace) {
     var lesson = LESSONS[id];
     if (!lesson) return;
+    if (lesson.comingSoon) { toast('이 강의는 다음 업데이트에서 열려요!'); return; }
     if (!isUnlocked(lesson)) { toast('이전 강의를 완료하면 열려요.'); return; }
     closeSheet();
     stopAudio();
@@ -1879,6 +1950,11 @@
         '<span class="play-dot">' + I.play + '</span>' +
         '<span class="today-time">' + I.clock + ' 약 ' + LESSON_MINUTES + '분</span>' +
         '</button>';
+    } else if (hasComingSoon()) {
+      h += '<div class="today-inner" style="cursor:default"><span class="today-icon">🧭</span>' +
+        '<span class="today-text"><span class="week" style="display:block">다음 주차 준비 중</span>' +
+        '<span class="ttl" style="display:block">4주차까지 모두 마쳤어요!</span>' +
+        '<span class="sub" style="display:block">5주차부터는 다음 업데이트에서 열려요.</span></span></div>';
     } else {
       h += '<div class="today-inner" style="cursor:default"><span class="today-icon">🏆</span>' +
         '<span class="today-text"><span class="ttl" style="display:block">40강을 모두 완료했어요!</span>' +
@@ -1919,9 +1995,10 @@
       h += '<div class="week-list">';
       WEEKS.forEach(function (w) {
         var dc = weekDoneCount(w);
-        h += '<button class="week-card" data-act="open-week" data-week="' + w.id + '">' +
+        h += '<button class="week-card' + (weekIsSoon(w) ? ' soon' : '') + '" data-act="open-week" data-week="' + w.id + '">' +
           '<img class="week-thumb" src="' + w.img + '" alt="">' +
-          '<span class="week-meta"><span class="r1"><span class="w">' + w.id + '주차</span><span class="t">' + w.title + '</span></span>' +
+          '<span class="week-meta"><span class="r1"><span class="w">' + w.id + '주차</span><span class="t">' + w.title + '</span>' +
+          (weekIsSoon(w) ? '<span class="week-soon">준비 중</span>' : '') + '</span>' +
           '<span class="r2" style="display:block">(' + w.lessons[0].no + '강 ~ ' + w.lessons[w.lessons.length - 1].no + '강)</span>' +
           (dc > 0 ? '<span class="mini-bar" style="display:block"><i style="width:' + (dc / w.lessons.length * 100) + '%"></i></span>' : '') +
           '</span>' +
@@ -1950,7 +2027,7 @@
     var h = '<div class="lesson-list">';
     w.lessons.forEach(function (l) {
       var unlocked = isUnlocked(l), done = isDone(l.id);
-      var cls = 'lesson-row' + (!unlocked ? ' locked' : '') + (done ? ' done' : '');
+      var cls = 'lesson-row' + (!unlocked ? ' locked' : '') + (done ? ' done' : '') + (l.comingSoon ? ' soon' : '');
       var stateHtml;
       if (!unlocked) stateHtml = '<span class="l-state lock">' + I.lock + '</span>';
       else if (done) stateHtml = '<span class="l-state"><span class="check-dot">' + I.check + '</span></span>';
@@ -2052,6 +2129,8 @@
     } else {
       h += storyLinesHTML(l.story.lines, l, lec, checks, 0);
     }
+    var psg = lessonPassage(l);
+    if (psg) h += passageBoxHTML(psg, { lesson: l, id: 'lessonPassage' });
     h += (l.story.tip ? '<div class="story-tip"><span class="tip-ic">💡</span><span>' + l.story.tip + '</span></div>' : '') +
       visualBlockHTML(l);
     if (l.story.analysis && l.story.analysis.length) {
@@ -2213,6 +2292,9 @@
         : '<span class="q-pick ' + (pracAnswered(p, a) ? 'on' : '') + '">' + (pracAnswered(p, a) ? '✓ 답 완료' : '답을 골라요') + '</span>') +
       '</div>';
 
+    h += passageChipHTML(l, p);
+    if (p.passage) h += passageBoxHTML(p.passage, { inline: true });
+
     if (type === 'order') {
       var placed = (a && a.placed) || [];
       var built = placed.map(function (k) { return p.tokens[k]; }).join(' ');
@@ -2283,7 +2365,7 @@
       }
     }
     h += '<p class="prompt">' + esc(p.q) + '</p>' +
-      '<div class="sentence-box"><span>' + sentenceHtml + '</span></div>' +
+      (sentenceHtml ? '<div class="sentence-box"><span>' + sentenceHtml + '</span></div>' : '') +
       '<div class="quiz-options">';
     p.options.forEach(function (opt, oi) {
       var cls = 'opt';
@@ -2397,6 +2479,9 @@
       }).join('') + '</div>' +
       '<p class="prompt">' + esc(q.q) + '</p>';
 
+    h += passageChipHTML(l, q);
+    if (q.passage) h += passageBoxHTML(q.passage, { inline: true });
+
     if (type === 'arrange') {
       var built = lec.quizPlaced.map(function (bi) { return q.tokens[bi]; }).join(' ');
       h += '<div class="sentence-box' + (lec.quizPlaced.length ? '' : ' empty') + '">' + (lec.quizPlaced.length ? esc(built) : '아래 단어를 순서대로 눌러 보세요') + '</div>';
@@ -2431,7 +2516,8 @@
       });
       h += '</div>';
     } else {
-      h += '<div class="sentence-box"><span>' + quizSentenceHTML(q) + '</span></div>' +
+      var mcSent = quizSentenceHTML(q);
+      h += (mcSent ? '<div class="sentence-box"><span>' + mcSent + '</span></div>' : '') +
         '<div class="quiz-options">';
       q.options.forEach(function (opt, i) {
         var cls = 'opt';
@@ -2614,6 +2700,7 @@
       lessonImgHTML(l) +
       '<div class="review-lines">' + reviewLinesOf(l).map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
       (l.story.tip ? '<div class="story-tip"><span class="tip-ic">💡</span><span>' + l.story.tip + '</span></div>' : '') +
+      (lessonPassage(l) ? passageBoxHTML(lessonPassage(l), { lesson: l }) : '') +
       '<div class="audio-card" style="margin-top:16px"><button class="audio-play" data-act="review-audio" aria-label="선생님 설명 듣기"><span class="i-play">' + I.play + '</span></button>' +
       '<div style="flex:1;min-width:0;font-size:13.5px;font-weight:700;color:#223247">선생님 설명 다시 듣기</div></div>' +
       '<div class="section-title"><span>핵심 요약</span></div>' +
@@ -2915,7 +3002,9 @@
     var badges = computeBadges();
     var nextB = badges.filter(function (b) { return !b.earned; })[0];
     if (nextB) items.push({ ic: nextB.emoji, t: '다음 배지: ' + nextB.name, d: nextB.cond, target: 'badges' });
-    if (!next) items.push({ ic: '🏆', t: '40강을 모두 완료했어요!', d: '정말 멋진 탐험가예요', target: 'report' });
+    if (!next) items.push(hasComingSoon()
+      ? { ic: '🧭', t: '4주차까지 모두 마쳤어요!', d: '5주차부터는 다음 업데이트에서 열려요', target: 'home' }
+      : { ic: '🏆', t: '40강을 모두 완료했어요!', d: '정말 멋진 탐험가예요', target: 'report' });
     if (!items.length) items.push({ ic: '🧭', t: '새로운 소식이 없어요', d: '오늘도 천천히 영어 탐험을 시작해 봐요', target: 'home' });
     var html = sheetHead('알림', '나의 학습 소식') + '<div>';
     items.forEach(function (it) {
@@ -3070,6 +3159,27 @@
       case 'speak-analysis':
         speakText(el.getAttribute('data-text') || '', el);
         break;
+      case 'speak-passage':
+        speakText(el.getAttribute('data-text') || '', el);
+        break;
+      case 'passage-open': openPassageSheet(); break;
+      case 'passage-jump': {
+        if (!lec) break;
+        closeSheet(); stopAudio();
+        var pjKind = el.getAttribute('data-kind');
+        var pjIdx = parseInt(el.getAttribute('data-i'), 10) || 0;
+        markWordsEntered(lec);
+        if (pjKind === 'quiz') {
+          enterQuiz(null, false);
+          if (lec.quizList && pjIdx >= 0 && pjIdx < lec.quizList.length) { lec.quizPos = pjIdx; loadQuizQuestion(); }
+        } else {
+          enterPractice();
+        }
+        render();
+        var scPj = document.getElementById('screen'); if (scPj) scPj.scrollTop = 0;
+        if (pjKind !== 'quiz') { var pjCard = document.getElementById('pQ' + pjIdx); if (pjCard && pjCard.scrollIntoView) pjCard.scrollIntoView({ block: 'start' }); }
+        break;
+      }
       case 'speak-speaking': {
         var spi = parseInt(el.getAttribute('data-i'), 10);
         if (lec && lec.lesson.speaking && lec.lesson.speaking.sentences && lec.lesson.speaking.sentences[spi]) speakText(lec.lesson.speaking.sentences[spi], el);

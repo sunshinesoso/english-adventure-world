@@ -1662,3 +1662,61 @@ ul { margin: 0; padding: 0; list-style: none; }
   .batch-hero { max-width: 720px; margin: 0 auto; }
   .batch-list { max-width: 840px; margin-left: auto; margin-right: auto; }
 }
+
+/* ============================================================================
+   2026-12-21 — 4주차 웹앱 반영: 지문(app.passage) 상자·문항 연결 · 5~8주차 '준비 중' 잠금
+   ========================================================================== */
+
+/* ---- 지문 상자: 강 지문(4-5·5-5·6-5·8-5) · 문항 전용 지문(8-4) 공용 ---- */
+.passage-box {
+  margin-top: 18px; padding: 14px 16px; border-radius: 18px;
+  background: #FFFDF6; border: 1.5px solid #EFE0BD; box-shadow: var(--shadow-sm);
+}
+.passage-box.inline { margin-top: 10px; padding: 11px 12px; border-radius: 14px; box-shadow: none; background: #FFFCF4; }
+.ps-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.ps-badge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 8px;
+  background: #FFF1D2; color: #7A5200; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+}
+.ps-title { font-size: 15px; font-weight: 800; color: #1B2B40; letter-spacing: -.01em; }
+.ps-lines { list-style: none; margin: 0; padding: 0; }
+.ps-line { padding: 9px 0; border-top: 1px solid #F3E8CE; }
+.ps-line:first-child { border-top: 0; }
+.ps-en { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: #16243A; line-height: 1.35; }
+.ps-no {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: #FBE6B4; color: #7A5200;
+  font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+}
+.ps-text { flex: 1 1 auto; min-width: 0; word-break: break-word; }
+.ps-kr { font-size: 13px; color: #5A4A2A; margin: 4px 0 0 30px; font-weight: 500; line-height: 1.45; }
+.ps-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed #E8D9B5; }
+.ps-links-label { font-size: 11.5px; font-weight: 800; color: #8A5A00; margin-right: 2px; }
+.ps-link, .ps-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 4px 10px; border-radius: 10px;
+  border: 1.5px solid #EFD9A6; background: #FFF5DF; color: #7A5200; font-size: 12px; font-weight: 800; letter-spacing: -.01em;
+}
+.ps-chip { margin-top: 8px; }
+.ps-link:active, .ps-chip:active { transform: scale(.97); }
+.sheet .passage-box { margin-top: 8px; }
+
+/* ---- 5~8주차 '준비 중' 잠금 표시 ---- */
+.week-soon {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 8px;
+  background: #EEF2F8; color: #6B7A8E; font-size: 11px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; flex: 0 0 auto;
+}
+.week-card.soon .week-thumb { filter: grayscale(.55); opacity: .75; }
+.week-card.soon .week-meta .t { color: #6B7A8E; }
+.lesson-row.soon { background: #F7F9FD; box-shadow: none; border: 1px solid #E7EDF6; }
+
+@media (min-width: 768px) {
+  .passage-box { padding: 16px 18px; border-radius: 20px; }
+  .ps-title { font-size: 16px; }
+  .ps-en { font-size: 17.5px; }
+  .ps-kr { font-size: 14px; }
+  .ps-link, .ps-chip { min-height: 34px; padding: 5px 12px; font-size: 13px; border-radius: 11px; }
+}
+
+@media (min-width: 1100px) {
+  /* 오늘의 이야기 2단: 지문 상자도 오른쪽 칸에 */
+  .lec-body:has(.story-img) > .passage-box { grid-column: 2; margin-top: 0; }
+}

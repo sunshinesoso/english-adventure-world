@@ -1,300 +1,2572 @@
 (window.EAW_WEEKS = window.EAW_WEEKS || []).push(
 {
-  id: 7, title: "문법 핵심 확장", img: "assets/img/w7.jpg", tagline: "a/an · 복수형 · 진행형 · 조동사",
-  lessons: [
+  "id": 4,
+  "title": "부정문과 의문문",
+  "img": "assets/img/w4.jpg",
+  "tagline": "not을 붙이고, do를 앞세우고",
+  "lessons": [
     {
-      id: "7-1", no: 31, week: 7, title: "셀 수 있는 명사와 a/an", sub: "(a book · an apple)", img: "assets/img/story-market.jpg",
-      story: {
-        title: "하나를 셀 수 있는 명사에는 a나 an을 붙여요",
-        lines: ["하나, 둘 셀 수 있는 명사에는 a나 an을 붙여요.", "자음 소리 앞에는 a, 모음 소리 앞에는 an을 써요.", "a book, an apple, an hour처럼 소리로 판단해요."],
-        script: "하나, 둘 셀 수 있는 명사에는 a나 an을 붙여요. 자음 소리 앞에는 a, 모음 소리 앞에는 an을 써요. a book, an apple, an hour처럼 글로 쓰인 글자가 아니라 소리로 판단해요.",
-        sec: 52
+      "id": "4-1",
+      "no": 16,
+      "week": 4,
+      "title": "그는 왜 -s를 붙일까?",
+      "sub": "(3인칭 단수 · -s/-es)",
+      "img": "assets/img/w4.jpg",
+      "goal": "주어가 한 명·하나일 때 동사에 -s/-es를 붙여 현재형 문장을 만들 수 있어요.",
+      "goals": [
+        "3인칭 단수가 무엇인지 알아요.",
+        "동사 끝에 -s와 -es를 바르게 붙여요.",
+        "have·go·do·study의 3인칭 단수 모양을 익혀요."
+      ],
+      "mission": "오늘의 미션: Tom과 “Tom goes every day.”에서 동사의 모양이 바뀐 까닭을 찾아요!",
+      "story": {
+        "title": "톰은 왜 매일 -s를 붙일까?",
+        "lines": [
+          "지금까지는 <b>I · You · We · They</b>처럼 나와 여러 명이 하는 일을 말했어요.",
+          "오늘은 <b>he · she · it</b>처럼 한 명·하나가 하는 일을 말해 볼게요. 이런 주어를 <b>3인칭 단수</b>라고 해요.",
+          "<b>Tom plays soccer.</b> → Tom은 한 명이니까 play에 <b>-s</b>를 붙여 plays라고 말해요. 뜻은 ‘톰은 축구를 해요’예요.",
+          "s · x · ch · sh · o로 끝나는 동사에는 <b>-es</b>를 붙여요. <b>go → goes</b>, <b>catch → catches</b>, <b>fix → fixes</b>",
+          "자음 + y로 끝나면 y를 i로 바꾸고 -es를 붙여요. <b>study → studies</b>, <b>cry → cries</b>. have는 <b>has</b>로 바뀌어요.",
+          "주어가 한 명·하나인지 먼저 보고, 동사 끝을 바꿔 말해 보세요!"
+        ],
+        "tip": "I와 you는 한 사람을 가리켜도 3인칭 단수가 아니에요. he·she·it과 이름(Tom, Mina)이 나올 때만 동사 모양이 바뀌어요.",
+        "script": "안녕하세요. 오늘은 주어가 한 명이거나 하나일 때 동사 모양이 어떻게 바뀌는지 배워 볼 거예요. 지금까지는 I, you, we, they처럼 나와 여러 명이 하는 일을 말했어요. 오늘은 he, she, it처럼 한 명이나 하나가 하는 일을 말해요. 이런 주어를 3인칭 단수라고 해요. Tom이나 Mina 같은 이름도 한 사람이니까 3인칭 단수예요. 현재형에서 주어가 3인칭 단수이면 동사 끝에 s를 붙여요. play는 plays, read는 reads, like는 likes가 돼요. 그런데 동사가 s, x, ch, sh, o로 끝나면 es를 붙여요. go는 goes, do는 does, catch는 catches, fix는 fixes가 돼요. 자음과 y로 끝나면 y를 i로 바꾸고 es를 붙여요. study는 studies, cry는 cries가 돼요. 그리고 have는 아주 특별하게 has로 바뀌어요. She has a bike. 그녀는 자전거가 있어요. 이제 문장을 볼 때 주어가 한 명이나 하나인지 먼저 찾아보고, 동사 끝을 바르게 바꿔 말해 보세요. 오늘은 여기까지예요. 수고했어요.",
+        "audioSrc": "audio/4-1.mp3",
+        "sec": 84
       },
-      quizTag: "a / an",
-      words: [
-        { en: "an", ipa: "[æn]", kr: "하나의 (모음 소리 앞)", img: "assets/img/apple.jpg", ex: "I ate an apple.", exKr: "나는 사과 하나를 먹었어요." },
-        { en: "a", ipa: "[ə]", kr: "하나의 (자음 소리 앞)", img: "assets/img/pencil.jpg", ex: "She has a pencil.", exKr: "그녀는 연필 한 자루가 있어요." },
-        { en: "box", ipa: "[bɑːks]", kr: "상자", img: "assets/img/gift.jpg", ex: "It is a box.", exKr: "그것은 상자예요." },
-        { en: "hour", ipa: "[ˈaʊər]", kr: "시간", img: "assets/img/clock.jpg", ex: "It takes an hour.", exKr: "한 시간이 걸려요." },
-        { en: "umbrella", ipa: "[ʌmˈbrelə]", kr: "우산", img: "assets/img/umbrella.jpg", ex: "I have an umbrella.", exKr: "나는 우산이 하나 있어요." }
+      "examples": [
+        {
+          "en": "Tom plays soccer.",
+          "kr": "톰은 축구를 해요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "Tom"
+            },
+            {
+              "role": "verb",
+              "text": "plays"
+            },
+            {
+              "role": "object",
+              "text": "soccer."
+            }
+          ]
+        },
+        {
+          "en": "She goes every day.",
+          "kr": "그녀는 매일 가요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "goes"
+            },
+            {
+              "role": "state",
+              "text": "every day."
+            }
+          ]
+        },
+        {
+          "en": "She studies English.",
+          "kr": "그녀는 영어를 공부해요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "studies"
+            },
+            {
+              "role": "object",
+              "text": "English."
+            }
+          ]
+        },
+        {
+          "en": "My brother has a bike.",
+          "kr": "우리 형은 자전거가 있어요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "My brother"
+            },
+            {
+              "role": "verb",
+              "text": "has"
+            },
+            {
+              "role": "object",
+              "text": "a bike."
+            }
+          ]
+        }
       ],
-      practice: [
-        { tokens: ["She", "has", "a", "pencil."], kr: "그녀는 연필 한 자루가 있어요." },
-        { tokens: ["I", "ate", "an", "apple."], kr: "나는 사과 하나를 먹었어요." },
-        { tokens: ["Take", "an", "umbrella", "with", "you."], kr: "우산을 하나 챙겨 가세요." }
+      "quizTag": "3인칭 단수",
+      "words": [
+        {
+          "en": "go",
+          "ipa": "[ɡoʊ]",
+          "kr": "가다",
+          "img": "assets/img/clay-w4-go.jpg",
+          "ex": "Tom goes every day.",
+          "exKr": "톰은 매일 가요."
+        },
+        {
+          "en": "have",
+          "ipa": "[hæv]",
+          "kr": "가지다",
+          "img": "assets/img/clay-w4-have.jpg",
+          "ex": "She has a bike.",
+          "exKr": "그녀는 자전거가 있어요."
+        },
+        {
+          "en": "do",
+          "ipa": "[duː]",
+          "kr": "하다",
+          "img": "assets/img/clay-w4-do.jpg",
+          "ex": "He does his homework.",
+          "exKr": "그는 숙제를 해요."
+        },
+        {
+          "en": "catch",
+          "ipa": "[kætʃ]",
+          "kr": "잡다",
+          "img": "assets/img/clay-w4-catch.jpg",
+          "ex": "The dog catches a ball.",
+          "exKr": "그 개는 공을 잡아요."
+        },
+        {
+          "en": "fix",
+          "ipa": "[fɪks]",
+          "kr": "고치다",
+          "img": "assets/img/clay-w4-fix.jpg",
+          "ex": "My brother fixes his bike.",
+          "exKr": "우리 형은 자전거를 고쳐요."
+        },
+        {
+          "en": "cry",
+          "ipa": "[kraɪ]",
+          "kr": "울다",
+          "img": "assets/img/clay-w4-cry.jpg",
+          "ex": "The baby cries every morning.",
+          "exKr": "그 아기는 매일 아침 울어요."
+        }
       ],
-      quiz: [
-        { q: "빈칸에 알맞은 것은?", sentence: "I have ___ apple.", options: ["an", "a", "some"], answer: 0, explain: "모음 소리로 시작하므로 'an'을 써요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "She has ___ book.", options: ["a", "an", "some"], answer: 0, explain: "자음 소리로 시작하므로 'a'를 써요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "It takes ___ hour.", options: ["an", "a", "two"], answer: 0, explain: "'hour'는 h가 소리 나지 않아 모음 소리로 시작해요." },
-        { q: "다음 중 올바른 것은?", sentence: "an umbrella · a umbrella · an book", options: ["an umbrella", "a umbrella", "an book"], answer: 0, explain: "'umbrella'는 모음 소리로 시작해서 'an'을 써요." },
-        { q: "다음 중 셀 수 없는 명사는?", sentence: "water · apple · book", options: ["water", "apple", "book"], answer: 0, explain: "물(water)은 셀 수 없는 명사예요." }
+      "practiceLabel": "연습 문제",
+      "practice": [
+        {
+          "type": "choice",
+          "q": "다음 중 3인칭 단수 주어 뒤에 알맞은 동사 모양은 무엇일까요?",
+          "sentence": "Mina ___ the letter.",
+          "options": [
+            "reads",
+            "read",
+            "reades"
+          ],
+          "answer": 0,
+          "explain": "Mina는 한 사람(3인칭 단수)이라서 read에 -s를 붙인 reads를 써요. reades처럼 -es를 붙이지 않아요. Mina reads the letter. = 미나는 편지를 읽어요.",
+          "reviewTag": "3인칭 단수",
+          "relatedWords": [
+            "study",
+            "play"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "My sister ___ every day.",
+          "options": [
+            "go",
+            "goes",
+            "gos"
+          ],
+          "answer": 1,
+          "explain": "My sister는 한 사람이고 go는 o로 끝나서 -es를 붙여 goes로 써요. My sister goes every day. = 우리 언니는 매일 가요.",
+          "reviewTag": "동사 변화",
+          "relatedWords": [
+            "go"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "The baby ___ every day.",
+          "options": [
+            "crys",
+            "cryes",
+            "cries"
+          ],
+          "answer": 2,
+          "explain": "cry는 자음 + y라서 y를 i로 바꾸고 -es를 붙여 cries로 써요. The baby cries every day. = 그 아기는 매일 울어요.",
+          "reviewTag": "동사 변화",
+          "relatedWords": [
+            "cry"
+          ]
+        },
+        {
+          "type": "choice",
+          "q": "다음 중 바르게 쓴 문장은 무엇일까요?",
+          "options": [
+            "He have a bike.",
+            "He has a bike.",
+            "He haves a bike."
+          ],
+          "answer": 1,
+          "explain": "have는 3인칭 단수 주어 뒤에서 has로 바뀌어요. He has a bike. = 그는 자전거가 있어요. haves처럼 -s를 붙이지 않아요.",
+          "reviewTag": "동사 변화",
+          "relatedWords": [
+            "have"
+          ]
+        },
+        {
+          "type": "sort",
+          "q": "주어가 3인칭 단수인지 아닌지에 따라 나누어 보세요.",
+          "groups": [
+            "3인칭 단수",
+            "3인칭 단수 아님"
+          ],
+          "items": [
+            {
+              "t": "Tom",
+              "g": 0
+            },
+            {
+              "t": "I",
+              "g": 1
+            },
+            {
+              "t": "my dog",
+              "g": 0
+            },
+            {
+              "t": "they",
+              "g": 1
+            },
+            {
+              "t": "Mina",
+              "g": 0
+            }
+          ],
+          "explain": "3인칭 단수는 한 명·하나를 가리켜요. Tom·Mina·my dog는 3인칭 단수이고, I·you·we·they는 3인칭 단수가 아니에요.",
+          "reviewTag": "주어",
+          "relatedWords": [
+            "go",
+            "have",
+            "do"
+          ]
+        },
+        {
+          "type": "order",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "My",
+            "brother",
+            "does",
+            "his",
+            "homework."
+          ],
+          "kr": "리 형은 숙제를 해요.",
+          "explain": "주어 My brother + 동사 does + 목적어 his homework 순서예요. do는 o로 끝나서 does로 바뀌어요. 뜻: 우리 형은 숙제를 해요.",
+          "reviewTag": "순서",
+          "relatedWords": [
+            "do",
+            "have"
+          ]
+        },
+        {
+          "type": "reviewPrev",
+          "q": "3-4 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
+          "sentence": "They ___ TV every morning.",
+          "options": [
+            "watch",
+            "watches",
+            "watchs"
+          ],
+          "answer": 0,
+          "fromLesson": 14,
+          "explain": "여러 명(They)이 주어라서 동사의 원래 모양 watch를 써요. 3-4에서 배운 현재형은 주어 + 동사 + 나머지 말 순서예요. They watch TV every morning. = 그들은 매일 아침 TV를 봐요.",
+          "reviewTag": "동사 변화",
+          "relatedWords": [
+            "watch"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mc",
+          "q": "빈칸에 알맞은 말은 무엇일까요?",
+          "sentence": "She ___ her computer.",
+          "options": [
+            "fix",
+            "fixes",
+            "fixs"
+          ],
+          "answer": 1,
+          "explain": "She는 한 사람(3인칭 단수)이라서 fix가 fixes로 바뀌어요. fix는 x로 끝나서 -es를 붙여요. She fixes her computer. = 그녀는 컴퓨터를 고쳐요.",
+          "reviewTag": "3인칭 단수",
+          "relatedWords": [
+            "fix"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "다음 중 올바른 문장은 무엇일까요?",
+          "options": [
+            "Tom catch a ball.",
+            "My dog run quickly.",
+            "Mina has a bike."
+          ],
+          "answer": 2,
+          "explain": "Tom은 한 사람이라서 catches, My dog은 한 마리라서 runs가 맞아요. Mina는 한 사람이라서 have가 has로 바뀌어요.",
+          "reviewTag": "동사 변화",
+          "relatedWords": [
+            "catch",
+            "have"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "My brother ___ a bike.",
+          "options": [
+            "has",
+            "have",
+            "haves"
+          ],
+          "answer": 0,
+          "explain": "have는 3인칭 단수 주어 뒤에서 has로 바뀌어요. My brother has a bike. = 우리 형은 자전거가 있어요.",
+          "reviewTag": "동사 변화",
+          "relatedWords": [
+            "have"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "다음 중 빈칸에 알맞은 말은 무엇일까요?",
+          "sentence": "My sister ___ every morning.",
+          "options": [
+            "cry",
+            "cries",
+            "crys"
+          ],
+          "answer": 1,
+          "explain": "My sister는 한 사람이라서 cry가 cries로 바뀌어요. 자음 + y는 y를 i로 바꾸고 -es를 붙여요. My sister cries every morning. = 우리 여동생은 매일 아침 울어요.",
+          "reviewTag": "3인칭 단수",
+          "relatedWords": [
+            "cry"
+          ]
+        },
+        {
+          "type": "arrange",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "My",
+            "dog",
+            "catches",
+            "a",
+            "ball."
+          ],
+          "kr": "리 개는 공을 잡아요.",
+          "explain": "주어 My dog + 동사 catches + 목적어 a ball 순서예요. 뜻: 우리 개는 공을 잡아요.",
+          "reviewTag": "동사 변화",
+          "relatedWords": [
+            "catch"
+          ]
+        }
+      ],
+      "summary": [
+        "주어가 한 명·하나(he, she, it, Tom)이면 3인칭 단수예요.|Tom plays soccer. · She likes apples.",
+        "3인칭 단수 주어 뒤에는 동사에 -s를 붙이고, s·x·ch·sh·o로 끝나면 -es를 붙여요.|reads · goes · catches · fixes",
+        "자음+y는 y를 i로 바꾸고 -es를, have는 has로 바꿔요.|study → studies · have → has"
+      ],
+      "nextTeaser": "다음 강 예고: be동사에 not을 붙여 부정문을 만들고, Is she ~?로 물어보는 법을 배워요!",
+      "audioScript": "안녕하세요. 오늘은 주어가 한 명이거나 하나일 때 동사 모양이 어떻게 바뀌는지 배워 볼 거예요. 지금까지는 I, you, we, they처럼 나와 여러 명이 하는 일을 말했어요. 오늘은 he, she, it처럼 한 명이나 하나가 하는 일을 말해요. 이런 주어를 3인칭 단수라고 해요. Tom이나 Mina 같은 이름도 한 사람이니까 3인칭 단수예요. 현재형에서 주어가 3인칭 단수이면 동사 끝에 s를 붙여요. play는 plays, read는 reads, like는 likes가 돼요. 그런데 동사가 s, x, ch, sh, o로 끝나면 es를 붙여요. go는 goes, do는 does, catch는 catches, fix는 fixes가 돼요. 자음과 y로 끝나면 y를 i로 바꾸고 es를 붙여요. study는 studies, cry는 cries가 돼요. 그리고 have는 아주 특별하게 has로 바뀌어요. She has a bike. 그녀는 자전거가 있어요. 이제 문장을 볼 때 주어가 한 명이나 하나인지 먼저 찾아보고, 동사 끝을 바르게 바꿔 말해 보세요. 오늘은 여기까지예요. 수고했어요.",
+      "visual": {
+        "title": "색깔 문장 블록",
+        "legend": [
+          {
+            "role": "subject",
+            "label": "주어",
+            "hint": "누가"
+          },
+          {
+            "role": "verb",
+            "label": "동사",
+            "hint": "무엇을 해"
+          },
+          {
+            "role": "object",
+            "label": "목적어",
+            "hint": "무엇을"
+          }
+        ],
+        "sample": {
+          "sentence": "Tom plays soccer.",
+          "kr": "톰은 축구를 해요.",
+          "blocks": [
+            {
+              "text": "Tom",
+              "role": "subject"
+            },
+            {
+              "text": "plays",
+              "role": "verb"
+            },
+            {
+              "text": "soccer.",
+              "role": "object"
+            }
+          ]
+        },
+        "compare": [
+          {
+            "title": "주어가 바뀌면 동사 모양도 바뀌어요",
+            "arrow": "→",
+            "pairs": [
+              {
+                "a": "I play soccer.",
+                "b": "He plays soccer.",
+                "note": "한 사람이 주어면 -s"
+              },
+              {
+                "a": "They read books.",
+                "b": "She reads books.",
+                "note": "이름·he·she 뒤에는 -s"
+              },
+              {
+                "a": "He goes every day.",
+                "b": "He catches a ball.",
+                "note": "o·ch로 끝나면 -es"
+              },
+              {
+                "a": "She studies English.",
+                "b": "She has a bike.",
+                "note": "자음+y는 -ies · have는 has"
+              }
+            ]
+          }
+        ]
+      },
+      "speaking": {
+        "instruction": "음성을 듣고 두 번 따라 말해요.",
+        "sentences": [
+          "He plays soccer.",
+          "She has a bike.",
+          "My dog runs quickly."
+        ]
+      },
+      "reviewWords": [
+        {
+          "en": "study",
+          "ipa": "[ˈstʌdi]",
+          "kr": "공부하다",
+          "img": "assets/img/clay-study.jpg",
+          "ex": "We study English.",
+          "exKr": "우리는 영어를 공부해요.",
+          "isReview": true,
+          "fromLesson": 4
+        },
+        {
+          "en": "wash",
+          "ipa": "[wɑːʃ]",
+          "kr": "씻다",
+          "img": "assets/img/clay-w3-wash.jpg",
+          "ex": "I wash my hands.",
+          "exKr": "나는 손을 씻어요.",
+          "isReview": true,
+          "fromLesson": 14
+        },
+        {
+          "en": "watch",
+          "ipa": "[wɑːtʃ]",
+          "kr": "보다, 시청하다",
+          "img": "assets/img/clay-w3-watch.jpg",
+          "ex": "I watch TV at night.",
+          "exKr": "나는 밤에 TV를 봐요.",
+          "isReview": true,
+          "fromLesson": 14
+        },
+        {
+          "en": "like",
+          "ipa": "[laɪk]",
+          "kr": "좋아하다",
+          "img": "assets/img/heart.jpg",
+          "ex": "I like apples.",
+          "exKr": "나는 사과를 좋아해요.",
+          "isReview": true,
+          "fromLesson": 1
+        },
+        {
+          "en": "play",
+          "ipa": "[pleɪ]",
+          "kr": "놀다 · 하다",
+          "img": "assets/img/clay-play.jpg",
+          "ex": "I play soccer.",
+          "exKr": "나는 축구를 해요.",
+          "isReview": true,
+          "fromLesson": 4
+        }
       ]
     },
     {
-      id: "7-2", no: 32, week: 7, title: "복수형 만들기", sub: "(-s · -es · men · children)", img: "assets/img/story-school.jpg",
-      story: {
-        title: "둘 이상을 말할 때 명사 모양이 바뀌어요",
-        lines: ["둘 이상을 말할 때 명사에 -s나 -es를 붙여요.", "box → boxes, baby → babies, man → men처럼 변하는 것도 있어요.", "복수형 앞에는 a/an을 쓰지 않아요."],
-        script: "둘 이상을 말할 때 명사에 s나 es를 붙여요. box는 boxes, baby는 babies, man은 men처럼 변하는 것도 있어요. 복수형 앞에는 a나 an을 쓰지 않아요.",
-        sec: 51
+      "id": "4-2",
+      "no": 17,
+      "week": 4,
+      "title": "be동사에 not을 붙이고 물어보기",
+      "sub": "(be동사 부정문 · 의문문)",
+      "img": "assets/img/w4.jpg",
+      "goal": "be동사 문장을 not으로 부정하고, be동사를 문장 앞으로 보내 의문문과 대답을 만들 수 있어요.",
+      "goals": [
+        "be동사 뒤에 not을 붙여 부정문을 만들어요.",
+        "is not·are not을 isn't·aren't로 줄여요.",
+        "be동사를 문장 앞으로 보내 묻고, 알맞게 대답해요."
+      ],
+      "mission": "오늘의 미션: Mina와 “Is she busy?” “No, she isn't.”로 묻고 답해요!",
+      "story": {
+        "title": "미나의 첫 등교, be동사로 묻고 답해요",
+        "lines": [
+          "오늘은 <b>be동사</b> 문장으로 ‘~이 아니에요’라고 말하고, 물어보는 법을 배워요.",
+          "<b>She is busy.</b>에서 be동사 is 바로 뒤에 <b>not</b>을 붙이면 <b>She is not busy.</b> = 그녀는 바쁘지 않아요.",
+          "<b>is not</b>은 <b>isn't</b>, <b>are not</b>은 <b>aren't</b>로 줄여요. <b>am not</b>은 줄이지 않고 <b>I'm not</b>처럼 앞을 줄여요.",
+          "이번에는 be동사를 주어 앞으로 보내요. <b>She is busy.</b> → <b>Is she busy?</b> = 그녀는 바빠요?",
+          "대답은 <b>Yes, she is.</b> 또는 <b>No, she isn't.</b>예요. ‘나’에게 물으면 <b>Are you ready?</b> → <b>Yes, I am.</b> · <b>No, I'm not.</b>",
+          "오늘은 be동사가 어디 있는지 먼저 찾고, not을 붙이거나 앞으로 보내 보세요!"
+        ],
+        "tip": "not은 be동사(am·are·is) 바로 뒤에 와요. 일반동사 문장에는 not만 붙일 수 없다는 건 4-3에서 배워요.",
+        "script": "안녕하세요. 오늘은 be동사 문장을 부정문으로 바꾸고, 의문문으로 물어보는 법을 배워 볼 거예요. 먼저 부정문이에요. be동사 am, are, is 바로 뒤에 not을 붙이면 ~이 아니에요라는 뜻이 돼요. She is busy.는 그녀는 바빠요, She is not busy.는 그녀는 바쁘지 않아요라는 뜻이에요. is not은 isn't, are not은 aren't로 줄여서 말해요. She isn't busy. They aren't hungry. am not은 amn't로 줄이지 않고, 대신 I am을 I'm으로 줄여 I'm not이라고 해요. 다음은 의문문이에요. be동사를 주어 앞으로 보내면 질문이 돼요. She is busy.에서 is를 맨 앞으로 보내면 Is she busy? 그녀는 바빠요?가 돼요. 대답은 Yes, she is. 또는 No, she isn't.예요. 나에게 물을 때는 Are you ready? 준비됐니?처럼 묻고, Yes, I am. 또는 No, I'm not.으로 대답해요. 오늘은 be동사 뒤에 not을 붙이는 것, be동사를 맨 앞으로 보내는 것, 이 두 가지만 기억해요. 오늘은 여기까지예요. 수고했어요.",
+        "audioSrc": "audio/4-2.mp3",
+        "sec": 72
       },
-      quizTag: "복수형",
-      words: [
-        { en: "book", ipa: "[bʊk]", kr: "책", img: "assets/img/books.jpg", ex: "I have two books.", exKr: "나는 책이 두 권 있어요." },
-        { en: "box", ipa: "[bɑːks]", kr: "상자", img: "assets/img/gift.jpg", ex: "There are three boxes.", exKr: "상자가 세 개 있어요." },
-        { en: "baby", ipa: "[ˈbeɪbi]", kr: "아기", img: "assets/img/heart.jpg", ex: "The babies are sleeping.", exKr: "아기들이 자고 있어요." },
-        { en: "man", ipa: "[mæn]", kr: "남자", img: "assets/img/backpack.jpg", ex: "Two men are talking.", exKr: "두 남자가 이야기하고 있어요." },
-        { en: "foot", ipa: "[fʊt]", kr: "발", img: "assets/img/shoes.jpg", ex: "My feet are cold.", exKr: "내 발이 차가워요." }
+      "examples": [
+        {
+          "en": "She is not busy.",
+          "kr": "그녀는 바쁘지 않아요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "is not"
+            },
+            {
+              "role": "state",
+              "text": "busy."
+            }
+          ]
+        },
+        {
+          "en": "They aren't hungry.",
+          "kr": "그들은 배고프지 않아요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "They"
+            },
+            {
+              "role": "verb",
+              "text": "aren't"
+            },
+            {
+              "role": "state",
+              "text": "hungry."
+            }
+          ]
+        },
+        {
+          "en": "Is she ready?",
+          "kr": "그녀는 준비됐어요?",
+          "blocks": [
+            {
+              "role": "verb",
+              "text": "Is"
+            },
+            {
+              "role": "subject",
+              "text": "she"
+            },
+            {
+              "role": "state",
+              "text": "ready?"
+            }
+          ]
+        },
+        {
+          "en": "Are you free today?",
+          "kr": "오늘 한가해요?",
+          "blocks": [
+            {
+              "role": "verb",
+              "text": "Are"
+            },
+            {
+              "role": "subject",
+              "text": "you"
+            },
+            {
+              "role": "state",
+              "text": "free today?"
+            }
+          ]
+        }
       ],
-      practice: [
-        { tokens: ["I", "have", "two", "books."], kr: "나는 책이 두 권 있어요." },
-        { tokens: ["The", "babies", "are", "sleeping."], kr: "아기들이 자고 있어요." },
-        { tokens: ["Two", "men", "are", "talking."], kr: "두 남자가 이야기하고 있어요." }
+      "quizTag": "be동사 부정문·의문문",
+      "words": [
+        {
+          "en": "ready",
+          "ipa": "[ˈredi]",
+          "kr": "준비된",
+          "img": "assets/img/clay-w4-ready.jpg",
+          "ex": "Are you ready?",
+          "exKr": "준비됐니?"
+        },
+        {
+          "en": "late",
+          "ipa": "[leɪt]",
+          "kr": "늦은",
+          "img": "assets/img/clay-w4-late.jpg",
+          "ex": "He is not late.",
+          "exKr": "그는 늦지 않았어요."
+        },
+        {
+          "en": "right",
+          "ipa": "[raɪt]",
+          "kr": "맞는",
+          "img": "assets/img/clay-w4-right.jpg",
+          "ex": "This sentence is right.",
+          "exKr": "이 문장은 맞아요."
+        },
+        {
+          "en": "wrong",
+          "ipa": "[rɔːŋ]",
+          "kr": "틀린",
+          "img": "assets/img/clay-w4-wrong.jpg",
+          "ex": "That sentence is wrong.",
+          "exKr": "저 문장은 틀렸어요."
+        },
+        {
+          "en": "free",
+          "ipa": "[friː]",
+          "kr": "한가한",
+          "img": "assets/img/clay-w4-free.jpg",
+          "ex": "I am free today.",
+          "exKr": "나는 오늘 한가해요."
+        },
+        {
+          "en": "same",
+          "ipa": "[seɪm]",
+          "kr": "같은",
+          "img": "assets/img/clay-w4-same.jpg",
+          "ex": "The two books are the same.",
+          "exKr": "그 두 책은 같아요."
+        }
       ],
-      quiz: [
-        { q: "'box'의 복수형은?", sentence: "box → ___", options: ["boxes", "boxs", "boxies"], answer: 0, explain: "x로 끝나면 -es를 붙여 'boxes'가 돼요." },
-        { q: "'baby'의 복수형은?", sentence: "baby → ___", options: ["babies", "babys", "babyes"], answer: 0, explain: "자음 + y로 끝나면 y를 i로 바꾸고 -es를 붙여요." },
-        { q: "'man'의 복수형은?", sentence: "man → ___", options: ["men", "mans", "menes"], answer: 0, explain: "'man'의 복수형은 'men'이에요." },
-        { q: "빈칸에 알맞은 것은? (book)", sentence: "I have two ___.", options: ["books", "book", "a book"], answer: 0, explain: "둘 이상이므로 'books'를 써요." },
-        { q: "다음 중 올바른 표현은?", sentence: "three children · three childs · three child", options: ["three children", "three childs", "three child"], answer: 0, explain: "'child'의 복수형은 'children'이에요." }
+      "practiceLabel": "연습 문제",
+      "practice": [
+        {
+          "type": "choice",
+          "q": "다음 중 be동사 부정문으로 알맞은 것은 무엇일까요?",
+          "options": [
+            "She isn't late.",
+            "She aren't late.",
+            "She not late."
+          ],
+          "answer": 0,
+          "explain": "She에는 is를 쓰니까 is not을 줄인 isn't를 써요. She isn't late. = 그녀는 늦지 않았어요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "late"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "I ___ not ready.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": 0,
+          "explain": "I에는 am을 써요. I am not ready. = 나는 준비되지 않았어요.",
+          "reviewTag": "be동사",
+          "relatedWords": [
+            "ready"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "___ your teacher free today?",
+          "options": [
+            "Is",
+            "Are",
+            "Am"
+          ],
+          "answer": 0,
+          "explain": "your teacher는 한 사람이라서 Is로 시작해요. Is your teacher free today? = 네 선생님은 오늘 한가해요?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "free"
+          ]
+        },
+        {
+          "type": "choice",
+          "q": "다음 질문에 알맞은 대답은 무엇일까요?",
+          "sentence": "Are they tired?",
+          "options": [
+            "No, they aren't.",
+            "No, they isn't.",
+            "No, he isn't."
+          ],
+          "answer": 0,
+          "explain": "Are they ~?로 여러 명을 물었으니까 No, they aren't.로 대답해요. = 아니, 피곤하지 않아.",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "tired"
+          ]
+        },
+        {
+          "type": "sort",
+          "q": "긍정문과 부정문으로 나누어 보세요.",
+          "groups": [
+            "긍정문",
+            "부정문"
+          ],
+          "items": [
+            {
+              "t": "She is right.",
+              "g": 0
+            },
+            {
+              "t": "She isn't wrong.",
+              "g": 1
+            },
+            {
+              "t": "They are ready.",
+              "g": 0
+            },
+            {
+              "t": "They aren't late.",
+              "g": 1
+            }
+          ],
+          "explain": "not이 없으면 긍정문, isn't·aren't처럼 not이 있으면 부정문이에요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "ready",
+            "late",
+            "right",
+            "wrong"
+          ]
+        },
+        {
+          "type": "order",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "Is",
+            "your",
+            "sentence",
+            "right?"
+          ],
+          "kr": " 문장은 맞아?",
+          "explain": "be동사 의문문은 be동사를 주어 앞으로 보내요. Is + your sentence + right? 순서예요. 뜻: 네 문장은 맞아?",
+          "reviewTag": "순서",
+          "relatedWords": [
+            "right"
+          ]
+        },
+        {
+          "type": "reviewPrev",
+          "q": "3-5 복습: 빈칸에 알맞은 be동사를 골라 넣는 문제예요.",
+          "sentence": "My friends ___ happy today.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": 0,
+          "fromLesson": 15,
+          "explain": "My friends는 여러 명이라서 are를 써요. 3-5에서 배운 대로 be동사는 주어에 맞게 골라요. My friends are happy today. = 내 친구들은 오늘 행복해요.",
+          "reviewTag": "be동사",
+          "relatedWords": [
+            "happy"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mc",
+          "q": "빈칸에 알맞은 말은 무엇일까요?",
+          "sentence": "My sister ___ not ready.",
+          "options": [
+            "are",
+            "am",
+            "is"
+          ],
+          "answer": 2,
+          "explain": "My sister는 한 사람이라서 is를 써요. My sister is not ready. = 우리 언니는 준비되지 않았어요.",
+          "reviewTag": "be동사",
+          "relatedWords": [
+            "ready"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "다음 문장을 부정문으로 바르게 바꾼 것은 무엇일까요?",
+          "sentence": "They are late.",
+          "options": [
+            "They aren't late.",
+            "They is not late.",
+            "They don't late."
+          ],
+          "answer": 0,
+          "explain": "are not은 aren't로 줄여요. They aren't late. = 그들은 늦지 않았어요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "late"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "___ your friends free?",
+          "options": [
+            "Am",
+            "Are",
+            "Is"
+          ],
+          "answer": 1,
+          "explain": "your friends는 여러 명이라서 Are로 시작해요. Are your friends free? = 네 친구들은 한가해?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "free"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "다음 질문에 알맞은 대답은 무엇일까요?",
+          "sentence": "Is your brother late?",
+          "options": [
+            "No, he isn't.",
+            "No, he don't.",
+            "No, he doesn't."
+          ],
+          "answer": 0,
+          "explain": "Is your brother late?로 남자 한 사람을 물었으니까 No, he isn't.로 대답해요. = 아니, 늦지 않았어. be동사로 물으면 be동사로 대답해요.",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "late"
+          ]
+        },
+        {
+          "type": "arrange",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "She",
+            "isn't",
+            "busy",
+            "today."
+          ],
+          "kr": "녀는 오늘 바쁘지 않아요.",
+          "explain": "주어 She + 부정 be동사 isn't + busy + today 순서예요. 뜻: 그녀는 오늘 바쁘지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "busy"
+          ]
+        }
+      ],
+      "summary": [
+        "be동사 뒤에 not을 붙이면 ‘~이 아니에요’라는 부정문이 돼요.|She is not busy. = She isn't busy.",
+        "be동사를 주어 앞으로 보내면 의문문이 돼요.|She is busy. → Is she busy?",
+        "Yes, she is. · No, she isn't.로 대답하고, Are you ~?에는 Yes, I am. · No, I'm not.으로 대답해요.|Is she free today?"
+      ],
+      "nextTeaser": "다음 강 예고: 일반동사에 don't와 doesn't를 넣어 ‘~하지 않아요’라고 말해 봐요!",
+      "audioScript": "안녕하세요. 오늘은 be동사 문장을 부정문으로 바꾸고, 의문문으로 물어보는 법을 배워 볼 거예요. 먼저 부정문이에요. be동사 am, are, is 바로 뒤에 not을 붙이면 ~이 아니에요라는 뜻이 돼요. She is busy.는 그녀는 바빠요, She is not busy.는 그녀는 바쁘지 않아요라는 뜻이에요. is not은 isn't, are not은 aren't로 줄여서 말해요. She isn't busy. They aren't hungry. am not은 amn't로 줄이지 않고, 대신 I am을 I'm으로 줄여 I'm not이라고 해요. 다음은 의문문이에요. be동사를 주어 앞으로 보내면 질문이 돼요. She is busy.에서 is를 맨 앞으로 보내면 Is she busy? 그녀는 바빠요?가 돼요. 대답은 Yes, she is. 또는 No, she isn't.예요. 나에게 물을 때는 Are you ready? 준비됐니?처럼 묻고, Yes, I am. 또는 No, I'm not.으로 대답해요. 오늘은 be동사 뒤에 not을 붙이는 것, be동사를 맨 앞으로 보내는 것, 이 두 가지만 기억해요. 오늘은 여기까지예요. 수고했어요.",
+      "visual": {
+        "title": "색깔 문장 블록",
+        "legend": [
+          {
+            "role": "subject",
+            "label": "주어",
+            "hint": "누가"
+          },
+          {
+            "role": "verb",
+            "label": "동사",
+            "hint": "be동사"
+          },
+          {
+            "role": "state",
+            "label": "상태 설명",
+            "hint": "어떠하다"
+          }
+        ],
+        "sample": {
+          "sentence": "She is not busy.",
+          "kr": "그녀는 바쁘지 않아요.",
+          "blocks": [
+            {
+              "text": "She",
+              "role": "subject"
+            },
+            {
+              "text": "is not",
+              "role": "verb"
+            },
+            {
+              "text": "busy.",
+              "role": "state"
+            }
+          ]
+        },
+        "compare": [
+          {
+            "title": "be동사 부정문과 의문문",
+            "arrow": "→",
+            "pairs": [
+              {
+                "a": "She is busy.",
+                "b": "Is she busy?",
+                "note": "be동사를 주어 앞으로"
+              },
+              {
+                "a": "She is not busy.",
+                "b": "She isn't busy.",
+                "note": "is not = isn't"
+              },
+              {
+                "a": "They are not hungry.",
+                "b": "They aren't hungry.",
+                "note": "are not = aren't"
+              },
+              {
+                "a": "I am not late.",
+                "b": "I'm not late.",
+                "note": "am not은 앞을 줄여요"
+              }
+            ]
+          }
+        ]
+      },
+      "speaking": {
+        "instruction": "음성을 듣고 두 번 따라 말해요.",
+        "sentences": [
+          "I am not late.",
+          "She isn't busy.",
+          "Are you ready?"
+        ]
+      },
+      "reviewWords": [
+        {
+          "en": "happy",
+          "ipa": "[ˈhæpi]",
+          "kr": "행복한",
+          "img": "assets/img/clay-happy.jpg",
+          "ex": "I am happy.",
+          "exKr": "나는 행복해요.",
+          "isReview": true,
+          "fromLesson": 3
+        },
+        {
+          "en": "sad",
+          "ipa": "[sæd]",
+          "kr": "슬픈",
+          "img": "assets/img/clay-sad.jpg",
+          "ex": "He is sad.",
+          "exKr": "그는 슬퍼요.",
+          "isReview": true,
+          "fromLesson": 3
+        },
+        {
+          "en": "tired",
+          "ipa": "[ˈtaɪərd]",
+          "kr": "피곤한",
+          "img": "assets/img/clay-tired.jpg",
+          "ex": "I am tired.",
+          "exKr": "나는 피곤해요.",
+          "isReview": true,
+          "fromLesson": 3
+        },
+        {
+          "en": "busy",
+          "ipa": "[ˈbɪzi]",
+          "kr": "바쁜",
+          "img": "assets/img/clay-w3-busy.jpg",
+          "ex": "I am busy.",
+          "exKr": "나는 바빠요.",
+          "isReview": true,
+          "fromLesson": 13
+        },
+        {
+          "en": "angry",
+          "ipa": "[ˈæŋɡri]",
+          "kr": "화난",
+          "img": "assets/img/clay-w3-angry.jpg",
+          "ex": "He is angry.",
+          "exKr": "그는 화가 났어요.",
+          "isReview": true,
+          "fromLesson": 13
+        }
       ]
     },
     {
-      id: "7-3", no: 33, week: 7, title: "현재진행형", sub: "(be + -ing)", img: "assets/img/story-park.jpg",
-      story: {
-        title: "지금 하고 있는 일은 be동사 + 동사-ing",
-        lines: ["지금 하고 있는 일은 be동사 + 동사-ing로 말해요.", "I am reading. She is running. They are playing.", "now, right now 같은 말과 함께 자주 써요."],
-        script: "지금 하고 있는 일은 be동사와 동사 ing로 말해요. I am reading. She is running. They are playing. now, right now 같은 말과 함께 자주 써요.",
-        sec: 49
+      "id": "4-3",
+      "no": 18,
+      "week": 4,
+      "title": "하지 않아요, don't와 doesn't",
+      "sub": "(일반동사 부정문)",
+      "img": "assets/img/w4.jpg",
+      "goal": "일반동사 문장에 don't나 doesn't를 넣어 ‘~하지 않아요’라는 부정문을 만들 수 있어요.",
+      "goals": [
+        "don't를 써서 ‘~하지 않아요’라고 말해요.",
+        "3인칭 단수 주어에는 doesn't를 써요.",
+        "don't·doesn't 뒤에 동사의 원래 모양을 써요."
+      ],
+      "mission": "오늘의 미션: Tom과 “I don't drink milk.” “He doesn't drink milk.”를 비교해요!",
+      "story": {
+        "title": "톰의 아침, don't와 doesn't",
+        "lines": [
+          "오늘은 <b>일반동사</b> 문장을 ‘~하지 않아요’라고 말하는 부정문을 배워요.",
+          "<b>I drink milk.</b>를 부정하고 싶다면 동사 앞에 <b>do not</b>을 넣어요. <b>I do not drink milk.</b> = 나는 우유를 마시지 않아요.",
+          "<b>do not</b>은 <b>don't</b>로 줄여요. <b>I don't · You don't · We don't · They don't</b> + 동사의 원래 모양",
+          "주어가 <b>he · she · it</b>처럼 한 명·하나이면 <b>does not</b>, 줄여서 <b>doesn't</b>를 써요. <b>She doesn't drink milk.</b>",
+          "아주 중요한 약속! <b>doesn't</b> 뒤에는 동사의 원래 모양을 써요. <b>She doesn't likes</b> ✗ → <b>She doesn't like</b> ○",
+          "주어를 먼저 보고 don't와 doesn't 중에 고른 다음, 동사는 원래 모양 그대로 써 보세요!"
+        ],
+        "tip": "be동사 부정문은 am·is·are 뒤에 not을 붙였지만, 일반동사 부정문은 동사 앞에 don't나 doesn't를 넣어요. I am not like ✗ → I don't like ○",
+        "script": "안녕하세요. 오늘은 일반동사 문장을 부정문으로 만드는 법을 배워 볼 거예요. I drink milk. 나는 우유를 마셔요. 이 문장을 ~하지 않아요라고 말하려면 동사 앞에 do not을 넣어요. I do not drink milk. 나는 우유를 마시지 않아요. do not은 don't로 줄여요. I don't, you don't, we don't, they don't처럼 I, you, we, they 뒤에는 don't를 써요. 그다음, 주어가 he, she, it처럼 한 명이나 하나이면 does not, 줄여서 doesn't를 써요. She doesn't drink milk. 그녀는 우유를 마시지 않아요. 여기서 아주 중요한 약속이 있어요. doesn't 안에는 이미 s가 들어 있으니까 뒤의 동사는 원래 모양을 써요. She doesn't likes라고 하면 틀리고, She doesn't like라고 해야 맞아요. 부정문을 만들 때는 먼저 주어를 보고 don't인지 doesn't인지 고른 다음, 동사는 원래 모양 그대로 써 보세요. 오늘은 여기까지예요. 수고했어요.",
+        "audioSrc": "audio/4-3.mp3",
+        "sec": 64
       },
-      quizTag: "현재진행형",
-      words: [
-        { en: "running", ipa: "[ˈrʌnɪŋ]", kr: "달리는", img: "assets/img/shoes.jpg", ex: "He is running now.", exKr: "그는 지금 달리고 있어요." },
-        { en: "reading", ipa: "[ˈriːdɪŋ]", kr: "읽는", img: "assets/img/books.jpg", ex: "She is reading a book.", exKr: "그녀는 책을 읽고 있어요." },
-        { en: "eating", ipa: "[ˈiːtɪŋ]", kr: "먹는", img: "assets/img/burger.jpg", ex: "They are eating lunch.", exKr: "그들은 점심을 먹고 있어요." },
-        { en: "singing", ipa: "[ˈsɪŋɪŋ]", kr: "노래하는", img: "assets/img/music.jpg", ex: "I am singing a song.", exKr: "나는 노래를 부르고 있어요." },
-        { en: "playing", ipa: "[ˈpleɪɪŋ]", kr: "놀고 있는 · 하고 있는", img: "assets/img/soccer.jpg", ex: "The kids are playing soccer.", exKr: "아이들이 축구를 하고 있어요." }
+      "examples": [
+        {
+          "en": "We don't play soccer.",
+          "kr": "우리는 축구를 하지 않아요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "We"
+            },
+            {
+              "role": "verb",
+              "text": "don't play"
+            },
+            {
+              "role": "object",
+              "text": "soccer."
+            }
+          ]
+        },
+        {
+          "en": "She doesn't drink milk.",
+          "kr": "그녀는 우유를 마시지 않아요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "She"
+            },
+            {
+              "role": "verb",
+              "text": "doesn't drink"
+            },
+            {
+              "role": "object",
+              "text": "milk."
+            }
+          ]
+        },
+        {
+          "en": "He doesn't study English.",
+          "kr": "그는 영어를 공부하지 않아요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "He"
+            },
+            {
+              "role": "verb",
+              "text": "doesn't study"
+            },
+            {
+              "role": "object",
+              "text": "English."
+            }
+          ]
+        },
+        {
+          "en": "They don't watch TV.",
+          "kr": "그들은 TV를 보지 않아요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "They"
+            },
+            {
+              "role": "verb",
+              "text": "don't watch"
+            },
+            {
+              "role": "object",
+              "text": "TV."
+            }
+          ]
+        }
       ],
-      practice: [
-        { tokens: ["I", "am", "reading", "a", "book."], kr: "나는 책을 읽고 있어요." },
-        { tokens: ["She", "is", "running", "now."], kr: "그녀는 지금 달리고 있어요." },
-        { tokens: ["They", "are", "playing", "soccer."], kr: "그들은 축구를 하고 있어요." }
+      "quizTag": "일반동사 부정문",
+      "words": [
+        {
+          "en": "want",
+          "ipa": "[wɑːnt]",
+          "kr": "원하다",
+          "img": "assets/img/clay-w4-want.jpg",
+          "ex": "I want a banana.",
+          "exKr": "나는 바나나를 원해요."
+        },
+        {
+          "en": "need",
+          "ipa": "[niːd]",
+          "kr": "필요로 하다",
+          "img": "assets/img/clay-w4-need.jpg",
+          "ex": "We need water.",
+          "exKr": "우리는 물이 필요해요."
+        },
+        {
+          "en": "use",
+          "ipa": "[juːz]",
+          "kr": "사용하다",
+          "img": "assets/img/clay-w4-use.jpg",
+          "ex": "She uses a computer.",
+          "exKr": "그녀는 컴퓨터를 사용해요."
+        },
+        {
+          "en": "open",
+          "ipa": "[ˈoʊpən]",
+          "kr": "열다",
+          "img": "assets/img/clay-w4-open.jpg",
+          "ex": "He opens the gift.",
+          "exKr": "그는 선물을 열어요."
+        },
+        {
+          "en": "close",
+          "ipa": "[kloʊz]",
+          "kr": "닫다",
+          "img": "assets/img/clay-w4-close.jpg",
+          "ex": "She closes the box.",
+          "exKr": "그녀는 상자를 닫아요."
+        },
+        {
+          "en": "clean",
+          "ipa": "[kliːn]",
+          "kr": "청소하다",
+          "img": "assets/img/clay-w4-clean.jpg",
+          "ex": "We clean the classroom.",
+          "exKr": "우리는 교실을 청소해요."
+        }
       ],
-      quiz: [
-        { q: "빈칸에 알맞은 것은?", sentence: "She ___ reading a book.", options: ["is", "am", "are"], answer: 0, explain: "'She'에는 'is'를 써요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "They are ___ soccer.", options: ["playing", "play", "plays"], answer: 0, explain: "be동사 뒤에는 동사-ing를 써요." },
-        { q: "'run'의 -ing형으로 알맞은 것은?", sentence: "run → ___", options: ["running", "runing", "runnning"], answer: 0, explain: "run은 n을 하나 더 붙여 'running'이 돼요." },
-        { q: "다음 중 올바른 문장은?", sentence: "I am eating lunch. · I eating lunch. · I am eat lunch.", options: ["I am eating lunch.", "I eating lunch.", "I am eat lunch."], answer: 0, explain: "'am + eating' 형태가 알맞아요." },
-        { q: "다음 문장의 뜻은?", sentence: "He is running now.", options: ["그는 지금 달리고 있어요.", "그는 매일 달려요.", "그는 어제 달렸어요."], answer: 0, explain: "'is running'은 지금 하고 있는 일이에요." }
+      "practiceLabel": "연습 문제",
+      "practice": [
+        {
+          "type": "choice",
+          "q": "다음 중 일반동사 부정문으로 알맞은 것은 무엇일까요?",
+          "options": [
+            "I don't use a computer.",
+            "I doesn't use a computer.",
+            "I am not use a computer."
+          ],
+          "answer": 0,
+          "explain": "I 뒤에는 don't를 쓰고 동사의 원래 모양 use를 써요. I don't use a computer. = 나는 컴퓨터를 사용하지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "use"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "Tom ___ open the box.",
+          "options": [
+            "doesn't",
+            "don't",
+            "isn't"
+          ],
+          "answer": 0,
+          "explain": "Tom은 한 사람(3인칭 단수)이라서 doesn't를 써요. Tom doesn't open the box. = 톰은 상자를 열지 않아요.",
+          "reviewTag": "don't·doesn't",
+          "relatedWords": [
+            "open"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "They ___ need water.",
+          "options": [
+            "don't",
+            "isn't",
+            "doesn't"
+          ],
+          "answer": 0,
+          "explain": "They는 여러 명이라서 don't를 써요. They don't need water. = 그들은 물이 필요하지 않아요.",
+          "reviewTag": "일반동사",
+          "relatedWords": [
+            "need"
+          ]
+        },
+        {
+          "type": "choice",
+          "q": "다음 중 올바른 문장은 무엇일까요?",
+          "options": [
+            "Mina doesn't clean the classroom.",
+            "Mina doesn't cleans the classroom.",
+            "Mina don't clean the classroom."
+          ],
+          "answer": 0,
+          "explain": "Mina는 한 사람이라서 doesn't를 쓰고, 뒤에는 동사의 원래 모양 clean을 써요. Mina doesn't clean the classroom. = 미나는 교실을 청소하지 않아요.",
+          "reviewTag": "일반동사",
+          "relatedWords": [
+            "clean"
+          ]
+        },
+        {
+          "type": "sort",
+          "q": "don't와 doesn't 중 알맞은 것을 고르기 위해 주어를 나누어 보세요.",
+          "groups": [
+            "don't",
+            "doesn't"
+          ],
+          "items": [
+            {
+              "t": "They",
+              "g": 0
+            },
+            {
+              "t": "She",
+              "g": 1
+            },
+            {
+              "t": "Tom",
+              "g": 1
+            },
+            {
+              "t": "We",
+              "g": 0
+            },
+            {
+              "t": "My dog",
+              "g": 1
+            }
+          ],
+          "explain": "I·You·We·They 뒤에는 don't, He·She·It·한 사람·한 동물 뒤에는 doesn't를 써요.",
+          "reviewTag": "don't·doesn't",
+          "relatedWords": [
+            "want",
+            "need",
+            "clean"
+          ]
+        },
+        {
+          "type": "order",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "My",
+            "sister",
+            "doesn't",
+            "close",
+            "the",
+            "box."
+          ],
+          "kr": "리 언니는 상자를 닫지 않아요.",
+          "explain": "주어 My sister + doesn't + 동사의 원래 모양 close + 나머지 말 the box. 순서예요. 뜻: 우리 언니는 상자를 닫지 않아요.",
+          "reviewTag": "순서",
+          "relatedWords": [
+            "close"
+          ]
+        },
+        {
+          "type": "reviewPrev",
+          "q": "4-2 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
+          "sentence": "Mina ___ not busy today.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "answer": 0,
+          "fromLesson": 17,
+          "explain": "Mina는 한 사람이라서 is를 써요. 4-2에서 배운 대로 be동사 부정문은 be동사 뒤에 not을 붙여요. Mina is not busy today. = 미나는 오늘 바쁘지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": []
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mc",
+          "q": "빈칸에 알맞은 말은 무엇일까요?",
+          "sentence": "He ___ need a bag.",
+          "options": [
+            "isn't",
+            "doesn't",
+            "don't"
+          ],
+          "answer": 1,
+          "explain": "He는 한 사람(3인칭 단수)이라서 doesn't를 써요. He doesn't need a bag. = 그는 가방이 필요하지 않아요.",
+          "reviewTag": "don't·doesn't",
+          "relatedWords": [
+            "need"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "다음 중 올바른 문장은 무엇일까요?",
+          "options": [
+            "She doesn't want a banana.",
+            "She doesn't wants a banana.",
+            "She don't want a banana."
+          ],
+          "answer": 0,
+          "explain": "She는 한 사람이라서 doesn't를 쓰고, 뒤에는 동사의 원래 모양 want를 써요. She doesn't want a banana. = 그녀는 바나나를 원하지 않아요.",
+          "reviewTag": "일반동사",
+          "relatedWords": [
+            "want"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "We ___ use the computer today.",
+          "options": [
+            "isn't",
+            "don't",
+            "doesn't"
+          ],
+          "answer": 1,
+          "explain": "We는 여러 명이라서 don't를 써요. We don't use the computer today. = 우리는 오늘 컴퓨터를 사용하지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "use"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "다음 문장을 부정문으로 바르게 바꾼 것은 무엇일까요?",
+          "sentence": "Tom opens the gift.",
+          "options": [
+            "Tom doesn't open the gift.",
+            "Tom don't open the gift.",
+            "Tom doesn't opens the gift."
+          ],
+          "answer": 0,
+          "explain": "Tom은 한 사람이라서 doesn't를 쓰고, 뒤에는 동사의 원래 모양 open을 써요. Tom doesn't open the gift. = 톰은 선물을 열지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "open"
+          ]
+        },
+        {
+          "type": "arrange",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "We",
+            "don't",
+            "clean",
+            "the",
+            "classroom."
+          ],
+          "kr": "리는 교실을 청소하지 않아요.",
+          "explain": "주어 We + don't + 동사의 원래 모양 clean + 목적어 the classroom 순서예요. 뜻: 우리는 교실을 청소하지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "clean"
+          ]
+        }
+      ],
+      "summary": [
+        "일반동사 부정문은 동사 앞에 do not을 넣고, 줄여서 don't라고 해요.|I don't drink milk. · They don't play soccer.",
+        "주어가 he · she · it처럼 한 명·하나이면 does not, 줄여서 doesn't를 써요.|She doesn't like soccer.",
+        "don't와 doesn't 뒤에는 동사의 원래 모양을 써요.|He doesn't study English. (doesn't studies ✗)"
+      ],
+      "nextTeaser": "다음 강 예고: Do와 Does로 질문하고 Yes, I do. · No, she doesn't.로 대답해 봐요!",
+      "audioScript": "안녕하세요. 오늘은 일반동사 문장을 부정문으로 만드는 법을 배워 볼 거예요. I drink milk. 나는 우유를 마셔요. 이 문장을 ~하지 않아요라고 말하려면 동사 앞에 do not을 넣어요. I do not drink milk. 나는 우유를 마시지 않아요. do not은 don't로 줄여요. I don't, you don't, we don't, they don't처럼 I, you, we, they 뒤에는 don't를 써요. 그다음, 주어가 he, she, it처럼 한 명이나 하나이면 does not, 줄여서 doesn't를 써요. She doesn't drink milk. 그녀는 우유를 마시지 않아요. 여기서 아주 중요한 약속이 있어요. doesn't 안에는 이미 s가 들어 있으니까 뒤의 동사는 원래 모양을 써요. She doesn't likes라고 하면 틀리고, She doesn't like라고 해야 맞아요. 부정문을 만들 때는 먼저 주어를 보고 don't인지 doesn't인지 고른 다음, 동사는 원래 모양 그대로 써 보세요. 오늘은 여기까지예요. 수고했어요.",
+      "visual": {
+        "title": "색깔 문장 블록",
+        "legend": [
+          {
+            "role": "subject",
+            "label": "주어",
+            "hint": "누가"
+          },
+          {
+            "role": "verb",
+            "label": "동사",
+            "hint": "don't/doesn't + 동사"
+          },
+          {
+            "role": "object",
+            "label": "목적어",
+            "hint": "무엇을"
+          }
+        ],
+        "sample": {
+          "sentence": "She doesn't drink milk.",
+          "kr": "그녀는 우유를 마시지 않아요.",
+          "blocks": [
+            {
+              "text": "She",
+              "role": "subject"
+            },
+            {
+              "text": "doesn't drink",
+              "role": "verb"
+            },
+            {
+              "text": "milk.",
+              "role": "object"
+            }
+          ]
+        },
+        "compare": [
+          {
+            "title": "don't와 doesn't",
+            "arrow": "→",
+            "pairs": [
+              {
+                "a": "I eat apples.",
+                "b": "I don't eat apples.",
+                "note": "I·You·We·They → don't"
+              },
+              {
+                "a": "He eats apples.",
+                "b": "He doesn't eat apples.",
+                "note": "He·She·It → doesn't"
+              },
+              {
+                "a": "She doesn't likes apples.",
+                "b": "She doesn't like apples.",
+                "note": "doesn't 뒤에는 동사의 원래 모양"
+              },
+              {
+                "a": "I am not hungry.",
+                "b": "I don't like milk.",
+                "note": "be동사 부정문 vs 일반동사 부정문"
+              }
+            ]
+          }
+        ]
+      },
+      "speaking": {
+        "instruction": "음성을 듣고 두 번 따라 말해요.",
+        "sentences": [
+          "I don't drink milk.",
+          "She doesn't eat apples.",
+          "They don't play soccer."
+        ]
+      },
+      "reviewWords": [
+        {
+          "en": "eat",
+          "ipa": "[iːt]",
+          "kr": "먹다",
+          "img": "assets/img/burger.jpg",
+          "ex": "Tom eats an apple.",
+          "exKr": "톰은 사과를 먹어요.",
+          "isReview": true,
+          "fromLesson": 1
+        },
+        {
+          "en": "drink",
+          "ipa": "[drɪŋk]",
+          "kr": "마시다",
+          "img": "assets/img/clay-w3-drink.jpg",
+          "ex": "They drink milk.",
+          "exKr": "그들은 우유를 마셔요.",
+          "isReview": true,
+          "fromLesson": 14
+        },
+        {
+          "en": "cook",
+          "ipa": "[kʊk]",
+          "kr": "요리하다",
+          "img": "assets/img/clay-w3-cook.jpg",
+          "ex": "I cook dinner at six.",
+          "exKr": "나는 여섯 시에 저녁을 요리해요.",
+          "isReview": true,
+          "fromLesson": 14
+        },
+        {
+          "en": "swim",
+          "ipa": "[swɪm]",
+          "kr": "수영하다",
+          "img": "assets/img/clay-w3-swim.jpg",
+          "ex": "I swim every day.",
+          "exKr": "나는 매일 수영해요.",
+          "isReview": true,
+          "fromLesson": 13
+        },
+        {
+          "en": "dance",
+          "ipa": "[dæns]",
+          "kr": "춤추다",
+          "img": "assets/img/clay-w3-dance.jpg",
+          "ex": "I dance every day.",
+          "exKr": "나는 매일 춤을 춰요.",
+          "isReview": true,
+          "fromLesson": 13
+        }
       ]
     },
     {
-      id: "7-4", no: 34, week: 7, title: "조동사 can / must", sub: "(~할 수 있다 · ~해야 한다)", img: "assets/img/story-hiking.jpg",
-      story: {
-        title: "can은 '~할 수 있다', must는 '~해야 한다'",
-        lines: ["can은 '~할 수 있다', must는 '~해야 한다'는 뜻이에요.", "can swim, must wear처럼 조동사 뒤에는 동사원형이 와요.", "I can ride a bike. You must wear a helmet."],
-        script: "can은 할 수 있다, must는 해야 한다는 뜻이에요. can swim, must wear처럼 조동사 뒤에는 동사원형이 와요. I can ride a bike. You must wear a helmet.",
-        sec: 49
+      "id": "4-4",
+      "no": 19,
+      "week": 4,
+      "title": "Do you ~? Does he ~?",
+      "sub": "(일반동사 의문문)",
+      "img": "assets/img/w4.jpg",
+      "goal": "일반동사 문장을 Do나 Does로 시작하는 의문문으로 바꾸고, 알맞게 대답할 수 있어요.",
+      "goals": [
+        "문장 앞에 Do나 Does를 놓아 질문해요.",
+        "Does 뒤에는 동사의 원래 모양을 써요.",
+        "Yes, I do. · No, she doesn't.로 알맞게 대답해요."
+      ],
+      "mission": "오늘의 미션: Mina와 “Do you like apples?” “Yes, I do.”로 묻고 답해요!",
+      "story": {
+        "title": "Do you like apples? 미나와 영어로 묻고 답하기",
+        "lines": [
+          "오늘은 <b>일반동사</b> 문장으로 질문하는 법을 배워요.",
+          "<b>You like apples.</b>를 질문으로 바꾸면 <b>Do you like apples?</b> = 너는 사과를 좋아하니?",
+          "질문의 맨 앞에 <b>Do</b>나 <b>Does</b>를 놓아요. <b>I · you · we · they</b> 앞에는 <b>Do</b>, <b>he · she · it</b> 앞에는 <b>Does</b>를 써요.",
+          "<b>Does she like soccer?</b> — Does를 쓰면 동사에 붙었던 -s를 빼고 원래 모양 like로 써요. <b>Does she likes</b> ✗",
+          "대답은 <b>Yes, I do.</b> · <b>No, I don't.</b> · <b>Yes, she does.</b> · <b>No, she doesn't.</b>처럼 질문에 맞춰 말해요.",
+          "질문은 Do·Does + 주어 + 동사의 원래 모양 순서예요. 오늘도 소리 내어 묻고 답해 봐요!"
+        ],
+        "tip": "Are you ~?는 ‘~이니?’라는 질문이고, Do you ~?는 ‘~을 하니?’라는 질문이에요. be동사와 Do·Does를 섞지 않도록 조심해요.",
+        "script": "안녕하세요. 오늘은 일반동사 문장으로 질문하고 대답하는 법을 배워 볼 거예요. You like apples. 너는 사과를 좋아해요. 이 문장을 질문으로 바꾸려면 문장 맨 앞에 Do를 놓아요. Do you like apples? 너는 사과를 좋아하니?가 돼요. 질문의 맨 앞에는 Do나 Does를 써요. I, you, we, they 앞에는 Do를 쓰고, he, she, it처럼 한 명이나 하나 앞에는 Does를 써요. She likes soccer. 그녀는 축구를 좋아해요. 이걸 질문으로 바꾸면 Does she like soccer?가 돼요. 여기서 조심할 점! Does를 쓰면 동사에 붙었던 s를 빼고 원래 모양 like로 써요. 대답은 어떻게 할까요? Do you like apples?에는 Yes, I do. 또는 No, I don't.예요. Does she like soccer?에는 Yes, she does. 또는 No, she doesn't.예요. 질문에 쓴 do나 does를 대답에도 그대로 따라가면 돼요. 오늘은 Do와 Does로 묻고, do와 does로 답하는 연습을 해 보세요. 오늘은 여기까지예요. 수고했어요.",
+        "audioSrc": "audio/4-4.mp3",
+        "sec": 63
       },
-      quizTag: "조동사",
-      words: [
-        { en: "can", ipa: "[kæn]", kr: "~할 수 있다", img: "assets/img/bike.jpg", ex: "I can ride a bike.", exKr: "나는 자전거를 탈 수 있어요." },
-        { en: "must", ipa: "[mʌst]", kr: "~해야 한다", img: "assets/img/umbrella.jpg", ex: "You must take an umbrella.", exKr: "너는 우산을 꼭 챙겨야 해요." },
-        { en: "sing", ipa: "[sɪŋ]", kr: "노래하다", img: "assets/img/music.jpg", ex: "She can sing very well.", exKr: "그녀는 노래를 아주 잘해요." },
-        { en: "draw", ipa: "[drɔː]", kr: "그리다", img: "assets/img/palette.jpg", ex: "I can draw a cat.", exKr: "나는 고양이를 그릴 수 있어요." },
-        { en: "carry", ipa: "[ˈkæri]", kr: "나르다", img: "assets/img/backpack.jpg", ex: "He can carry the box.", exKr: "그는 상자를 나를 수 있어요." }
+      "examples": [
+        {
+          "en": "Do you like apples?",
+          "kr": "너는 사과를 좋아하니?",
+          "blocks": [
+            {
+              "role": "verb",
+              "text": "Do"
+            },
+            {
+              "role": "subject",
+              "text": "you"
+            },
+            {
+              "role": "verb",
+              "text": "like"
+            },
+            {
+              "role": "object",
+              "text": "apples?"
+            }
+          ]
+        },
+        {
+          "en": "Does Mina like soccer?",
+          "kr": "미나는 축구를 좋아하니?",
+          "blocks": [
+            {
+              "role": "verb",
+              "text": "Does"
+            },
+            {
+              "role": "subject",
+              "text": "Mina"
+            },
+            {
+              "role": "verb",
+              "text": "like"
+            },
+            {
+              "role": "object",
+              "text": "soccer?"
+            }
+          ]
+        },
+        {
+          "en": "Yes, I do.",
+          "kr": "응, 그래.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "Yes, I"
+            },
+            {
+              "role": "verb",
+              "text": "do."
+            }
+          ]
+        },
+        {
+          "en": "No, she doesn't.",
+          "kr": "아니, 안 해.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "No, she"
+            },
+            {
+              "role": "verb",
+              "text": "doesn't."
+            }
+          ]
+        }
       ],
-      practice: [
-        { tokens: ["I", "can", "sing", "very", "well."], kr: "나는 노래를 아주 잘할 수 있어요." },
-        { tokens: ["You", "must", "wear", "a", "helmet."], kr: "너는 헬멧을 꼭 써야 해요." },
-        { tokens: ["She", "can", "draw", "a", "cat."], kr: "그녀는 고양이를 그릴 수 있어요." }
+      "quizTag": "일반동사 의문문",
+      "words": [
+        {
+          "en": "ask",
+          "ipa": "[æsk]",
+          "kr": "묻다",
+          "img": "assets/img/clay-w4-ask.jpg",
+          "ex": "He asks his teacher.",
+          "exKr": "그는 선생님께 물어요."
+        },
+        {
+          "en": "answer",
+          "ipa": "[ˈænsər]",
+          "kr": "대답하다",
+          "img": "assets/img/clay-w4-answer.jpg",
+          "ex": "She answers her teacher.",
+          "exKr": "그녀는 선생님께 대답해요."
+        },
+        {
+          "en": "start",
+          "ipa": "[stɑːrt]",
+          "kr": "시작하다",
+          "img": "assets/img/clay-w4-start.jpg",
+          "ex": "The class starts early.",
+          "exKr": "수업은 일찍 시작해요."
+        },
+        {
+          "en": "finish",
+          "ipa": "[ˈfɪnɪʃ]",
+          "kr": "끝내다",
+          "img": "assets/img/clay-w4-finish.jpg",
+          "ex": "He finishes his homework.",
+          "exKr": "그는 숙제를 끝내요."
+        },
+        {
+          "en": "live",
+          "ipa": "[lɪv]",
+          "kr": "살다",
+          "img": "assets/img/clay-w4-live.jpg",
+          "ex": "We live together.",
+          "exKr": "우리는 함께 살아요."
+        },
+        {
+          "en": "work",
+          "ipa": "[wɜːrk]",
+          "kr": "일하다",
+          "img": "assets/img/clay-w4-work.jpg",
+          "ex": "She works every day.",
+          "exKr": "그녀는 매일 일해요."
+        }
       ],
-      quiz: [
-        { q: "빈칸에 알맞은 것은? (할 수 있다)", sentence: "I ___ swim.", options: ["can", "must", "am"], answer: 0, explain: "'~할 수 있다'는 'can'이에요." },
-        { q: "빈칸에 알맞은 것은? (꼭 해야 한다)", sentence: "You ___ wear a helmet.", options: ["must", "can", "don't"], answer: 0, explain: "'~해야 한다'는 'must'예요." },
-        { q: "다음 중 올바른 문장은?", sentence: "She can sing well. · She can sings well. · She cans sing well.", options: ["She can sing well.", "She can sings well.", "She cans sing well."], answer: 0, explain: "조동사 뒤에는 동사원형을 써요." },
-        { q: "다음 문장의 뜻은?", sentence: "You must wear a helmet.", options: ["너는 헬멧을 꼭 써야 해요.", "너는 헬멧을 쓸 수 있어요.", "너는 헬멧을 쓰지 않아도 돼요."], answer: 0, explain: "'must'는 '~해야 한다'예요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "He can ___ the box.", options: ["carry", "carries", "carrying"], answer: 0, explain: "조동사 뒤에는 동사원형 'carry'를 써요." }
+      "practiceLabel": "연습 문제",
+      "practice": [
+        {
+          "type": "choice",
+          "q": "다음 중 일반동사 의문문으로 알맞은 것은 무엇일까요?",
+          "options": [
+            "Do they live together?",
+            "Are they live together?",
+            "Do they lives together?"
+          ],
+          "answer": 0,
+          "explain": "they는 여러 명이라서 Do로 시작하고, 뒤에는 동사의 원래 모양 live를 써요. Do they live together? = 그들은 함께 살아?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "live"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "___ your brother ask his teacher?",
+          "options": [
+            "Is",
+            "Does",
+            "Do"
+          ],
+          "answer": 1,
+          "explain": "your brother는 한 사람이라서 Does로 시작해요. Does your brother ask his teacher? = 네 형은 선생님께 묻니?",
+          "reviewTag": "Do·Does",
+          "relatedWords": [
+            "ask"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "___ you answer your teacher?",
+          "options": [
+            "Does",
+            "Do",
+            "Are"
+          ],
+          "answer": 1,
+          "explain": "you 앞에는 Do를 써요. Do you answer your teacher? = 너는 선생님께 대답하니?",
+          "reviewTag": "Do·Does",
+          "relatedWords": [
+            "answer"
+          ]
+        },
+        {
+          "type": "choice",
+          "q": "다음 질문에 알맞은 대답은 무엇일까요?",
+          "sentence": "Do your friends work every day?",
+          "options": [
+            "Yes, they do.",
+            "Yes, they are.",
+            "Yes, we do."
+          ],
+          "answer": 0,
+          "explain": "Do your friends ~?로 여러 명을 물었으니까 Yes, they do.로 대답해요. = 응, 그래.",
+          "reviewTag": "대답",
+          "relatedWords": [
+            "work"
+          ]
+        },
+        {
+          "type": "sort",
+          "q": "질문의 맨 앞에 Do와 Does 중 알맞은 것을 고르기 위해 주어를 나누어 보세요.",
+          "groups": [
+            "Do",
+            "Does"
+          ],
+          "items": [
+            {
+              "t": "I",
+              "g": 0
+            },
+            {
+              "t": "Mina",
+              "g": 1
+            },
+            {
+              "t": "we",
+              "g": 0
+            },
+            {
+              "t": "the class",
+              "g": 1
+            },
+            {
+              "t": "they",
+              "g": 0
+            }
+          ],
+          "explain": "I·you·we·they 앞에는 Do, He·She·It·한 사람·한 가지 앞에는 Does를 써요.",
+          "reviewTag": "Do·Does",
+          "relatedWords": [
+            "start",
+            "finish"
+          ]
+        },
+        {
+          "type": "order",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "Does",
+            "she",
+            "finish",
+            "her",
+            "homework?"
+          ],
+          "kr": "녀는 숙제를 끝내니?",
+          "explain": "Does + 주어 she + 동사의 원래 모양 finish + 나머지 말 her homework? 순서예요. 뜻: 그녀는 숙제를 끝내니?",
+          "reviewTag": "Do·Does",
+          "relatedWords": [
+            "finish"
+          ]
+        },
+        {
+          "type": "reviewPrev",
+          "q": "4-3 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
+          "sentence": "Tom ___ work every day.",
+          "options": [
+            "doesn't",
+            "isn't",
+            "don't"
+          ],
+          "answer": 0,
+          "fromLesson": 18,
+          "explain": "Tom은 한 사람이라서 does를 쓰고, not을 붙여 does not = doesn't로 줄여요. work는 원래 모양 그대로 써요. Tom doesn't work every day. = 톰은 매일 일하지 않아요.",
+          "reviewTag": "일반동사",
+          "relatedWords": [
+            "work"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mc",
+          "q": "빈칸에 알맞은 말은 무엇일까요?",
+          "sentence": "___ she work every day?",
+          "options": [
+            "Do",
+            "Does",
+            "Is"
+          ],
+          "answer": 1,
+          "explain": "she는 한 사람이라서 Does로 시작해요. Does she work every day? = 그녀는 매일 일하니?",
+          "reviewTag": "Do·Does",
+          "relatedWords": [
+            "work"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "다음 중 올바른 문장은 무엇일까요?",
+          "options": [
+            "Does she ask her teacher?",
+            "Do she ask her teacher?",
+            "Does she asks her teacher?"
+          ],
+          "answer": 0,
+          "explain": "she는 한 사람이라서 Does로 시작하고, 뒤에는 동사의 원래 모양 ask를 써요. Does she ask her teacher? = 그녀는 선생님께 묻니?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "ask"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "___ they work today?",
+          "options": [
+            "Do",
+            "Are",
+            "Does"
+          ],
+          "answer": 0,
+          "explain": "they는 여러 명이라서 Do로 시작해요. Do they work today? = 그들은 오늘 일하니?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "work"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "“Do they live together?”에 알맞은 대답은 무엇일까요?",
+          "sentence": "Do they live together?",
+          "options": [
+            "No, they don't.",
+            "No, they aren't.",
+            "No, we don't."
+          ],
+          "answer": 0,
+          "explain": "Do they ~?로 여러 명을 물었으니까 No, they don't.로 대답해요. = 아니, 함께 살지 않아.",
+          "reviewTag": "대답",
+          "relatedWords": [
+            "live"
+          ]
+        },
+        {
+          "type": "arrange",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "Does",
+            "he",
+            "work",
+            "every",
+            "day?"
+          ],
+          "kr": "는 매일 일하니?",
+          "explain": "Does + 주어 he + 동사의 원래 모양 work + 나머지 말 every day? 순서예요. 뜻: 그는 매일 일하니?",
+          "reviewTag": "Do·Does",
+          "relatedWords": [
+            "work"
+          ]
+        }
+      ],
+      "summary": [
+        "일반동사 의문문은 문장 앞에 Do나 Does를 놓으면 돼요.|You like apples. → Do you like apples?",
+        "주어가 I · you · we · they면 Do, he · she · it처럼 한 명·하나이면 Does를 써요.|Does she like soccer?",
+        "Do·Does로 물으면 Yes, I do. · No, she doesn't.로 대답하고, Does 뒤의 동사는 원래 모양으로 써요.|Does she likes ✗ → Does she like ○"
+      ],
+      "nextTeaser": "다음 강 예고: 4주차 마지막 강! 3인칭 단수와 부정문·의문문을 모두 모아 최종 미션을 풀어 봐요!",
+      "audioScript": "안녕하세요. 오늘은 일반동사 문장으로 질문하고 대답하는 법을 배워 볼 거예요. You like apples. 너는 사과를 좋아해요. 이 문장을 질문으로 바꾸려면 문장 맨 앞에 Do를 놓아요. Do you like apples? 너는 사과를 좋아하니?가 돼요. 질문의 맨 앞에는 Do나 Does를 써요. I, you, we, they 앞에는 Do를 쓰고, he, she, it처럼 한 명이나 하나 앞에는 Does를 써요. She likes soccer. 그녀는 축구를 좋아해요. 이걸 질문으로 바꾸면 Does she like soccer?가 돼요. 여기서 조심할 점! Does를 쓰면 동사에 붙었던 s를 빼고 원래 모양 like로 써요. 대답은 어떻게 할까요? Do you like apples?에는 Yes, I do. 또는 No, I don't.예요. Does she like soccer?에는 Yes, she does. 또는 No, she doesn't.예요. 질문에 쓴 do나 does를 대답에도 그대로 따라가면 돼요. 오늘은 Do와 Does로 묻고, do와 does로 답하는 연습을 해 보세요. 오늘은 여기까지예요. 수고했어요.",
+      "visual": {
+        "title": "색깔 문장 블록",
+        "legend": [
+          {
+            "role": "subject",
+            "label": "주어",
+            "hint": "누가"
+          },
+          {
+            "role": "verb",
+            "label": "동사",
+            "hint": "Do·Does + 동사"
+          },
+          {
+            "role": "object",
+            "label": "목적어",
+            "hint": "무엇을"
+          }
+        ],
+        "sample": {
+          "sentence": "Does she like soccer?",
+          "kr": "그녀는 축구를 좋아하니?",
+          "blocks": [
+            {
+              "text": "Does",
+              "role": "verb"
+            },
+            {
+              "text": "she",
+              "role": "subject"
+            },
+            {
+              "text": "like",
+              "role": "verb"
+            },
+            {
+              "text": "soccer?",
+              "role": "object"
+            }
+          ]
+        },
+        "compare": [
+          {
+            "title": "일반동사 의문문과 대답",
+            "arrow": "→",
+            "pairs": [
+              {
+                "a": "You like apples.",
+                "b": "Do you like apples?",
+                "note": "Do를 문장 앞으로"
+              },
+              {
+                "a": "She likes soccer.",
+                "b": "Does she like soccer?",
+                "note": "Does 뒤에는 동사의 원래 모양"
+              },
+              {
+                "a": "Do you like apples?",
+                "b": "Yes, I do.",
+                "note": "Do로 물으면 do로 대답"
+              },
+              {
+                "a": "Does she like soccer?",
+                "b": "No, she doesn't.",
+                "note": "Does로 물으면 does로 대답"
+              }
+            ]
+          }
+        ]
+      },
+      "speaking": {
+        "instruction": "음성을 듣고 두 번 따라 말해요.",
+        "sentences": [
+          "Do you like apples?",
+          "Does she study English?",
+          "Yes, I do."
+        ]
+      },
+      "reviewWords": [
+        {
+          "en": "play",
+          "ipa": "[pleɪ]",
+          "kr": "놀다 · 하다",
+          "img": "assets/img/clay-play.jpg",
+          "ex": "I play soccer.",
+          "exKr": "나는 축구를 해요.",
+          "isReview": true,
+          "fromLesson": 4
+        },
+        {
+          "en": "sleep",
+          "ipa": "[sliːp]",
+          "kr": "자다",
+          "img": "assets/img/clay-sleep.jpg",
+          "ex": "I sleep at night.",
+          "exKr": "나는 밤에 자요.",
+          "isReview": true,
+          "fromLesson": 4
+        },
+        {
+          "en": "write",
+          "ipa": "[raɪt]",
+          "kr": "쓰다",
+          "img": "assets/img/clay-w3-write.jpg",
+          "ex": "I write a letter.",
+          "exKr": "나는 편지를 써요.",
+          "isReview": true,
+          "fromLesson": 14
+        },
+        {
+          "en": "wake up",
+          "ipa": "[weɪk ʌp]",
+          "kr": "잠에서 깨다",
+          "img": "assets/img/clay-w3-wakeup.jpg",
+          "ex": "I wake up early.",
+          "exKr": "나는 일찍 일어나요.",
+          "isReview": true,
+          "fromLesson": 14
+        },
+        {
+          "en": "sing",
+          "ipa": "[sɪŋ]",
+          "kr": "노래하다",
+          "img": "assets/img/clay-sing.jpg",
+          "ex": "We sing songs.",
+          "exKr": "우리는 노래를 불러요.",
+          "isReview": true,
+          "fromLesson": 4
+        }
       ]
     },
     {
-      id: "7-5", no: 35, week: 7, title: "7주차 복습", sub: "(총정리)", img: "assets/img/story-night.jpg",
-      story: {
-        title: "a/an, 복수형, 진행형, 조동사를 정리해요",
-        lines: ["명사 앞에는 a/an, 지금 하는 일에는 be + -ing!", "조동사 뒤에는 언제나 동사원형이 와요.", "오늘은 7주차에서 배운 규칙을 한 번에 확인해 봐요."],
-        script: "a와 an, 복수형, 현재진행형, can과 must를 한 번에 정리해요. 명사 앞에는 a와 an, 지금 하는 일에는 be동사와 ing, 조동사 뒤에는 언제나 동사원형이 와요.",
-        sec: 48
+      "id": "4-5",
+      "no": 20,
+      "week": 4,
+      "title": "4주차 부정문·의문문 최종 미션!",
+      "sub": "(4주차 총정리)",
+      "img": "assets/img/w4.jpg",
+      "goal": "3인칭 단수와 be동사·일반동사 부정문·의문문을 활용해 짧은 이야기를 읽고 문제를 풀 수 있어요.",
+      "goals": [
+        "3인칭 단수 동사 모양을 바르게 써요.",
+        "be동사와 일반동사의 부정문을 구분해 써요.",
+        "부정문·의문문으로 묻고 답하며 짧은 지문을 읽어요."
+      ],
+      "mission": "오늘의 미션: Tom·Mina와 4주차 최종 미션을 풀어요!",
+      "story": {
+        "title": "4주차 최종 미션! 톰의 하루를 묻고 답해요",
+        "lines": [
+          "드디어 4주차 마지막 시간이에요. 3인칭 단수, be동사 부정문·의문문, 일반동사 부정문·의문문을 모두 모아요.",
+          "<b>Tom is a student.</b> 그는 학생이에요. <b>He studies English every day.</b> 그는 매일 영어를 공부해요. — 한 사람이 주어이면 동사에 -s를 붙여요.",
+          "<b>He doesn't watch TV.</b> 그는 TV를 보지 않아요. — 일반동사 부정문은 <b>doesn't + 동사의 원래 모양</b>이에요.",
+          "<b>Is he busy?</b> 그는 바빠요? — be동사 의문문은 be동사를 주어 앞으로 보내요. <b>Yes, he is.</b> · <b>No, he isn't.</b>",
+          "<b>Does he usually play soccer?</b> 그는 보통 축구를 하나요? — <b>Yes, he does.</b> · <b>No, he doesn't.</b>",
+          "이제 톰의 이야기를 직접 읽고, 묻고, 답해 봐요!"
+        ],
+        "tip": "4주차 최종 미션은 세 가지를 확인해요. ① 3인칭 단수 동사 모양 ② be동사 부정문·의문문 ③ 일반동사 부정문·의문문이에요.",
+        "script": "안녕하세요. 4주차 마지막 시간이에요. 이번 주에 배운 3인칭 단수와 부정문, 의문문을 모두 모아 최종 미션을 풀어 볼 거예요. 먼저 톰의 이야기를 들어 볼까요? Tom is a student. 톰은 학생이에요. He studies English every day. 그는 매일 영어를 공부해요. 주어가 한 사람이니까 study가 studies로 바뀌었어요. He doesn't watch TV. 그는 TV를 보지 않아요. 일반동사 부정문은 doesn't 다음에 동사의 원래 모양 watch를 썼어요. He usually plays soccer. 그는 보통 축구를 해요. 이제 질문해 볼게요. Is he busy? 그는 바빠요? be동사 의문문은 is를 주어 앞으로 보냈어요. 대답은 Yes, he is. 또는 No, he isn't.예요. Does he usually play soccer? 그는 보통 축구를 하나요? Does로 시작하는 질문에는 Yes, he does. 또는 No, he doesn't.로 대답해요. 오늘은 이 세 가지를 기억하며 지문을 읽고 문제를 풀어 보세요. 4주차를 멋지게 마쳤어요. 수고했어요.",
+        "audioSrc": "audio/4-5.mp3",
+        "sec": 66
       },
-      quizTag: "7주차 총정리",
-      words: [
-        { en: "hope", ipa: "[hoʊp]", kr: "바라다", img: "assets/img/star.jpg", ex: "I hope you can come.", exKr: "네가 올 수 있길 바라." },
-        { en: "many", ipa: "[ˈmeni]", kr: "많은", img: "assets/img/books.jpg", ex: "I have many books.", exKr: "나는 책이 많이 있어요." },
-        { en: "everyone", ipa: "[ˈevriwʌn]", kr: "모두", img: "assets/img/heart.jpg", ex: "Everyone is happy.", exKr: "모두가 행복해요." },
-        { en: "lesson", ipa: "[ˈlesn]", kr: "수업 · 교훈", img: "assets/img/pencil.jpg", ex: "This lesson is easy.", exKr: "이 수업은 쉬워요." },
-        { en: "clever", ipa: "[ˈklevər]", kr: "영리한", img: "assets/img/bulb.jpg", ex: "The clever girl can solve it.", exKr: "그 영리한 소녀는 그것을 풀 수 있어요." }
+      "examples": [
+        {
+          "en": "Tom is a student.",
+          "kr": "톰은 학생이에요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "Tom"
+            },
+            {
+              "role": "verb",
+              "text": "is"
+            },
+            {
+              "role": "state",
+              "text": "a student."
+            }
+          ]
+        },
+        {
+          "en": "He studies English every day.",
+          "kr": "그는 매일 영어를 공부해요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "He"
+            },
+            {
+              "role": "verb",
+              "text": "studies"
+            },
+            {
+              "role": "object",
+              "text": "English every day."
+            }
+          ]
+        },
+        {
+          "en": "He doesn't watch TV.",
+          "kr": "그는 TV를 보지 않아요.",
+          "blocks": [
+            {
+              "role": "subject",
+              "text": "He"
+            },
+            {
+              "role": "verb",
+              "text": "doesn't watch"
+            },
+            {
+              "role": "object",
+              "text": "TV."
+            }
+          ]
+        },
+        {
+          "en": "Does he usually play soccer?",
+          "kr": "그는 보통 축구를 하나요?",
+          "blocks": [
+            {
+              "role": "verb",
+              "text": "Does"
+            },
+            {
+              "role": "subject",
+              "text": "he"
+            },
+            {
+              "role": "verb",
+              "text": "usually play"
+            },
+            {
+              "role": "object",
+              "text": "soccer?"
+            }
+          ]
+        }
       ],
-      practice: [
-        { tokens: ["I", "can", "see", "many", "stars."], kr: "나는 많은 별을 볼 수 있어요." },
-        { tokens: ["She", "is", "having", "a", "lesson."], kr: "그녀는 수업을 듣고 있어요." },
-        { tokens: ["Everyone", "must", "be", "careful."], kr: "모두 조심해야 해요." }
+      "quizTag": "4주차 총정리",
+      "words": [
+        {
+          "en": "always",
+          "ipa": "[ˈɔːlweɪz]",
+          "kr": "항상",
+          "img": "assets/img/clay-w4-always.jpg",
+          "ex": "She always helps me.",
+          "exKr": "그녀는 항상 나를 도와줘요."
+        },
+        {
+          "en": "usually",
+          "ipa": "[ˈjuːʒuəli]",
+          "kr": "보통",
+          "img": "assets/img/clay-w4-usually.jpg",
+          "ex": "I usually walk slowly.",
+          "exKr": "나는 보통 천천히 걸어요."
+        },
+        {
+          "en": "never",
+          "ipa": "[ˈnevər]",
+          "kr": "한 번도 ~않다",
+          "img": "assets/img/clay-w4-never.jpg",
+          "ex": "He never watches TV.",
+          "exKr": "그는 TV를 한 번도 보지 않아요."
+        },
+        {
+          "en": "correct",
+          "ipa": "[kəˈrekt]",
+          "kr": "올바른",
+          "img": "assets/img/clay-w4-correct.jpg",
+          "ex": "This answer is correct.",
+          "exKr": "이 답은 올바른 답이에요."
+        },
+        {
+          "en": "choose",
+          "ipa": "[tʃuːz]",
+          "kr": "고르다",
+          "img": "assets/img/clay-w4-choose.jpg",
+          "ex": "She chooses a book.",
+          "exKr": "그녀는 책을 골라요."
+        },
+        {
+          "en": "check",
+          "ipa": "[tʃek]",
+          "kr": "확인하다",
+          "img": "assets/img/clay-w4-check.jpg",
+          "ex": "I check my homework.",
+          "exKr": "나는 숙제를 확인해요."
+        }
       ],
-      quiz: [
-        { q: "빈칸에 알맞은 것은? (book)", sentence: "There are many ___ on the desk.", options: ["books", "book", "a book"], answer: 0, explain: "'many' 뒤에는 복수형을 써요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "She is ___ a lesson now.", options: ["having", "have", "has"], answer: 0, explain: "지금 하는 일이므로 'is having'이에요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "I can ___ many stars.", options: ["see", "sees", "seeing"], answer: 0, explain: "can 뒤에는 동사원형이 와요." },
-        { q: "다음 중 올바른 문장은?", sentence: "He must be careful. · He must is careful. · He must careful.", options: ["He must be careful.", "He must is careful.", "He must careful."], answer: 0, explain: "'must + 동사원형'이에요." },
-        { q: "다음 중 'a'와 'an'을 바르게 쓴 것은?", sentence: "an egg · a egg · an book", options: ["an egg", "a egg", "an book"], answer: 0, explain: "'egg'는 모음 소리로 시작하므로 'an'을 써요." }
-      ]
-    }
-  ]
-},
-{
-  id: 8, title: "실전 문장 완성", img: "assets/img/w8.jpg", tagline: "배운 것을 모두 모아 긴 문장으로",
-  lessons: [
-    {
-      id: "8-1", no: 36, week: 8, title: "There is / There are", sub: "(~이 있다)", img: "assets/img/story-library.jpg",
-      story: {
-        title: "어떤 것이 '있다'고 말할 때는 There is / There are",
-        lines: ["하나면 There is a book, 둘 이상이면 There are two books.", "셀 수 없는 명사에는 There is를 써요. There is water.", "There is a park near my house. 처럼 장소와 함께 자주 써요."],
-        script: "어떤 것이 있다고 말할 때는 There is나 There are를 써요. 하나면 There is a book, 둘 이상이면 There are two books예요. 셀 수 없는 명사에는 There is를 쓰고, 장소와 함께 자주 써요.",
-        sec: 51
+      "practiceLabel": "연습 문제",
+      "practice": [
+        {
+          "type": "choice",
+          "q": "다음 중 3인칭 단수가 올바르게 쓰인 문장은 무엇일까요?",
+          "options": [
+            "Mina watches TV every day.",
+            "Mina watch TV every day.",
+            "Mina watchs TV every day."
+          ],
+          "answer": 0,
+          "explain": "Mina는 한 사람이고 watch가 ch로 끝나서 -es를 붙여 watches로 써요. Mina watches TV every day. = 미나는 매일 TV를 봐요.",
+          "reviewTag": "3인칭 단수",
+          "relatedWords": [
+            "watch"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "She ___ like milk.",
+          "options": [
+            "don't",
+            "doesn't",
+            "isn't"
+          ],
+          "answer": 1,
+          "explain": "일반동사 like의 부정문은 doesn't like예요. She doesn't like milk. = 그녀는 우유를 좋아하지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "like"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "___ your sister watch TV every day?",
+          "options": [
+            "Does",
+            "Is",
+            "Do"
+          ],
+          "answer": 0,
+          "explain": "your sister는 한 사람이라서 Does로 시작하고, 뒤에는 동사의 원래 모양 watch를 써요. Does your sister watch TV every day? = 네 언니는 매일 TV를 보니?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "watch"
+          ]
+        },
+        {
+          "type": "choice",
+          "q": "지문과 같은 내용이 아닌 문장은 무엇일까요?",
+          "options": [
+            "Tom watches TV.",
+            "Tom studies English every day.",
+            "Tom usually plays soccer."
+          ],
+          "answer": 0,
+          "explain": "지문에서 He는 Tom을 가리켜요. 3번째 문장 ‘He doesn't watch TV.’와 달리 ‘Tom watches TV.’는 지문과 같은 내용이 아니에요. ‘He studies English every day.’와 ‘He usually plays soccer.’는 지문과 같은 내용이에요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "usually"
+          ],
+          "passageRef": true
+        },
+        {
+          "type": "sort",
+          "q": "be동사로 묻는 질문과 Do·Does로 묻는 질문을 나누어 보세요.",
+          "groups": [
+            "be동사 질문",
+            "일반동사 질문"
+          ],
+          "items": [
+            {
+              "t": "Is Tom busy?",
+              "g": 0
+            },
+            {
+              "t": "Does Tom study English?",
+              "g": 1
+            },
+            {
+              "t": "Is he hungry?",
+              "g": 0
+            },
+            {
+              "t": "Does he like soccer?",
+              "g": 1
+            }
+          ],
+          "explain": "Is로 시작하면 be동사 의문문, Does로 시작하면 일반동사 의문문이에요.",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "like",
+            "watch"
+          ]
+        },
+        {
+          "type": "order",
+          "q": "단어를 순서대로 눌러 문장을 완성해 보세요.",
+          "tokens": [
+            "Tom",
+            "doesn't",
+            "cook",
+            "dinner."
+          ],
+          "kr": "은 저녁을 요리하지 않아요.",
+          "explain": "주어 Tom + doesn't + 동사의 원래 모양 cook + 목적어 dinner 순서예요. 뜻: 톰은 저녁을 요리하지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "cook"
+          ]
+        },
+        {
+          "type": "reviewPrev",
+          "q": "4-4 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
+          "sentence": "___ you always check your homework?",
+          "options": [
+            "Are",
+            "Do",
+            "Does"
+          ],
+          "answer": 1,
+          "fromLesson": 19,
+          "explain": "you 앞에는 Do를 써요. 4-4에서 배운 대로 일반동사 의문문은 Do + 주어 + 동사의 원래 모양 순서예요. Do you always check your homework? = 너는 항상 숙제를 확인하니?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "always",
+            "check"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "type": "mc",
+          "q": "빈칸에 알맞은 말은 무엇일까요?",
+          "sentence": "She ___ usually read books.",
+          "options": [
+            "don't",
+            "doesn't",
+            "aren't"
+          ],
+          "answer": 1,
+          "explain": "She는 한 사람이라서 doesn't를 쓰고, 뒤에는 동사의 원래 모양 read를 써요. She doesn't usually read books. = 그녀는 보통 책을 읽지 않아요.",
+          "reviewTag": "부정문",
+          "relatedWords": [
+            "usually",
+            "never",
+            "read"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "다음 중 올바른 문장은 무엇일까요?",
+          "options": [
+            "Is Tom a student?",
+            "Are Tom a student?",
+            "Does Tom a student?"
+          ],
+          "answer": 0,
+          "explain": "‘학생이니?’처럼 상태를 물을 때는 be동사 is를 주어 앞으로 보내요. Is Tom a student? = 톰은 학생이니?",
+          "reviewTag": "be동사",
+          "relatedWords": [
+            "correct"
+          ]
+        },
+        {
+          "type": "blank",
+          "q": "빈칸에 알맞은 말을 골라 넣어요.",
+          "sentence": "___ she always study English?",
+          "options": [
+            "Do",
+            "Is",
+            "Does"
+          ],
+          "answer": 2,
+          "explain": "she는 한 사람이라서 Does로 시작하고, 뒤에는 동사의 원래 모양 study를 써요. Does she always study English? = 그녀는 항상 영어를 공부하니?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "always",
+            "study"
+          ]
+        },
+        {
+          "type": "mc",
+          "q": "지문을 읽고 ‘Does Tom watch TV?’에 알맞은 대답을 골라 보세요.",
+          "options": [
+            "No, he doesn't.",
+            "No, he isn't.",
+            "No, they don't."
+          ],
+          "answer": 0,
+          "explain": "지문에서 ‘He doesn't watch TV.’라고 했어요. 그래서 ‘아니요, 보지 않아요.’라는 뜻의 No, he doesn't.가 정답이에요.",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "usually"
+          ],
+          "passageRef": true
+        },
+        {
+          "type": "arrange",
+          "q": "단어를 순서대로 눌러 질문을 완성해 보세요.",
+          "tokens": [
+            "Does",
+            "Mina",
+            "usually",
+            "watch",
+            "TV?"
+          ],
+          "kr": "나는 보통 TV를 보니?",
+          "explain": "Does + 주어 Mina + usually + 동사의 원래 모양 watch + TV? 순서예요. 뜻: 미나는 보통 TV를 보니?",
+          "reviewTag": "의문문",
+          "relatedWords": [
+            "usually"
+          ]
+        }
+      ],
+      "summary": [
+        "3인칭 단수 주어 뒤에는 동사에 -s/-es를 붙이고, have는 has, do는 does, go는 goes로 바뀌어요.|She goes every day. · He has a dog.",
+        "be동사 부정문은 be동사 뒤에 not(isn't·aren't), 일반동사 부정문은 동사 앞에 don't·doesn't를 넣어요.|She isn't busy. · He doesn't like milk.",
+        "의문문은 be동사를 주어 앞으로 보내거나 문장 앞에 Do·Does를 놓고, 질문에 맞춰 Yes, I am. · No, she doesn't. · Yes, I do.로 대답해요.|Is she ready? · Does she like soccer?"
+      ],
+      "nextTeaser": "다음 주 예고: 시간 표현과 시제를 배우는 5주차가 기다려요!",
+      "audioScript": "안녕하세요. 4주차 마지막 시간이에요. 이번 주에 배운 3인칭 단수와 부정문, 의문문을 모두 모아 최종 미션을 풀어 볼 거예요. 먼저 톰의 이야기를 들어 볼까요? Tom is a student. 톰은 학생이에요. He studies English every day. 그는 매일 영어를 공부해요. 주어가 한 사람이니까 study가 studies로 바뀌었어요. He doesn't watch TV. 그는 TV를 보지 않아요. 일반동사 부정문은 doesn't 다음에 동사의 원래 모양 watch를 썼어요. He usually plays soccer. 그는 보통 축구를 해요. 이제 질문해 볼게요. Is he busy? 그는 바빠요? be동사 의문문은 is를 주어 앞으로 보냈어요. 대답은 Yes, he is. 또는 No, he isn't.예요. Does he usually play soccer? 그는 보통 축구를 하나요? Does로 시작하는 질문에는 Yes, he does. 또는 No, he doesn't.로 대답해요. 오늘은 이 세 가지를 기억하며 지문을 읽고 문제를 풀어 보세요. 4주차를 멋지게 마쳤어요. 수고했어요.",
+      "visual": {
+        "title": "색깔 문장 블록",
+        "legend": [
+          {
+            "role": "subject",
+            "label": "주어",
+            "hint": "누가"
+          },
+          {
+            "role": "verb",
+            "label": "동사",
+            "hint": "be동사·Do·Does·동사"
+          },
+          {
+            "role": "object",
+            "label": "목적어",
+            "hint": "무엇을"
+          },
+          {
+            "role": "state",
+            "label": "상태 설명",
+            "hint": "어떠하다"
+          }
+        ],
+        "sample": {
+          "sentence": "He studies English every day.",
+          "kr": "그는 매일 영어를 공부해요.",
+          "blocks": [
+            {
+              "text": "He",
+              "role": "subject"
+            },
+            {
+              "text": "studies",
+              "role": "verb"
+            },
+            {
+              "text": "English every day.",
+              "role": "object"
+            }
+          ]
+        },
+        "compare": [
+          {
+            "title": "4주차 핵심 세 가지",
+            "arrow": "→",
+            "pairs": [
+              {
+                "a": "He studies English.",
+                "b": "Does he study English?",
+                "note": "Does 뒤에는 동사의 원래 모양"
+              },
+              {
+                "a": "He is a student.",
+                "b": "He isn't a student.",
+                "note": "be동사 뒤에 not"
+              },
+              {
+                "a": "He doesn't watch TV.",
+                "b": "He isn't late.",
+                "note": "일반동사 doesn't · be동사 isn't"
+              },
+              {
+                "a": "Does he like soccer?",
+                "b": "Yes, he does.",
+                "note": "Do·Does로 물으면 do·does로 대답"
+              }
+            ]
+          }
+        ]
       },
-      quizTag: "there is / are",
-      words: [
-        { en: "there", ipa: "[ðer]", kr: "거기에", img: "assets/img/map.jpg", ex: "There is a park near my house.", exKr: "우리 집 근처에 공원이 있어요." },
-        { en: "table", ipa: "[ˈteɪbl]", kr: "탁자", img: "assets/img/calendar.jpg", ex: "There is a book on the table.", exKr: "탁자 위에 책이 한 권 있어요." },
-        { en: "water", ipa: "[ˈwɔːtər]", kr: "물", img: "assets/img/apple.jpg", ex: "There is water in the bottle.", exKr: "병에 물이 있어요." },
-        { en: "tree", ipa: "[triː]", kr: "나무", img: "assets/img/flower.jpg", ex: "There are many trees in the park.", exKr: "공원에 나무가 많이 있어요." },
-        { en: "picture", ipa: "[ˈpɪktʃər]", kr: "그림", img: "assets/img/camera.jpg", ex: "There is a picture on the wall.", exKr: "벽에 그림이 한 장 있어요." }
-      ],
-      practice: [
-        { tokens: ["There", "is", "a", "book", "on", "the", "table."], kr: "탁자 위에 책이 한 권 있어요." },
-        { tokens: ["There", "are", "many", "trees", "in", "the", "park."], kr: "공원에 나무가 많이 있어요." },
-        { tokens: ["There", "is", "a", "school", "near", "my", "house."], kr: "우리 집 가까이에 학교가 있어요." }
-      ],
-      quiz: [
-        { q: "빈칸에 알맞은 것은?", sentence: "___ a book on the desk.", options: ["There is", "There are", "There am"], answer: 0, explain: "하나이므로 'There is'예요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "___ many trees in the park.", options: ["There are", "There is", "There am"], answer: 0, explain: "복수이므로 'There are'예요." },
-        { q: "다음 중 올바른 문장은?", sentence: "There are two apples. · There is two apples. · There are a apple.", options: ["There are two apples.", "There is two apples.", "There are a apple."], answer: 0, explain: "'two apples'는 복수이므로 'There are'예요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "There ___ water in the bottle.", options: ["is", "are", "am"], answer: 0, explain: "water는 셀 수 없는 명사이므로 'is'를 써요." },
-        { q: "다음 문장의 뜻은?", sentence: "There is a picture on the wall.", options: ["벽에 그림이 한 장 있어요.", "벽에 그림이 여러 장 있어요.", "그림이 벽을 덮고 있어요."], answer: 0, explain: "'There is'는 '~이 있다'는 뜻이에요." }
-      ]
-    },
-    {
-      id: "8-2", no: 37, week: 8, title: "비교 표현", sub: "(-er than · more than)", img: "assets/img/story-hiking.jpg",
-      story: {
-        title: "두 가지를 비교할 때는 -er 또는 more",
-        lines: ["짧은 형용사에는 -er를, 긴 형용사에는 more를 붙여요.", "taller than, more important than처럼 than을 함께 써요.", "가장 좋은 것은 the best! 최상급도 기억해 둬요."],
-        script: "두 가지를 비교할 때는 짧은 형용사에 er를 붙이거나 긴 형용사 앞에 more를 써요. taller than, more important than처럼 than을 함께 써요. 가장 좋은 것은 the best예요.",
-        sec: 51
+      "speaking": {
+        "instruction": "음성을 듣고 두 번 따라 말해요.",
+        "sentences": [
+          "Tom is a student.",
+          "He studies English every day.",
+          "He usually plays soccer."
+        ]
       },
-      quizTag: "비교 표현",
-      words: [
-        { en: "than", ipa: "[ðæn]", kr: "~보다", img: "assets/img/compass.jpg", ex: "She is taller than me.", exKr: "그녀는 나보다 키가 커요." },
-        { en: "more", ipa: "[mɔːr]", kr: "더", img: "assets/img/star.jpg", ex: "I need more time.", exKr: "나는 시간이 더 필요해요." },
-        { en: "better", ipa: "[ˈbetər]", kr: "더 좋은", img: "assets/img/bulb.jpg", ex: "This is better than that.", exKr: "이것이 저것보다 좋아요." },
-        { en: "best", ipa: "[best]", kr: "가장 좋은", img: "assets/img/trophy.jpg", ex: "She is my best friend.", exKr: "그녀는 나의 가장 친한 친구예요." },
-        { en: "high", ipa: "[haɪ]", kr: "높은", img: "assets/img/plane.jpg", ex: "This mountain is very high.", exKr: "이 산은 매우 높아요." }
+      "reviewWords": [
+        {
+          "en": "like",
+          "ipa": "[laɪk]",
+          "kr": "좋아하다",
+          "img": "assets/img/heart.jpg",
+          "ex": "I like apples.",
+          "exKr": "나는 사과를 좋아해요.",
+          "isReview": true,
+          "fromLesson": 1
+        },
+        {
+          "en": "study",
+          "ipa": "[ˈstʌdi]",
+          "kr": "공부하다",
+          "img": "assets/img/clay-study.jpg",
+          "ex": "We study English.",
+          "exKr": "우리는 영어를 공부해요.",
+          "isReview": true,
+          "fromLesson": 4
+        },
+        {
+          "en": "watch",
+          "ipa": "[wɑːtʃ]",
+          "kr": "보다, 시청하다",
+          "img": "assets/img/clay-w3-watch.jpg",
+          "ex": "I watch TV at night.",
+          "exKr": "나는 밤에 TV를 봐요.",
+          "isReview": true,
+          "fromLesson": 14
+        },
+        {
+          "en": "read",
+          "ipa": "[riːd]",
+          "kr": "읽다",
+          "img": "assets/img/clay-read.jpg",
+          "ex": "She reads books.",
+          "exKr": "그녀는 책을 읽어요.",
+          "isReview": true,
+          "fromLesson": 1
+        },
+        {
+          "en": "cook",
+          "ipa": "[kʊk]",
+          "kr": "요리하다",
+          "img": "assets/img/clay-w3-cook.jpg",
+          "ex": "I cook dinner at six.",
+          "exKr": "나는 여섯 시에 저녁을 요리해요.",
+          "isReview": true,
+          "fromLesson": 14
+        }
       ],
-      practice: [
-        { tokens: ["She", "is", "taller", "than", "me."], kr: "그녀는 나보다 키가 커요." },
-        { tokens: ["This", "bag", "is", "better", "than", "that", "one."], kr: "이 가방이 저것보다 좋아요." },
-        { tokens: ["Math", "is", "more", "important", "than", "art."], kr: "수학은 미술보다 더 중요해요." }
-      ],
-      quiz: [
-        { q: "빈칸에 알맞은 것은?", sentence: "She is taller ___ me.", options: ["than", "then", "that"], answer: 0, explain: "비교할 때는 'than'을 써요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "This book is ___ interesting than that one.", options: ["more", "best", "very"], answer: 0, explain: "긴 형용사는 앞에 'more'를 붙여요." },
-        { q: "'good'의 비교급은?", sentence: "good → ___", options: ["better", "gooder", "best"], answer: 0, explain: "'good'의 비교급은 'better'예요." },
-        { q: "빈칸에 알맞은 것은? (키가 큰)", sentence: "He is ___ than his brother.", options: ["taller", "tallest", "tall"], answer: 0, explain: "비교급 'taller'를 써요." },
-        { q: "다음 문장의 뜻은?", sentence: "This is better than that.", options: ["이것이 저것보다 좋아요.", "이것이 저것보다 나빠요.", "이것과 저것은 같아요."], answer: 0, explain: "'better than'은 '~보다 좋은'이에요." }
-      ]
-    },
-    {
-      id: "8-3", no: 38, week: 8, title: "긴 문장 만들기", sub: "(I think that ~ · because ~)", img: "assets/img/story-market.jpg",
-      story: {
-        title: "꾸밈말과 접속사를 붙여 긴 문장을 만들어요",
-        lines: ["I think that ~, because ~를 활용하면 생각을 길게 말할 수 있어요.", "주어 + 동사 뼈대만 지키면 길어져도 무섭지 않아요.", "I think English is fun. I like this book because it is interesting."],
-        script: "꾸밈말과 접속사를 붙여 긴 문장을 만들어 봐요. I think that, because를 활용하면 생각을 길게 말할 수 있어요. 주어와 동사 뼈대만 지키면 길어져도 무섭지 않아요.",
-        sec: 51
+      "passage": {
+        "title": "Tom's Day",
+        "sentences": [
+          "Tom is a student.",
+          "He studies English every day.",
+          "He doesn't watch TV.",
+          "He usually plays soccer."
+        ],
+        "kr": [
+          "톰은 학생이에요.",
+          "그는 매일 영어를 공부해요.",
+          "그는 TV를 보지 않아요.",
+          "그는 보통 축구를 해요."
+        ]
       },
-      quizTag: "긴 문장",
-      words: [
-        { en: "think", ipa: "[θɪŋk]", kr: "생각하다", img: "assets/img/bulb.jpg", ex: "I think English is fun.", exKr: "나는 영어가 재미있다고 생각해요." },
-        { en: "idea", ipa: "[aɪˈdiːə]", kr: "생각 · 아이디어", img: "assets/img/star.jpg", ex: "What a good idea!", exKr: "정말 좋은 생각이야!" },
-        { en: "story", ipa: "[ˈstɔːri]", kr: "이야기", img: "assets/img/books.jpg", ex: "This story is very interesting.", exKr: "이 이야기는 매우 흥미로워요." },
-        { en: "world", ipa: "[wɜːrld]", kr: "세계", img: "assets/img/map.jpg", ex: "I want to travel around the world.", exKr: "나는 세계를 여행하고 싶어요." },
-        { en: "wonderful", ipa: "[ˈwʌndərfl]", kr: "멋진", img: "assets/img/flower.jpg", ex: "What a wonderful day!", exKr: "정말 멋진 날이야!" }
-      ],
-      practice: [
-        { tokens: ["I", "think", "English", "is", "fun."], kr: "나는 영어가 재미있다고 생각해요." },
-        { tokens: ["I", "like", "this", "book", "because", "it", "is", "interesting."], kr: "나는 이 책이 흥미로워서 좋아해요." },
-        { tokens: ["She", "is", "kind", "and", "she", "is", "also", "smart."], kr: "그녀는 친절하고 또 영리해요." }
-      ],
-      quiz: [
-        { q: "빈칸에 알맞은 것은?", sentence: "I think ___ English is fun.", options: ["that", "because", "what"], answer: 0, explain: "'I think that + 문장'으로 생각을 말해요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "I like this book ___ it is interesting.", options: ["because", "but", "when"], answer: 0, explain: "이유를 나타내므로 'because'가 알맞아요." },
-        { q: "다음 중 올바른 문장은?", sentence: "I think he is kind. · I think he kind is. · I think is he kind.", options: ["I think he is kind.", "I think he kind is.", "I think is he kind."], answer: 0, explain: "'I think + 주어 + 동사' 순서예요." },
-        { q: "빈칸에 알맞은 말은?", sentence: "She is kind ___ smart.", options: ["and", "but", "because"], answer: 0, explain: "두 성격을 이어 주므로 'and'예요." },
-        { q: "다음 문장의 뜻은?", sentence: "I want to travel around the world.", options: ["나는 세계를 여행하고 싶어요.", "나는 세계를 여행했어요.", "나는 세계가 넓다고 생각해요."], answer: 0, explain: "'want to + 동사원형'은 '~하고 싶다'예요." }
-      ]
-    },
-    {
-      id: "8-4", no: 39, week: 8, title: "실전 독해 문장", sub: "(주어와 동사 찾기)", img: "assets/img/story-school.jpg",
-      story: {
-        title: "짧은 글을 읽을 때는 주어와 동사를 먼저 찾아요",
-        lines: ["모르는 단어는 앞뒤 문장으로 뜻을 짐작해 봐요.", "오늘 배운 문법으로 실제 문장을 해석해 봐요.", "Our class starts at nine. My hobby is drawing."],
-        script: "짧은 글을 읽을 때는 주어와 동사를 먼저 찾아요. 모르는 단어는 앞뒤 문장으로 뜻을 짐작해 봐요. 오늘 배운 문법으로 실제 문장을 해석해 봐요.",
-        sec: 49
-      },
-      quizTag: "독해",
-      words: [
-        { en: "class", ipa: "[klæs]", kr: "수업 · 반", img: "assets/img/backpack.jpg", ex: "Our class starts at nine.", exKr: "우리 반은 9시에 시작해요." },
-        { en: "weekend", ipa: "[ˈwiːkend]", kr: "주말", img: "assets/img/calendar.jpg", ex: "I play soccer on weekends.", exKr: "나는 주말마다 축구를 해요." },
-        { en: "hobby", ipa: "[ˈhɑːbi]", kr: "취미", img: "assets/img/palette.jpg", ex: "My hobby is drawing.", exKr: "나의 취미는 그림 그리기예요." },
-        { en: "parents", ipa: "[ˈperənts]", kr: "부모님", img: "assets/img/heart.jpg", ex: "My parents are kind.", exKr: "나의 부모님은 친절하세요." },
-        { en: "join", ipa: "[dʒɔɪn]", kr: "가입하다 · 참여하다", img: "assets/img/ticket.jpg", ex: "I want to join the club.", exKr: "나는 동아리에 가입하고 싶어요." }
-      ],
-      practice: [
-        { tokens: ["Our", "class", "starts", "at", "nine."], kr: "우리 반은 9시에 시작해요." },
-        { tokens: ["My", "hobby", "is", "drawing."], kr: "나의 취미는 그림 그리기예요." },
-        { tokens: ["I", "play", "soccer", "on", "weekends."], kr: "나는 주말마다 축구를 해요." }
-      ],
-      quiz: [
-        { q: "다음 글의 뜻으로 알맞은 것은?", sentence: "My hobby is drawing.", options: ["나의 취미는 그림 그리기예요.", "나는 그림을 그릴 수 없어요.", "나의 취미는 축구예요."], answer: 0, explain: "'hobby'는 '취미', 'drawing'은 '그림 그리기'예요." },
-        { q: "빈칸에 알맞은 말은?", sentence: "My parents ___ kind.", options: ["are", "is", "am"], answer: 0, explain: "'parents'는 복수이므로 'are'를 써요." },
-        { q: "다음 문장에서 주어는?", sentence: "<u>Our class</u> starts at nine.", options: ["Our class", "starts", "nine"], answer: 0, explain: "'Our class'가 주어예요." },
-        { q: "빈칸에 알맞은 말은?", sentence: "I want to ___ the club.", options: ["join", "joins", "joining"], answer: 0, explain: "'want to + 동사원형'이에요." },
-        { q: "다음 문장의 뜻은?", sentence: "I play soccer on weekends.", options: ["나는 주말마다 축구를 해요.", "나는 주말에 수영을 해요.", "나는 매일 축구를 해요."], answer: 0, explain: "'on weekends'는 '주말마다'라는 뜻이에요." }
-      ]
-    },
-    {
-      id: "8-5", no: 40, week: 8, title: "최종 총정리", sub: "(8주 여정의 마무리)", img: "assets/img/story-boy.jpg",
-      story: {
-        title: "8주 동안 영어 문장의 뼈대부터 긴 문장까지 달려왔어요",
-        lines: ["주어 + 동사, 시제, 부정문·의문문, 비교 표현까지 모두 내 것이 됐어요.", "이제 중학교 영어가 기다리고 있어요.", "You can do it! 넌 할 수 있어!"],
-        script: "8주 동안 영어 문장의 뼈대부터 긴 문장까지 달려왔어요. 주어와 동사, 시제, 부정문과 의문문, 비교 표현까지 모두 내 것이 됐어요. 이제 중학교 영어가 기다리고 있어요. You can do it!",
-        sec: 54
-      },
-      quizTag: "최종 총정리",
-      words: [
-        { en: "journey", ipa: "[ˈdʒɜːrni]", kr: "여정", img: "assets/img/compass.jpg", ex: "Our English journey starts now.", exKr: "우리의 영어 여정이 지금 시작돼요." },
-        { en: "proud", ipa: "[praʊd]", kr: "자랑스러운", img: "assets/img/star.jpg", ex: "I am proud of you.", exKr: "나는 네가 자랑스러워." },
-        { en: "challenge", ipa: "[ˈtʃælɪndʒ]", kr: "도전", img: "assets/img/trophy.jpg", ex: "Every challenge makes me stronger.", exKr: "모든 도전은 나를 더 강하게 만들어요." },
-        { en: "goal", ipa: "[ɡoʊl]", kr: "목표", img: "assets/img/soccer.jpg", ex: "My goal is to read English books.", exKr: "나의 목표는 영어책을 읽는 거예요." },
-        { en: "confident", ipa: "[ˈkɑːnfɪdənt]", kr: "자신감 있는", img: "assets/img/bulb.jpg", ex: "I am confident and brave.", exKr: "나는 자신감 있고 용감해요." }
-      ],
-      practice: [
-        { tokens: ["I", "am", "confident", "and", "brave."], kr: "나는 자신감 있고 용감해요." },
-        { tokens: ["Every", "challenge", "makes", "me", "stronger."], kr: "모든 도전은 나를 더 강하게 만들어요." },
-        { tokens: ["You", "can", "do", "it!"], kr: "넌 할 수 있어!" }
-      ],
-      quiz: [
-        { q: "빈칸에 알맞은 것은?", sentence: "She ___ English every day.", options: ["studies", "study", "studied"], answer: 0, explain: "'every day'는 현재시제, 3인칭 단수는 'studies'예요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "I ___ to school by bike yesterday.", options: ["went", "go", "will go"], answer: 0, explain: "'yesterday'가 있으므로 과거형 'went'예요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "___ you like music?", options: ["Do", "Does", "Are"], answer: 0, explain: "'you'에는 'Do'를 써요." },
-        { q: "다음 중 올바른 문장은?", sentence: "She is taller than me. · She is taller then me. · She is more tall than me.", options: ["She is taller than me.", "She is taller then me.", "She is more tall than me."], answer: 0, explain: "비교급은 'taller than'이에요." },
-        { q: "빈칸에 알맞은 것은?", sentence: "I am ___ of you.", options: ["proud", "proudly", "pride"], answer: 0, explain: "'be proud of'는 '~을 자랑스러워하다'예요." }
+      "weekMission": [
+        "3인칭 단수 주어를 찾고 동사 모양을 바르게 바꿀 수 있어요.",
+        "be동사 부정문과 의문문을 만들고 대답할 수 있어요.",
+        "일반동사 부정문에 don't와 doesn't를 바르게 쓸 수 있어요.",
+        "Do와 Does로 질문하고 알맞게 대답할 수 있어요.",
+        "배운 문법으로 짧은 지문을 읽고 뜻을 이해할 수 있어요."
       ]
     }
   ]
