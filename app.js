@@ -350,12 +350,13 @@
 
   /* ================= 🤖 영어 전용 AI 튜터 ================= */
   var TUTOR_FN_URL = SYNC_URL + '/functions/v1/english-tutor';
-  var TUTOR_FAMILY_KEY = 'YANGFAM';             // AI 튜터 하루 20회 한도는 기존처럼 가족 단위로 묶는다 (진도 연동과는 별개)
+  // AI 튜터는 가족 연동(syncState.key)이 있는 기기에서만 호출한다. 가족 코드가 없으면 네트워크 요청을 보내지 않는다.
   var TUTOR_USAGE_KEY = P + 'ai_tutor_usage';   // {"d":"2026-12-17","n":3} — eaw_progress 블롭으로 함께 동기화된다
   var TUTOR_LIMIT = 20;
   var TUTOR_TIMEOUT = 18000;
   var TUTOR_MAX_Q = 300;
   var TUTOR_LIMIT_MSG = '오늘은 더 이상 대답할 수 없어! 내일 다시 질문해 줘 😊';
+  var TUTOR_LINK_MSG = 'AI 튜터는 가족 연동 후 사용할 수 있어요! 보호자 화면이나 내 정보에서 가족 코드를 입력해 주세요.';
   var TUTOR_OFFLINE_MSG = 'AI 튜터 연결 준비 중이에요! 웹앱에서 곧 사용할 수 있어요.';
   var TUTOR_ERROR_MSG = '지금 튜터가 잠깐 쉬고 있어요. 조금 뒤에 다시 물어봐 줘!';
   var TUTOR_GREETING = '안녕! 나는 English & Math Adventure World의 영어 튜터야 🤖 영어 단어·문법·발음, 그리고 오늘 배우는 강의 내용이 궁금하면 뭐든 물어봐!';
@@ -843,9 +844,13 @@
       '<div class="tm-b">' + esc(m.text).replace(/\r?\n/g, '<br>') + '</div></div>';
   }
   function tutorSheetHTML() {
+    var linked = !!syncState.key;
     var chips = TUTOR_CHIPS.map(function (q) {
       return '<button class="tchip" data-act="tutor-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>';
     }).join('');
+    var extra = linked
+      ? '<div class="tutor-chips" id="tutorChips">' + chips + '</div>'
+      : '<div class="tutor-link-box"><button class="btn primary tutor-link-btn" data-act="sync-open">' + I.cloud + ' 가족 코드 입력하기</button></div>';
     return '<div class="sheet-grip"></div>' +
       '<div class="tutor-head">' +
       '<span class="th-bot">🤖</span>' +
@@ -855,7 +860,7 @@
       '</div>' +
       '<div class="tutor-quota" id="tutorQuota"></div>' +
       '<div class="tutor-msgs" id="tutorMsgs"></div>' +
-      '<div class="tutor-chips" id="tutorChips">' + chips + '</div>' +
+      extra +
       '<div class="tutor-input">' +
       '<input id="tutorInput" type="text" autocomplete="off" enterkeyhint="send" maxlength="' + TUTOR_MAX_Q + '" placeholder="영어에 대해 궁금한 것을 물어봐!">' +
       '<button class="tutor-send" id="tutorSend" data-act="tutor-send">보내기</button>' +
@@ -864,20 +869,21 @@
   function tutorPaint() {
     var box = document.getElementById('tutorMsgs');
     if (box) box.innerHTML = tutorState.msgs.map(tutorBubbleHTML).join('');
-    var out = tutorLeft() <= 0;
+    var linked = !!syncState.key;
+    var out = linked && tutorLeft() <= 0;
     var q = document.getElementById('tutorQuota');
     if (q) {
-      q.textContent = out ? '오늘 질문을 모두 썼어요 · 내일 다시 만나요 😊' : tutorCountText();
+      q.textContent = !linked ? '가족 연동 후 사용할 수 있어요' : (out ? '오늘 질문을 모두 썼어요 · 내일 다시 만나요 😊' : tutorCountText());
       q.classList.toggle('out', out);
     }
     var inp = document.getElementById('tutorInput');
     if (inp) {
-      inp.disabled = out || tutorState.busy;
-      inp.placeholder = out ? '내일 다시 만나요 😊' : (tutorState.busy ? '튜터가 답을 쓰고 있어요…' : '영어에 대해 궁금한 것을 물어봐!');
+      inp.disabled = !linked || out || tutorState.busy;
+      inp.placeholder = !linked ? '가족 연동 후 물어볼 수 있어요' : (out ? '내일 다시 만나요 😊' : (tutorState.busy ? '튜터가 답을 쓰고 있어요…' : '영어에 대해 궁금한 것을 물어봐!'));
     }
     var send = document.getElementById('tutorSend');
     if (send) {
-      send.disabled = out || tutorState.busy;
+      send.disabled = !linked || out || tutorState.busy;
       send.textContent = tutorState.busy ? '…' : '보내기';
     }
     tutorRefreshEntry();
@@ -891,20 +897,33 @@
   // 시트 뒤의 홈 카드에 남은 횟수를 다시 쓴다 (전체 다시 그리지 않아 스크롤이 튀지 않게)
   function tutorRefreshEntry() {
     var c = document.querySelector('.tutor-card .tc-cnt');
-    if (c) c.textContent = tutorLeft() > 0 ? '오늘 ' + tutorLeft() + '회' : '내일 또';
+    if (c) c.textContent = !syncState.key ? '연동 후' : (tutorLeft() > 0 ? '오늘 ' + tutorLeft() + '회' : '내일 또');
   }
   function openTutorSheet() {
     if (state.role !== 'student') return;
+    var linked = !!syncState.key;
+    // 연동 상태가 바뀌었을 수 있으니 안내 말풍선을 정리하고 지금 상태에 맞게 한 번만 넣는다.
+    tutorState.msgs = tutorState.msgs.filter(function (m) { return m.text !== TUTOR_LINK_MSG; });
     if (!tutorState.msgs.length) tutorState.msgs.push({ who: 'bot', text: TUTOR_GREETING });
+    if (!linked) tutorState.msgs.push({ who: 'bot', text: TUTOR_LINK_MSG });
     var root = document.getElementById('sheet-root');
     if (!root) return;
     root.innerHTML = '<div class="sheet-backdrop"><div class="sheet tutor-sheet" role="dialog" aria-label="영어 튜터">' + tutorSheetHTML() + '</div></div>';
     tutorPaint();
     tutorScrollEnd();
-    if (tutorLeft() > 0) {
+    if (linked && tutorLeft() > 0) {
       var inp = document.getElementById('tutorInput');
       if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
     }
+  }
+  // 가족 연동 전에 질문을 보내려 하면 네트워크 요청 없이 안내만 보여 준다.
+  function tutorNeedLink() {
+    tutorState.busy = false;
+    tutorState.msgs = tutorState.msgs.filter(function (m) { return !m.typing; });
+    var last = tutorState.msgs[tutorState.msgs.length - 1];
+    if (!last || last.text !== TUTOR_LINK_MSG) tutorState.msgs.push({ who: 'bot', text: TUTOR_LINK_MSG });
+    tutorPaint();
+    tutorScrollEnd();
   }
   function closeTutorSheet() {
     closeSheet();
@@ -923,10 +942,11 @@
   }
   function tutorAsk(q) {
     if (typeof window.fetch !== 'function') return Promise.reject(new Error('no-fetch'));
+    if (!syncState.key) return Promise.reject(new Error('family-key-required'));
     var payload = {
       question: q,
       lessonContext: tutorContext(),
-      familyKey: syncState.key || TUTOR_FAMILY_KEY
+      familyKey: syncState.key
     };
     var opts = {
       method: 'POST',
@@ -990,6 +1010,7 @@
     var inp = document.getElementById('tutorInput');
     var q = String(text === undefined || text === null ? (inp ? inp.value : '') : text).replace(/\s+/g, ' ').trim();
     if (!q) return;
+    if (!syncState.key) { tutorNeedLink(); return; }
     if (tutorLeft() <= 0) { tutorLock(); return; }
     if (q.length > TUTOR_MAX_Q) q = q.slice(0, TUTOR_MAX_Q);
     if (inp) inp.value = '';
@@ -1985,8 +2006,8 @@
       h += '<button class="tutor-card" data-act="tutor-open">' +
         '<span class="tc-ic">🤖</span>' +
         '<span class="tc-tx"><span class="tc-t" style="display:block">영어 질문하기</span>' +
-        '<span class="tc-s" style="display:block">단어·문법·발음, 튜터에게 물어봐!</span></span>' +
-        '<span class="tc-cnt">' + (tutorLeft() > 0 ? '오늘 ' + tutorLeft() + '회' : '내일 또') + '</span></button>';
+        '<span class="tc-s" style="display:block">' + (syncState.key ? '단어·문법·발음, 튜터에게 물어봐!' : '가족 연동 후 사용할 수 있어요') + '</span></span>' +
+        '<span class="tc-cnt">' + (!syncState.key ? '연동 후' : (tutorLeft() > 0 ? '오늘 ' + tutorLeft() + '회' : '내일 또')) + '</span></button>';
     }
 
     h += '<div class="quick-grid">' +

@@ -24,7 +24,7 @@ curl -s -X POST 'https://bjmysmhlddbykcxntgfa.supabase.co/functions/v1/english-t
   -H 'apikey: sb_publishable_P6lpue29XGT6hrsu2elDsA_OGwzkMLk' \
   -H 'Authorization: Bearer sb_publishable_P6lpue29XGT6hrsu2elDsA_OGwzkMLk' \
   -H 'Content-Type: application/json' \
-  -d '{"question":"present 라는 단어 뜻이 뭐야?","lessonContext":"1주차 2강 학습 중","familyKey":"YANGFAM"}'
+  -d '{"question":"present 라는 단어 뜻이 뭐야?","lessonContext":"1주차 2강 학습 중","familyKey":"YOUR_FAMILY_CODE"}'
 ```
 
 ## 동작
