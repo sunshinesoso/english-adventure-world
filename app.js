@@ -2208,8 +2208,8 @@
     var w = deck[idx];
     var nNew = (l.words || []).length, nRev = (l.reviewWords || []).length;
     var sub = nRev ? ('새 단어 ' + nNew + '개 + 복습 단어 ' + nRev + '개 = ' + deck.length + '개를 익혀요.') : ('오늘 배울 주요 단어 ' + nNew + '개를 익혀요.');
-    return '<h3 class="h-step">2. 오늘의 단어</h3>' +
-      '<p class="h-sub">' + sub + '</p>' +
+    return '<div class="words-head"><h3 class="h-step">2. 오늘의 단어</h3>' +
+      '<p class="h-sub">' + sub + '</p></div>' +
       '<div class="words-back-row"><button class="btn outline small story-back-btn" data-act="story-back">← 오늘의 이야기로 돌아가기</button></div>' +
       '<div class="flash-wrap">' +
       '<button class="flash-nav prev" data-act="word-prev" aria-label="이전 단어"' + (idx === 0 ? ' disabled' : '') + '>' + I.chevL + '</button>' +
@@ -2597,10 +2597,15 @@
 
     return '<div class="screen lecture-screen anim-in">' +
       '<div class="lec-header">' +
+      '<div class="lec-head-left">' +
       '<button class="icon-btn" data-act="lecture-close" aria-label="닫기">' + I.x + '</button>' +
+      (lec.step === 1 ? '<button class="btn outline small story-back-btn header-story-back" data-act="story-back" aria-label="오늘의 이야기로 돌아가기"><span class="hsb-full">← 오늘의 이야기로 돌아가기</span><span class="hsb-short">← 이야기로</span></button>' : '') +
+      '</div>' +
       '<div class="lec-title"><div class="w">' + l.weekId + '주차 ' + l.no + '강</div><div class="t">' + l.title + '</div></div>' +
+      '<div class="lec-head-right">' +
       '<button class="icon-btn tutor-btn" data-act="tutor-open" aria-label="영어 질문">🤖</button>' +
       '<button class="icon-btn" data-act="lecture-menu" aria-label="메뉴">' + I.menu + '</button>' +
+      '</div>' +
       '</div>' +
       stepsBarHTML(lec.step, practiceCount(l)) +
       '<div class="lec-body">' + body + '</div>' +
