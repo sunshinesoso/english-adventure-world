@@ -330,6 +330,7 @@
     weekId: null,
     lectureSeg: 'all',
     lectureWeek: 1,
+    lectureSubject: 'eng',   // 강의 탭 안 [ 영어 | 수학 ] 전환 (영어 'eng' · 수학 'math')
     lec: null,
     doneInfo: null,
     review: {},
@@ -1025,7 +1026,19 @@
   }
 
   /* ---------------- routing ---------------- */
+  // 강의 탭 안 [ 영어 | 수학 ] 세그먼트. 수학 학습 목록은 '강의' 탭의 수학 세그먼트가 맡는다.
+  function setLectureSubject(sub) {
+    state.lectureSubject = sub === 'math' ? 'math' : 'eng';
+    try { sessionStorage.setItem('eaw_lecture_subject', state.lectureSubject); } catch (e) {}
+  }
   function setRoute(route, params) {
+    // 옛 '수학' 라우트(옛 북마크·링크·알림)는 강의 탭의 수학 세그먼트로 자동 매핑한다.
+    if (route === 'math') {
+      state.tab = 'lectures';
+      setLectureSubject('math');
+      try { sessionStorage.setItem('eaw_tab', 'lectures'); } catch (e) {}
+      route = 'lectures';
+    }
     state.route = route;
     if (params) for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) state[k] = params[k];
   }
@@ -1041,11 +1054,11 @@
   }
   function switchTab(tab) {
     navStack = [];
+    if (tab === 'math') { setLectureSubject('math'); tab = 'lectures'; }   // 옛 '수학' 탭 → 강의 탭의 수학 세그먼트
     state.tab = tab;
     try { sessionStorage.setItem('eaw_tab', tab); } catch (e) {}
     if (tab === 'home') setRoute('home');
     else if (tab === 'lectures') setRoute('lectures');
-    else if (tab === 'math') setRoute('math');
     else if (tab === 'record') setRoute('report');
     else if (tab === 'profile') setRoute('profile');
     render();
@@ -1401,7 +1414,7 @@
     navStack = [];
     stopAudio();
     if (role === 'guardian') { setRoute('report'); }
-    else { state.tab = 'home'; setRoute('home'); }
+    else { state.tab = 'home'; setLectureSubject('eng'); setRoute('home'); }
     render();
     syncKick();
   }
@@ -1919,7 +1932,7 @@
 
   function tabbarHTML() {
     if (!state.role || state.role === 'guardian') return '';
-    if (['home', 'lectures', 'math', 'report', 'profile'].indexOf(state.route) === -1) return '';
+    if (['home', 'lectures', 'report', 'profile'].indexOf(state.route) === -1) return '';
     var t = state.tab;
     function item(id, label, icon, fill) {
       var on = t === id;
@@ -1927,7 +1940,6 @@
     }
     return item('home', '홈', I.home, I.homeFill) +
       item('lectures', '강의', I.book, I.bookFill) +
-      item('math', '수학', I.calc, I.calcFill) +
       item('record', '학습기록', I.noteFill, I.noteFill) +
       item('profile', '내 정보', I.user, I.userFill);
   }
@@ -1965,7 +1977,7 @@
       '<div class="bar"><i style="width:' + li.pct + '%"></i></div>' +
       '</div></div>';
 
-    h += '<div class="today-card"><h3>오늘의 영어 학습</h3>';
+    h += '<div class="today-card today-eng"><h3>오늘의 영어 학습</h3>';
     if (next) {
       h += '<button class="today-inner" data-act="open-lesson" data-id="' + next.id + '">' +
         '<span class="today-icon">' + I.bookOpen + '</span>' +
@@ -1987,33 +1999,34 @@
     }
     h += '</div>';
 
-    // 🧮 수학 챌린지 — 영어 40강 진도·XP와 분리된 별도 카드(오렌지 톤)
-    // 1번부터 차례대로! 지금 차례인 유형 1개만 강조하고, 누르면 바로 한 입 개념 또는 문제 풀이로 들어간다.
+    // 🧮 오늘의 수학 학습 — 바로 위 '오늘의 영어 학습'과 1:1 같은 구조(.today-card > h3 + .today-inner)
+    // 아이콘·재생 버튼·패널 톤만 오렌지 포인트(#EA580C 계열). 지금 차례 유형 1개만 보여 주고 누르면 개념/문제로 바로.
     var msAll = mathAllStats();
     var mCurIdx = mathCurrentIdx();
     var mCur = mCurIdx >= 0 ? mathUnits()[mCurIdx] : null;
     var mCurStats = mCur ? mathStats(mCur) : null;
     var mCurSaved = mCur ? mathSavedRound(mCur.id) : null;
-    var mNowHTML;
+    var mWeekLabel, mTitle, mSub, mMeta;
     if (mCur) {
-      mNowHTML = '<span class="mh-now"><b>지금 차례 · ' + mCur.no + '번 ' + esc(mCur.title) + '</b><em>' +
-        (mCurSaved ? '이어서 풀기 ' + mCurSaved.pos + '/' + mCurSaved.ids.length + ' · ' : '') +
-        (mCurStats.seen ? '개념 봄' : '개념 전') + ' · ' + mCurStats.ok + '/' + mCurStats.total + ' 마스터</em></span>';
+      mWeekLabel = mCur.no + '번 유형' + (mCurSaved ? ' · 이어서 풀기 ' + mCurSaved.pos + '/' + mCurSaved.ids.length : (mCurStats.seen ? ' · 개념 봄' : ''));
+      mTitle = mCur.title;
+      mSub = '(' + mCur.sub + ')';
+      mMeta = mCurStats.ok + ' / ' + mCurStats.total + ' 마스터';
     } else {
-      mNowHTML = '<span class="mh-now"><b>5개 유형을 모두 마스터했어요!</b><em>원하는 유형을 골라 복습해요</em></span>';
+      mWeekLabel = '완료 · 복습하기';
+      mTitle = '5개 유형을 모두 마스터했어요!';
+      mSub = '(원하는 유형을 골라 복습해요)';
+      mMeta = msAll.ok + ' / ' + msAll.total + ' 마스터';
     }
-    h += '<button class="math-home-card' + (mCur ? '' : ' is-all-done') + '" data-act="math-home-go">' +
-      '<span class="mh-tag-row"><span class="mh-tag">별도 진도 · 수학 ' + mathTotalQ() + '문항</span><span class="mh-pct">' + msAll.ok + ' / ' + msAll.total + ' 마스터</span></span>' +
-      '<span class="mh-title">🧮 지훈이 수학 챌린지</span>' +
-      '<span class="mh-sub">1번부터 차례대로! 앞 유형을 마스터하면 다음 유형이 열려요</span>' +
-      '<span class="mh-steps">' + mathUnits().map(function (u) {
-        var mst = mathUnitState(u.id);
-        var dot = mst === 'done' ? '✓' : (mst === 'locked' ? '🔒' : String(u.no));
-        return '<span class="mh-step ' + mst + '"><span class="mh-dot">' + dot + '</span><span class="mh-sl">' + esc(u.title) + '</span></span>';
-      }).join('') + '</span>' +
-      mNowHTML +
-      '<span class="mh-cta">' + (mCur ? esc(mathPrimaryAction(mCur).label) : '수학 복습하러 가기') + ' <span class="arrow">→</span></span>' +
-      '</button>';
+    h += '<div class="today-card today-card-math"><h3>오늘의 수학 학습</h3>' +
+      '<button class="today-inner today-inner-math' + (mCur ? '' : ' is-all-done') + '" data-act="math-home-go">' +
+      '<span class="today-icon">' + I.calc + '</span>' +
+      '<span class="today-text"><span class="week" style="display:block">' + mWeekLabel + '</span>' +
+      '<span class="ttl" style="display:block">' + esc(mTitle) + '</span>' +
+      '<span class="sub" style="display:block">' + esc(mSub) + '</span></span>' +
+      '<span class="play-dot">' + I.play + '</span>' +
+      '<span class="today-time">' + I.clock + ' ' + mMeta + '</span>' +
+      '</button></div>';
 
     if (state.role !== 'guardian') {
       h += '<button class="tutor-card" data-act="tutor-open">' +
@@ -2036,10 +2049,18 @@
   function weekDoneCount(w) { return w.lessons.filter(function (l) { return isDone(l.id); }).length; }
 
   function viewLectures() {
+    var subj = state.lectureSubject === 'math' ? 'math' : 'eng';
     var seg = state.lectureSeg;
-    var h = '<div class="screen list-screen anim-in">' +
+    var h = '<div class="screen list-screen' + (subj === 'math' ? ' list-math' : '') + ' anim-in">' +
       '<div class="top-bar"><button class="icon-btn" data-act="tab" data-tab="home" aria-label="뒤로">' + I.chevL + '</button><h2>강의 목록</h2></div>' +
-      '<div class="segment">' +
+      '<div class="segment subject-seg" role="tablist" aria-label="과목 선택">' +
+      '<button role="tab" aria-selected="' + (subj === 'eng') + '" class="seg-eng' + (subj === 'eng' ? ' on' : '') + '" data-act="subject" data-subject="eng">영어</button>' +
+      '<button role="tab" aria-selected="' + (subj === 'math') + '" class="seg-math' + (subj === 'math' ? ' on' : '') + '" data-act="subject" data-subject="math">수학</button>' +
+      '</div>';
+
+    if (subj === 'math') return h + mathListHTML() + '</div>';
+
+    h += '<div class="segment">' +
       '<button class="' + (seg === 'all' ? 'on' : '') + '" data-act="seg" data-seg="all">전체 (40강)</button>' +
       '<button class="' + (seg === 'week' ? 'on' : '') + '" data-act="seg" data-seg="week">주차별</button>' +
       '</div>';
@@ -2074,6 +2095,58 @@
     }
     h += '</div>';
     return h;
+  }
+
+  // 강의 탭 > [수학] 세그먼트 — 영어 강의 목록과 같은 여백·흰 카드 톤으로 1→2→3→4→5 순서형 잠금 목록
+  function mathListHTML() {
+    var all = mathAllStats();
+    var curIdx = mathCurrentIdx();
+    var curU = curIdx >= 0 ? mathUnits()[curIdx] : null;
+    var h = '<div class="math-list">' +
+      '<div class="math-summary">' +
+      '<div class="ms-r1"><span class="ms-title">수학 5유형</span><span class="ms-cnt">' + all.ok + ' / ' + all.total + ' 문제 마스터</span></div>' +
+      '<div class="bar"><i style="width:' + all.pct + '%"></i></div>' +
+      '<div class="ms-meta">' + (curU ? '지금 차례 · ' + curU.no + '번 ' + esc(curU.title) : '5개 유형 모두 마스터! 원하는 유형을 골라 복습해요') +
+      ' · 오답 ' + all.wrong + '개 · 개념 본 유형 ' + all.seen + '/' + all.units + '</div>' +
+      '</div>';
+    mathUnits().forEach(function (u) {
+      var s = mathStats(u);
+      var st = mathUnitState(u.id);
+      if (st === 'locked') {
+        h += '<div class="math-unit-card is-locked" data-unit="' + u.id + '" data-state="locked">' +
+          '<button class="mu-main" data-act="math-unit" data-unit="' + u.id + '" disabled aria-disabled="true">' +
+          '<span class="mu-no">' + u.no + '</span>' +
+          '<span class="mu-meta">' +
+          '<span class="mu-r1"><span class="mu-t">' + esc(u.title) + '</span><span class="mu-badge lock">🔒 잠김</span></span>' +
+          '<span class="mu-s">(' + esc(u.sub) + ') · ' + s.total + '문항</span>' +
+          '<span class="mu-stat mu-lock-note">🔒 이전 유형을 완료하면 열려요</span>' +
+          '</span>' +
+          '<span class="mu-chev mu-lock-ic">' + I.lock + '</span>' +
+          '</button>' +
+          '</div>';
+        return;
+      }
+      var primary = mathPrimaryAction(u);
+      h += '<div class="math-unit-card is-' + st + '" data-unit="' + u.id + '" data-state="' + st + '">' +
+        '<button class="mu-main" data-act="math-unit" data-unit="' + u.id + '">' +
+        '<span class="mu-no">' + (st === 'done' ? I.check : u.no) + '</span>' +
+        '<span class="mu-meta">' +
+        '<span class="mu-r1"><span class="mu-t">' + esc(u.title) + '</span><span class="mu-badge ' + (st === 'done' ? 'done' : 'cur') + '">' + (st === 'done' ? '완료' : '지금 차례') + '</span></span>' +
+        '<span class="mu-s">(' + esc(u.sub) + ') · ' + s.total + '문항</span>' +
+        '<span class="mu-stat">' + (s.seen ? '개념 봄' : '개념 전') + ' · <b>' + s.ok + '/' + s.total + '</b> 마스터' + (s.wrong ? ' · <em>오답 ' + s.wrong + '</em>' : '') + '</span>' +
+        '<span class="mu-bar"><i style="width:' + s.pct + '%"></i></span>' +
+        '</span>' +
+        '<span class="mu-chev">' + I.chevR + '</span>' +
+        '</button>' +
+        '<div class="mu-btns">' +
+        '<button class="btn small math-primary mu-p" data-act="' + primary.act + '" data-unit="' + u.id + '">' + esc(primary.label) + '</button>' +
+        (s.seen ? '<button class="btn small outline mu-s2" data-act="math-unit" data-unit="' + u.id + '">개념 다시 보기</button>' : '') +
+        (s.wrong ? '<button class="btn small mu-wrong" data-act="math-wrong-start" data-unit="' + u.id + '">오답 재도전 ' + s.wrong + '</button>' : '') +
+        '</div>' +
+        '</div>';
+    });
+    h += '<p class="math-foot">수학 문제는 영어 진도(eaw_done_)·XP(eaw_xp)·4주차 잠금과 섞이지 않게 <b>eaw_math_*</b>에 따로 저장돼요. 한 라운드는 ' + MATH_ROUND_SIZE + '문제씩이고, 맞힌 문제는 유형별 마스터로 쌓여요. 1번부터 차례대로, 앞 유형을 모두 마스터하면 다음 유형이 열려요.</p>';
+    return h + '</div>';
   }
 
   function lessonRowsHTML(w) {
@@ -3205,66 +3278,10 @@
     return h;
   }
 
-  function viewMath() {
-    var all = mathAllStats();
-    var curIdx = mathCurrentIdx();
-    var curU = curIdx >= 0 ? mathUnits()[curIdx] : null;
-    var h = '<div class="screen math-screen anim-in">' +
-      '<div class="home-header math-head"><div class="brand">🧮 수학</div><div class="hh-actions">' + syncChipHTML() + '</div></div>' +
-      '<div class="page-pad">' +
-      '<div class="math-hero">' +
-      '<div class="mh-tag">별도 진도 · 영어 40강·XP와 분리</div>' +
-      '<div class="mh-t">지훈이 수학 챌린지</div>' +
-      '<div class="mh-d">1번 유형부터 차례대로! 한 입 개념을 먼저 읽고 → 문제 풀기 → 오답 해설 순서로 5개 유형 ' + all.total + '문항을 풀어요. 앞 유형을 모두 마스터하면 다음 유형이 열려요.</div>' +
-      '<div class="mh-line"><b>' + all.ok + '</b> / ' + all.total + ' 문제 마스터 <span>· 오답 ' + all.wrong + '개 · 개념 본 유형 ' + all.seen + '/' + all.units + '</span></div>' +
-      '<div class="math-bar"><i style="width:' + all.pct + '%"></i></div>' +
-      '</div>' +
-      '<div class="section-title"><span>5개 유형</span><span class="more">' + (curU ? '지금 차례 · ' + curU.no + '번 ' + esc(curU.title) : '5개 유형 모두 마스터!') + '</span></div>';
-    mathUnits().forEach(function (u) {
-      var s = mathStats(u);
-      var saved = mathSavedRound(u.id);
-      var st = mathUnitState(u.id);
-      if (st === 'locked') {
-        h += '<div class="math-unit-card is-locked" data-unit="' + u.id + '" data-state="locked">' +
-          '<button class="mu-main" data-act="math-unit" data-unit="' + u.id + '" disabled aria-disabled="true">' +
-          '<span class="mu-no">' + u.no + '</span>' +
-          '<span class="mu-meta">' +
-          '<span class="mu-t">' + esc(u.title) + '<span class="mu-badge lock">🔒 잠김</span></span>' +
-          '<span class="mu-s">' + esc(u.sub) + ' · ' + s.total + '문항</span>' +
-          '<span class="mu-stat mu-lock-note">🔒 이전 유형을 완료하면 열려요</span>' +
-          '</span>' +
-          '</button>' +
-          '</div>';
-        return;
-      }
-      var primary = mathPrimaryAction(u);
-      h += '<div class="math-unit-card is-' + st + '" data-unit="' + u.id + '" data-state="' + st + '">' +
-        '<button class="mu-main" data-act="math-unit" data-unit="' + u.id + '">' +
-        '<span class="mu-no">' + (st === 'done' ? '✓' : u.no) + '</span>' +
-        '<span class="mu-meta">' +
-        '<span class="mu-t">' + esc(u.title) + '<span class="mu-badge ' + (st === 'done' ? 'done' : 'cur') + '">' + (st === 'done' ? '완료' : '지금 차례') + '</span></span>' +
-        '<span class="mu-s">' + esc(u.sub) + ' · ' + s.total + '문항</span>' +
-        '<span class="mu-bar"><i style="width:' + s.pct + '%"></i></span>' +
-        '<span class="mu-stat">' + (s.seen ? '개념 봄' : '개념 전') + ' · <b>' + s.ok + '/' + s.total + '</b> 마스터' + (s.wrong ? ' · <em>오답 ' + s.wrong + '</em>' : '') + '</span>' +
-        '</span>' +
-        '<span class="mu-chev">' + I.chevR + '</span>' +
-        '</button>' +
-        '<div class="mu-btns">' +
-        '<button class="btn small math-primary mu-p" data-act="' + primary.act + '" data-unit="' + u.id + '">' + esc(primary.label) + '</button>' +
-        (s.seen ? '<button class="btn small outline mu-s2" data-act="math-unit" data-unit="' + u.id + '">개념 다시 보기</button>' : '') +
-        (s.wrong ? '<button class="btn small mu-wrong" data-act="math-wrong-start" data-unit="' + u.id + '">오답 재도전 ' + s.wrong + '</button>' : '') +
-        '</div>' +
-        '</div>';
-    });
-    h += '<p class="math-foot">수학 문제는 영어 진도(eaw_done_)·XP(eaw_xp)·4주차 잠금과 섞이지 않게 <b>eaw_math_*</b>에 따로 저장돼요. 한 라운드는 ' + MATH_ROUND_SIZE + '문제씩이고, 맞힌 문제는 단원별 마스터로 쌓여요. 1번부터 차례대로, 앞 유형을 모두 마스터하면 다음 유형이 열려요.</p>' +
-      '</div></div>';
-    return h;
-  }
-
   function viewMathConcept() {
     var u = mathUnit(state.mathUnitId);
-    if (!u) { setRoute('math'); return viewMath(); }
-    if (mathIsLocked(u.id)) { setRoute('math'); return viewMath(); }
+    if (!u) { setRoute('math'); return viewLectures(); }
+    if (mathIsLocked(u.id)) { setRoute('math'); return viewLectures(); }
     var s = mathStats(u);
     var saved = mathSavedRound(u.id);
     var cta = saved ? '이해했어요! 이어서 문제 풀기' : (s.ok >= s.total ? '이해했어요! 복습 문제 풀기' : '이해했어요! 문제 풀기');
@@ -3288,12 +3305,12 @@
 
   function viewMathQuiz() {
     var r = state.mathRound;
-    if (!r) { setRoute('math'); return viewMath(); }
+    if (!r) { setRoute('math'); return viewLectures(); }
     var u = mathUnit(r.unitId);
-    if (!u) { setRoute('math'); return viewMath(); }
-    if (mathIsLocked(u.id)) { state.mathRound = null; setRoute('math'); return viewMath(); }
+    if (!u) { setRoute('math'); return viewLectures(); }
+    if (mathIsLocked(u.id)) { state.mathRound = null; setRoute('math'); return viewLectures(); }
     var q = mathQById(u, r.ids[r.pos]);
-    if (!q) { setRoute('math'); return viewMath(); }
+    if (!q) { setRoute('math'); return viewLectures(); }
     var letters = optLetters();
     var total = r.ids.length, idx = r.pos;
     var modeLabel = r.mode === 'wrong' ? '오답 재도전' : (r.mode === 'review' ? '전체 복습' : '새 문제');
@@ -3341,10 +3358,10 @@
 
   function viewMathResult() {
     var info = state.mathResult;
-    if (!info) { setRoute('math'); return viewMath(); }
+    if (!info) { setRoute('math'); return viewLectures(); }
     var u = mathUnit(info.unitId);
-    if (!u) { setRoute('math'); return viewMath(); }
-    if (mathIsLocked(u.id)) { state.mathResult = null; setRoute('math'); return viewMath(); }
+    if (!u) { setRoute('math'); return viewLectures(); }
+    if (mathIsLocked(u.id)) { state.mathResult = null; setRoute('math'); return viewLectures(); }
     var total = info.results.length, score = 0;
     info.results.forEach(function (x) { if (x.ok) score++; });
     var pct = total ? Math.round(score / total * 100) : 0;
@@ -3402,7 +3419,7 @@
       case 'report': html = viewReport(); break;
       case 'badges': html = viewBadges(); break;
       case 'profile': html = viewProfile(); break;
-      case 'math': html = viewMath(); break;
+      case 'math': setRoute('math'); html = viewLectures(); break;
       case 'math-concept': html = viewMathConcept(); break;
       case 'math-quiz': html = viewMathQuiz(); break;
       case 'math-result': html = viewMathResult(); break;
@@ -3534,7 +3551,7 @@
       case 'quick': {
         closeSheet();
         var q = el.getAttribute('data-q');
-        if (q === 'lectures') switchTab('lectures');
+        if (q === 'lectures') { setLectureSubject('eng'); switchTab('lectures'); }
         else if (q === 'report') switchTab('record');
         else if (q === 'wrong') pushAndRoute('wrong');
         else if (q === 'badges') pushAndRoute('badges');
@@ -3543,6 +3560,9 @@
       case 'open-week': pushAndRoute('week', { weekId: parseInt(el.getAttribute('data-week'), 10) }); break;
       case 'back': closeSheet(); back(); break;
       case 'seg': state.lectureSeg = el.getAttribute('data-seg'); render(); break;
+      case 'subject': setLectureSubject(el.getAttribute('data-subject')); render();
+        { var scSub = document.getElementById('screen'); if (scSub) scSub.scrollTop = 0; }
+        break;
       case 'chip-week': state.lectureWeek = parseInt(el.getAttribute('data-week'), 10); render(); break;
       case 'open-lesson': startLecture(el.getAttribute('data-id')); break;
       case 'lecture-close': openLeaveSheet(); break;
@@ -3563,7 +3583,7 @@
         render();
         break;
       }
-      case 'toc-to-list': closeSheet(); stopAudio(); switchTab('lectures'); break;
+      case 'toc-to-list': closeSheet(); stopAudio(); setLectureSubject('eng'); switchTab('lectures'); break;
       case 'lecture-next': lectureNext(); break;
       case 'story-back':
         if (lec && lec.step === 1) {
@@ -3653,7 +3673,7 @@
       case 'q-token': placeQuizToken(parseInt(el.getAttribute('data-i'), 10)); break;
       case 'q-placed': removeQuizPlaced(parseInt(el.getAttribute('data-pos'), 10)); break;
       case 'q-next': quizNext(); break;
-      case 'result-close': switchTab('lectures'); break;
+      case 'result-close': setLectureSubject('eng'); switchTab('lectures'); break;
       case 'retry-wrong': {
         if (!lec || !state.quizInfo) break;
         var wrongIdx = state.quizInfo.wrong.slice();
@@ -3693,7 +3713,7 @@
         startLecture(el.getAttribute('data-id'), true);
         break;
       case 'go-home': switchTab('home'); break;
-      case 'to-lectures': switchTab('lectures'); break;
+      case 'to-lectures': setLectureSubject('eng'); switchTab('lectures'); break;
       case 'wrong-review': {
         var key = el.getAttribute('data-key');
         state.wrongOpen[key] = !state.wrongOpen[key];
@@ -3991,10 +4011,14 @@
       state.role = role;
       if (role === 'guardian') setRoute('report');
       else {
-        var t = 'home';
+        var t = 'home', lsSub = 'eng';
         try { t = sessionStorage.getItem('eaw_tab') || 'home'; } catch (e) {}
-        state.tab = ['home', 'lectures', 'math', 'record', 'profile'].indexOf(t) !== -1 ? t : 'home';
-        setRoute(state.tab === 'home' ? 'home' : state.tab === 'lectures' ? 'lectures' : state.tab === 'math' ? 'math' : state.tab === 'record' ? 'report' : 'profile');
+        try { lsSub = sessionStorage.getItem('eaw_lecture_subject') === 'math' ? 'math' : 'eng'; } catch (e) {}
+        // 옛 세션 탭 'math'(5탭 시절) → 강의 탭의 수학 세그먼트로 자동 매핑
+        if (t === 'math') { t = 'lectures'; lsSub = 'math'; }
+        state.lectureSubject = lsSub;
+        state.tab = ['home', 'lectures', 'record', 'profile'].indexOf(t) !== -1 ? t : 'home';
+        setRoute(state.tab === 'home' ? 'home' : state.tab === 'lectures' ? 'lectures' : state.tab === 'record' ? 'report' : 'profile');
       }
     } else {
       setRoute('login');
