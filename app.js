@@ -1935,7 +1935,7 @@
       '<div class="home-header"><div class="brand brand-lm">English &amp; Math<br>Adventure World</div>' +
       '<div class="hh-actions">' + syncChipHTML() +
       '<button class="icon-btn" data-act="open-notices" aria-label="알림">' + I.bell + '</button></div></div>' +
-      '<div class="home-greeting"><h1>오늘도<br>영어·수학 탐험을 시작해요! <span class="wave">👋</span></h1></div>' +
+      '<div class="home-greeting"><h1>영어·수학,<br>오늘도 레벨업! <span class="wave">👋</span></h1></div>' +
       '<div class="level-card">' +
       '<div class="hex-thumb"><img src="assets/img/login-hero.jpg" alt=""></div>' +
       '<div class="level-info">' +
