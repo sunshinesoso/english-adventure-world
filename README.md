@@ -1,6 +1,6 @@
 # English & Math Adventure World
 
-예비중1(초6)을 위한 영어·중1 수학 학습 웹앱입니다.
+초등학교 6학년을 위한 영어·수학 학습 웹앱입니다.
 
 - 하루 약 25분, 8주 40강 구성 (현재 1~2주차 10강 완성)
 - 강의는 `오늘의 학습 → 그림으로 이해하기 → 단어 익히기 → 직접 연습하기 → 오늘의 퀴즈` 순서로 진행
@@ -21,7 +21,7 @@ GitHub Pages: <https://sunshinesoso.github.io/english-adventure-world/>
 | `styles.css` | 스타일 |
 | `app.js` | 화면 전환·학습 진행 로직 |
 | `data1.js` ~ `data4.js` | 강의 데이터(주차별) |
-| `math-data.js` | 중1 수학 5유형 131문항 + 한 입 개념(인라인 SVG) 데이터 |
+| `math-data.js` | 수학 5유형 131문항 + 한 입 개념(인라인 SVG) 데이터 |
 | `en-audio.js` | 1주차 단어·예문 음성 데이터 |
 | `audio/` | 1주차 강의 음성(mp3) |
 | `assets/` | 이야기 삽화·단어 그림 |

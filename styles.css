@@ -1724,7 +1724,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .lec-body:has(.story-img) > .passage-box { grid-column: 2; margin-top: 0; }
 }
 
-/* ================= 🧮 중1 수학 챌린지 (오렌지 톤 · 영어 40강 진도와 분리) ================= */
+/* ================= 🧮 수학 챌린지 (오렌지 톤 · 영어 40강 진도와 분리) ================= */
 :root {
   --m-orange: #EA580C;
   --m-orange-d: #C2410C;
@@ -1736,7 +1736,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 #tabbar [data-tab="math"].active { color: var(--m-orange-d); }
 .brand.brand-lm { font-size: 15.5px; line-height: 1.16; letter-spacing: -.02em; }
 
-/* 홈 — 중1 수학 챌린지 카드 */
+/* 홈 — 수학 챌린지 카드 */
 .math-home-card {
   display: block; width: calc(100% - 36px); margin: 14px 18px 0; text-align: left;
   background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
@@ -1768,7 +1768,53 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: var(--m-orange); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.01em;
 }
 
-/* 중1 수학 목록 */
+/* 수학 순서형 진행 — 홈 카드: 5단계 진행 표시(완료·지금 차례·잠김) + 지금 차례 1개 강조 */
+.mh-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+.mh-step {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0;
+  padding: 6px 3px 5px; border-radius: 10px; background: rgba(255, 255, 255, .88); border: 1px solid #FED7AA;
+}
+.mh-dot {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; background: var(--m-orange-soft); color: var(--m-orange-d); border: 1.5px solid #FDBA74;
+}
+.mh-sl {
+  display: block; width: 100%; font-size: 9.5px; font-weight: 700; color: #7C2D12; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em;
+}
+.mh-step.done .mh-dot { background: #16A34A; border-color: #16A34A; color: #fff; }
+.mh-step.done .mh-sl { color: #166534; }
+.mh-step.current { border-color: var(--m-orange); background: #fff; box-shadow: 0 2px 8px rgba(234, 88, 12, .16); }
+.mh-step.current .mh-dot { background: var(--m-orange); border-color: var(--m-orange-d); color: #fff; }
+.mh-step.current .mh-sl { color: var(--m-orange-deep); font-weight: 800; }
+.mh-step.locked { background: rgba(255, 255, 255, .55); border-color: #F1E4D6; }
+.mh-step.locked .mh-dot { background: #F3EFEA; border-color: #E7DED4; color: #A8A29E; font-size: 10px; }
+.mh-step.locked .mh-sl { color: #A8A29E; }
+.mh-now { display: block; margin-top: 10px; padding: 9px 11px 9px; border-radius: 12px; background: #fff; border: 1.5px solid #FED7AA; }
+.mh-now b { display: block; font-size: 13px; font-weight: 800; color: var(--m-orange-deep); letter-spacing: -.02em; }
+.mh-now em { display: block; font-style: normal; font-size: 11.5px; font-weight: 700; color: #9A3412; margin-top: 2px; }
+.math-home-card.is-all-done .mh-now { border-color: #86EFAC; background: #F0FDF4; }
+.math-home-card.is-all-done .mh-now b { color: #166534; }
+.math-home-card.is-all-done .mh-now em { color: #15803D; }
+
+/* 수학 순서형 진행 — 유형 카드 상태(완료·지금 차례·잠김) */
+.math-unit-card.is-current { border-color: var(--m-orange); box-shadow: 0 8px 20px rgba(234, 88, 12, .14); }
+.math-unit-card.is-done { border-color: #FCD9AE; }
+.math-unit-card.is-locked { background: #F6F3EF; border-color: #ECE5DC; box-shadow: none; }
+.math-unit-card.is-locked .mu-main { cursor: default; }
+.math-unit-card.is-locked .mu-no { background: #EFEAE3; color: #A8A29E; border-color: #E7DED4; }
+.math-unit-card.is-locked .mu-t { color: #78716C; }
+.math-unit-card.is-locked .mu-s { color: #A8A29E; }
+.mu-lock-note { color: #8A7A6A; font-weight: 700; }
+.mu-badge {
+  display: inline-flex; align-items: center; height: 19px; padding: 0 7px; margin-left: 6px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; vertical-align: 1px; white-space: nowrap;
+}
+.mu-badge.cur { background: var(--m-orange); color: #fff; }
+.mu-badge.done { background: #DCFCE7; color: #166534; }
+.mu-badge.lock { background: #E7E5E4; color: #57534E; }
+
+/* 수학 목록 */
 .math-screen { background: linear-gradient(180deg, #FFF3E4 0%, var(--bg) 22%); padding-bottom: 18px; }
 .math-head .brand { color: var(--m-orange-deep); }
 .math-hero {
