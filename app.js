@@ -349,20 +349,27 @@
   var SYNC_PUSH_DELAY = 1300;
   var SYNC_TIMEOUT = 9000;
 
-  /* ================= 🤖 영어 전용 AI 튜터 ================= */
+  /* ================= 🤖 영어·수학 AI 튜터 ================= */
   var TUTOR_FN_URL = SYNC_URL + '/functions/v1/english-tutor';
   // AI 튜터는 가족 연동(syncState.key)이 있는 기기에서만 호출한다. 가족 코드가 없으면 네트워크 요청을 보내지 않는다.
   var TUTOR_USAGE_KEY = P + 'ai_tutor_usage';   // {"d":"2026-12-17","n":3} — eaw_progress 블롭으로 함께 동기화된다
-  var TUTOR_LIMIT = 20;
+  var TUTOR_LIMIT = 30;
   var TUTOR_TIMEOUT = 18000;
   var TUTOR_MAX_Q = 300;
+  var TUTOR_IMAGE_MAX = 1024;                     // 사진 긴 변 최대 px
+  var TUTOR_IMAGE_QUALITY = 0.8;                  // JPEG 압축 품질
+  var TUTOR_IMAGE_MAX_BYTES = 2 * 1024 * 1024;    // 서버 한도와 같음 (2MB)
+  var TUTOR_IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp'];
+  // math-data.js 의 실제 단원 id 만 — 서버 diagramKey 화이트리스트와 같은 10개. 이 키로만 SVG 를 조회한다.
+  var TUTOR_DIAGRAM_KEYS = ['prime', 'rational', 'expr', 'linear', 'coord', 'pow', 'sign', 'unit', 'ratio', 'circle'];
   var TUTOR_LIMIT_MSG = '오늘은 더 이상 대답할 수 없어! 내일 다시 질문해 줘 😊';
   var TUTOR_LINK_MSG = 'AI 튜터는 가족 연동 후 사용할 수 있어요! 보호자 화면이나 내 정보에서 가족 코드를 입력해 주세요.';
   var TUTOR_OFFLINE_MSG = 'AI 튜터 연결 준비 중이에요! 웹앱에서 곧 사용할 수 있어요.';
   var TUTOR_ERROR_MSG = '지금 튜터가 잠깐 쉬고 있어요. 조금 뒤에 다시 물어봐 줘!';
-  var TUTOR_GREETING = '안녕! 나는 English & Math Adventure World의 영어 튜터야 🤖 영어 단어·문법·발음, 그리고 오늘 배우는 강의 내용이 궁금하면 뭐든 물어봐!';
-  var TUTOR_CHIPS = ['이 단어 뜻이 뭐야?', '현재형과 과거형 차이', '이 문장 해석해 줘'];
-  var tutorState = { msgs: [], busy: false, dirty: false };
+  var TUTOR_IMAGE_ERR = '사진은 JPEG·PNG·WEBP 파일만 보낼 수 있어! 다른 사진으로 다시 보내 줘.';
+  var TUTOR_GREETING = '안녕! 나는 English & Math Adventure World의 영어·수학 튜터야 🤖 영어 단어·문법·발음, 수학 개념과 풀이 힌트가 궁금하면 뭐든 물어봐! 계산 답을 바로 알려 주지는 않고, 푸는 방법을 같이 해 볼게. 문제 사진을 보내도 돼!';
+  var TUTOR_CHIPS = ['이 단어 뜻이 뭐야?', '일차방정식 개념 알려 줘', '이 문제 어떻게 시작해?'];
+  var tutorState = { msgs: [], busy: false, dirty: false, img: null };
 
   function tutorToday() {
     var d = new Date();
@@ -810,7 +817,7 @@
 
   function roleKey() { return P + 'logged_in_role'; }
 
-  /* ---------------- 🤖 영어 튜터: 창 · 대화 · 하루 20회 ---------------- */
+  /* ---------------- 🤖 영어·수학 튜터: 창 · 대화 · 사진 · 그림 카드 · 하루 30회 ---------------- */
   function tutorStepName(l, step) {
     var qs = quizStepIndex(l);
     if (step === 0) return '오늘의 이야기';
@@ -819,7 +826,7 @@
     if (step < qs) return practiceTitle(l) || '연습 문제';
     return '퀴즈로 확인하기';
   }
-  // 지금 보고 있는 화면을 서버에 짧게 알려 준다 (영어 학습 맥락만)
+  // 지금 보고 있는 화면을 서버에 짧게 알려 준다 (학습 맥락만)
   function tutorContext() {
     var parts = [];
     if (state.route === 'lecture' && state.lec) {
@@ -828,6 +835,10 @@
       parts.push('지금 단계: ' + tutorStepName(l, state.lec.step));
       var ws = deckWords(l).slice(0, 3).map(function (w) { return w.en + '(' + (w.kr || '') + ')'; });
       if (ws.length) parts.push('오늘의 단어: ' + ws.join(', '));
+    } else if (state.route && state.route.indexOf('math') === 0) {
+      var mu = (state.mathUnitId && typeof mathUnit === 'function') ? mathUnit(state.mathUnitId) : null;
+      if (mu) parts.push('수학 ' + (mu.no ? mu.no + '번 단원 ' : '') + (mu.title || '') + ' 학습 중');
+      else parts.push('수학 공부 중');
     } else {
       var n = nextLesson();
       if (n) parts.push('다음 학습: ' + n.weekId + '주차 ' + n.no + '강 "' + n.title + '"');
@@ -840,9 +851,38 @@
       return '<div class="tmsg bot typing"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>';
     }
     var me = m.who === 'me';
-    return '<div class="tmsg ' + (me ? 'me' : 'bot') + '">' +
-      (me ? '' : '<span class="tm-ic">🤖</span>') +
-      '<div class="tm-b">' + esc(m.text).replace(/\r?\n/g, '<br>') + '</div></div>';
+    var img = (me && m.img) ? '<div class="tm-img"><img src="' + esc(m.img) + '" alt="첨부한 사진"></div>' : '';
+    var body = m.text ? '<div class="tm-b">' + esc(m.text).replace(/\r?\n/g, '<br>') + '</div>' : '';
+    if (me) {
+      return '<div class="tmsg me"><div class="tm-col">' + img + body + '</div></div>';
+    }
+    return '<div class="tmsg bot"><span class="tm-ic">🤖</span>' + body + '</div>';
+  }
+  // 서버가 준 diagramKey 는 화이트리스트 키 조회에만 쓴다 (AI 가 만든 HTML·SVG 는 절대 넣지 않는다).
+  function tutorCleanDiagramKey(k) {
+    return (typeof k === 'string' && TUTOR_DIAGRAM_KEYS.indexOf(k) >= 0) ? k : '';
+  }
+  function tutorDiagram(key) {
+    var k = tutorCleanDiagramKey(key);
+    if (!k || !window.EAW_MATH) return null;
+    var list = (window.EAW_MATH.units || []).concat(window.EAW_MATH.bridgeUnits || []);
+    for (var i = 0; i < list.length; i++) {
+      var u = list[i];
+      if (u && u.id === k && u.concept && typeof u.concept.diagram === 'string' && u.concept.diagram.indexOf('<svg') === 0) {
+        return { key: k, title: u.title || '', svg: u.concept.diagram, cap: u.concept.diagramCap || '' };
+      }
+    }
+    return null;
+  }
+  // 검증된 앱 SVG 그림 카드 (math-data.js 의 단원 한 입 개념 다이어그램)
+  function tutorDiagramHTML(m) {
+    var d = m && m.who !== 'me' ? tutorDiagram(m.diagramKey) : null;
+    if (!d) return '';
+    return '<div class="tdiagram" data-diagram="' + esc(d.key) + '">' +
+      '<div class="td-head"><span class="td-k">그림으로 보기</span><span class="td-t">한 입 개념 · ' + esc(d.title) + '</span></div>' +
+      '<div class="td-svg">' + d.svg + '</div>' +
+      (d.cap ? '<div class="td-cap">' + esc(d.cap) + '</div>' : '') +
+      '</div>';
   }
   function tutorSheetHTML() {
     var linked = !!syncState.key;
@@ -855,38 +895,57 @@
     return '<div class="sheet-grip"></div>' +
       '<div class="tutor-head">' +
       '<span class="th-bot">🤖</span>' +
-      '<div class="th-txt"><div class="th-t">영어 튜터</div>' +
-      '<div class="th-s">영어 단어·문법·강의 내용만 물어볼 수 있어요!</div></div>' +
+      '<div class="th-txt"><div class="th-t">영어·수학 튜터</div>' +
+      '<div class="th-s">영어·수학 개념·힌트만 물어볼 수 있어요! (답은 바로 알려 주지 않아요)</div></div>' +
       '<button class="th-x" data-act="tutor-close" aria-label="튜터 닫기">' + I.x + '</button>' +
       '</div>' +
       '<div class="tutor-quota" id="tutorQuota"></div>' +
       '<div class="tutor-msgs" id="tutorMsgs"></div>' +
       extra +
+      '<div class="tutor-attach hidden" id="tutorAttach"></div>' +
       '<div class="tutor-input">' +
-      '<input id="tutorInput" type="text" autocomplete="off" enterkeyhint="send" maxlength="' + TUTOR_MAX_Q + '" placeholder="영어에 대해 궁금한 것을 물어봐!">' +
+      '<input id="tutorPhotoInput" class="tutor-photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>' +
+      '<button type="button" class="tutor-photo" id="tutorPhotoBtn" data-act="tutor-photo" aria-label="사진 첨부" title="사진 첨부">📷</button>' +
+      '<input id="tutorInput" type="text" autocomplete="off" enterkeyhint="send" maxlength="' + TUTOR_MAX_Q + '" placeholder="영어·수학에 대해 궁금한 것을 물어봐!">' +
       '<button class="tutor-send" id="tutorSend" data-act="tutor-send">보내기</button>' +
       '</div>';
   }
+  // 첨부 사진 미리보기 (긴 변 1024px·JPEG 0.8 로 줄인 썸네일 + 삭제 버튼)
+  function tutorPaintAttach() {
+    var box = document.getElementById('tutorAttach');
+    if (!box) return;
+    var im = tutorState.img;
+    if (!im) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    box.classList.remove('hidden');
+    box.innerHTML = '<div class="ta-thumb"><img src="' + esc(im.dataUrl) + '" alt="첨부한 사진 미리보기">' +
+      '<button type="button" class="ta-x" data-act="tutor-photo-clear" aria-label="첨부한 사진 빼기">✕</button></div>' +
+      '<div class="ta-meta"><b>사진 첨부됨</b><span>' + esc(im.w + '×' + im.h + ' · ' + Math.max(1, Math.round(im.bytes / 1024)) + 'KB') + '</span></div>';
+  }
   function tutorPaint() {
     var box = document.getElementById('tutorMsgs');
-    if (box) box.innerHTML = tutorState.msgs.map(tutorBubbleHTML).join('');
+    if (box) box.innerHTML = tutorState.msgs.map(function (m) { return tutorBubbleHTML(m) + tutorDiagramHTML(m); }).join('');
     var linked = !!syncState.key;
     var out = linked && tutorLeft() <= 0;
+    var hasImg = !!tutorState.img;
     var q = document.getElementById('tutorQuota');
     if (q) {
       q.textContent = !linked ? '가족 연동 후 사용할 수 있어요' : (out ? '오늘 질문을 모두 썼어요 · 내일 다시 만나요 😊' : tutorCountText());
       q.classList.toggle('out', out);
     }
+    var idlePh = hasImg ? '사진 속 문제를 어떻게 도와줄까? (비워도 보내져!)' : '영어·수학에 대해 궁금한 것을 물어봐! (사진 첨부 가능)';
     var inp = document.getElementById('tutorInput');
     if (inp) {
       inp.disabled = !linked || out || tutorState.busy;
-      inp.placeholder = !linked ? '가족 연동 후 물어볼 수 있어요' : (out ? '내일 다시 만나요 😊' : (tutorState.busy ? '튜터가 답을 쓰고 있어요…' : '영어에 대해 궁금한 것을 물어봐!'));
+      inp.placeholder = !linked ? '가족 연동 후 물어볼 수 있어요' : (out ? '내일 다시 만나요 😊' : (tutorState.busy ? '튜터가 답을 쓰고 있어요…' : idlePh));
     }
     var send = document.getElementById('tutorSend');
     if (send) {
       send.disabled = !linked || out || tutorState.busy;
       send.textContent = tutorState.busy ? '…' : '보내기';
     }
+    var photo = document.getElementById('tutorPhotoBtn');
+    if (photo) photo.disabled = !linked || out || tutorState.busy;
+    tutorPaintAttach();
     tutorRefreshEntry();
   }
   function tutorScrollEnd() {
@@ -909,7 +968,7 @@
     if (!linked) tutorState.msgs.push({ who: 'bot', text: TUTOR_LINK_MSG });
     var root = document.getElementById('sheet-root');
     if (!root) return;
-    root.innerHTML = '<div class="sheet-backdrop"><div class="sheet tutor-sheet" role="dialog" aria-label="영어 튜터">' + tutorSheetHTML() + '</div></div>';
+    root.innerHTML = '<div class="sheet-backdrop"><div class="sheet tutor-sheet" role="dialog" aria-label="영어·수학 튜터">' + tutorSheetHTML() + '</div></div>';
     tutorPaint();
     tutorScrollEnd();
     if (linked && tutorLeft() > 0) {
@@ -930,6 +989,7 @@
     closeSheet();
     tutorRefreshEntry();
     tutorState.dirty = false;
+    tutorState.img = null;
   }
   // 시트는 살아 있는 채로 대화만 갱신한다
   function tutorLock() {
@@ -941,7 +1001,7 @@
     tutorPaint();
     tutorScrollEnd();
   }
-  function tutorAsk(q) {
+  function tutorAsk(q, img) {
     if (typeof window.fetch !== 'function') return Promise.reject(new Error('no-fetch'));
     if (!syncState.key) return Promise.reject(new Error('family-key-required'));
     var payload = {
@@ -949,6 +1009,10 @@
       lessonContext: tutorContext(),
       familyKey: syncState.key
     };
+    if (img && img.base64) {
+      payload.imageBase64 = img.base64;
+      payload.imageMimeType = img.mime || 'image/jpeg';
+    }
     var opts = {
       method: 'POST',
       headers: {
@@ -992,7 +1056,9 @@
     if (offline) {
       tutorState.msgs.push({ who: 'bot', text: TUTOR_OFFLINE_MSG });
     } else if (r.ok && d && typeof d.reply === 'string' && d.reply) {
-      tutorState.msgs.push({ who: 'bot', text: d.reply });
+      // 그림 카드는 화이트리스트 키 + math-data.js 에 실제로 있는 단원일 때만 붙인다
+      var dk = tutorDiagram(d && d.diagramKey) ? tutorCleanDiagramKey(d.diagramKey) : '';
+      tutorState.msgs.push({ who: 'bot', text: d.reply, diagramKey: dk });
       // 서버가 센 횟수를 그대로 받아 간다 (없으면 이 기기에서 +1)
       var cur = tutorUsage().n;
       var u = d.usage;
@@ -1010,19 +1076,61 @@
     if (tutorState.busy) return;
     var inp = document.getElementById('tutorInput');
     var q = String(text === undefined || text === null ? (inp ? inp.value : '') : text).replace(/\s+/g, ' ').trim();
-    if (!q) return;
+    var img = tutorState.img;
+    if (!q && !img) return;
     if (!syncState.key) { tutorNeedLink(); return; }
     if (tutorLeft() <= 0) { tutorLock(); return; }
     if (q.length > TUTOR_MAX_Q) q = q.slice(0, TUTOR_MAX_Q);
     if (inp) inp.value = '';
     var chips = document.getElementById('tutorChips');
     if (chips) chips.style.display = 'none';
-    tutorState.msgs.push({ who: 'me', text: q });
+    var shown = q || '첨부한 사진 속 문제를 봐 줘';
+    tutorState.msgs.push({ who: 'me', text: shown, img: img ? img.dataUrl : '' });
+    tutorState.img = null;
     tutorState.busy = true;
     tutorState.msgs.push({ who: 'bot', typing: true });
     tutorPaint();
     tutorScrollEnd();
-    tutorAsk(q).then(tutorReceive, function () { tutorReceive({ status: 0, ok: false, data: null }); });
+    tutorAsk(q, img).then(tutorReceive, function () { tutorReceive({ status: 0, ok: false, data: null }); });
+  }
+  // 사진 고르기: 브라우저 <canvas> 로 긴 변 1024px·JPEG 0.8 로 줄여서 base64 로 들고 있는다 (2MB 넘으면 거절)
+  function tutorPhotoError(msg) {
+    toast('📷 ' + msg);
+  }
+  function tutorPickPhoto(file) {
+    if (!file || tutorState.busy) return;
+    var type = String(file.type || '').toLowerCase();
+    if (TUTOR_IMAGE_MIMES.indexOf(type) < 0) { tutorPhotoError(TUTOR_IMAGE_ERR); return; }
+    if (file.size > 15 * 1024 * 1024) { tutorPhotoError('사진이 너무 커요! 15MB 이하 사진을 보내 줘.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        try {
+          var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+          if (!iw || !ih) { tutorPhotoError('사진을 읽을 수 없어! 다른 사진으로 보내 줘.'); return; }
+          var scale = Math.min(1, TUTOR_IMAGE_MAX / Math.max(iw, ih));
+          var cw = Math.max(1, Math.round(iw * scale)), ch = Math.max(1, Math.round(ih * scale));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var cx = cv.getContext('2d');
+          cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, cw, ch);   // 투명 PNG 는 흰 배경으로
+          cx.drawImage(im, 0, 0, cw, ch);
+          var dataUrl = cv.toDataURL('image/jpeg', TUTOR_IMAGE_QUALITY);
+          var b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+          var pad = b64.slice(-2) === '==' ? 2 : (b64.slice(-1) === '=' ? 1 : 0);
+          var bytes = Math.floor(b64.length * 3 / 4) - pad;
+          if (!b64 || bytes > TUTOR_IMAGE_MAX_BYTES) { tutorPhotoError('사진이 2MB보다 커요! 조금 작게 잘라서 다시 보내 줘.'); return; }
+          tutorState.img = { dataUrl: dataUrl, base64: b64, mime: 'image/jpeg', w: cw, h: ch, bytes: bytes };
+          tutorPaint();
+          tutorScrollEnd();
+        } catch (e) { tutorPhotoError('사진을 준비하지 못했어! 다른 사진으로 다시 보내 줘.'); }
+      };
+      im.onerror = function () { tutorPhotoError('사진을 읽을 수 없어! 다른 사진으로 보내 줘.'); };
+      im.src = reader.result;
+    };
+    reader.onerror = function () { tutorPhotoError('사진을 읽을 수 없어! 다른 사진으로 보내 줘.'); };
+    reader.readAsDataURL(file);
   }
 
   /* ---------------- routing ---------------- */
@@ -2031,8 +2139,8 @@
     if (state.role !== 'guardian') {
       h += '<button class="tutor-card" data-act="tutor-open">' +
         '<span class="tc-ic">🤖</span>' +
-        '<span class="tc-tx"><span class="tc-t" style="display:block">영어 질문하기</span>' +
-        '<span class="tc-s" style="display:block">' + (syncState.key ? '단어·문법·발음, 튜터에게 물어봐!' : '가족 연동 후 사용할 수 있어요') + '</span></span>' +
+        '<span class="tc-tx"><span class="tc-t" style="display:block">영어·수학 질문하기</span>' +
+        '<span class="tc-s" style="display:block">' + (syncState.key ? '단어·문법·수학 개념·풀이 힌트, 사진 질문도!' : '가족 연동 후 사용할 수 있어요') + '</span></span>' +
         '<span class="tc-cnt">' + (!syncState.key ? '연동 후' : (tutorLeft() > 0 ? '오늘 ' + tutorLeft() + '회' : '내일 또')) + '</span></button>';
     }
 
@@ -2697,7 +2805,7 @@
       '</div>' +
       '<div class="lec-title"><div class="w">' + l.weekId + '주차 ' + l.no + '강</div><div class="t">' + l.title + '</div></div>' +
       '<div class="lec-head-right">' +
-      '<button class="icon-btn tutor-btn" data-act="tutor-open" aria-label="영어 질문">🤖</button>' +
+      '<button class="icon-btn tutor-btn" data-act="tutor-open" aria-label="영어·수학 질문">🤖</button>' +
       '<button class="icon-btn" data-act="lecture-menu" aria-label="메뉴">' + I.menu + '</button>' +
       '</div>' +
       '</div>' +
@@ -3721,6 +3829,18 @@
       case 'tutor-open': openTutorSheet(); break;
       case 'tutor-send': tutorSend(); break;
       case 'tutor-chip': tutorSend(el.getAttribute('data-q')); break;
+      case 'tutor-photo': {
+        var pinput = document.getElementById('tutorPhotoInput');
+        if (pinput && !tutorState.busy) { try { pinput.click(); } catch (e) {} }
+        break;
+      }
+      case 'tutor-photo-clear': {
+        tutorState.img = null;
+        var pinput2 = document.getElementById('tutorPhotoInput');
+        if (pinput2) pinput2.value = '';
+        tutorPaint();
+        break;
+      }
       case 'tutor-close': closeTutorSheet(); break;
       case 'sync-open': openSyncSheet(); break;
       case 'sync-connect': {
@@ -4140,6 +4260,14 @@
     if (digits !== e.target.value) e.target.value = digits;
     var err = document.getElementById('guardianPinError');
     if (err && err.classList.contains('show')) pinShowError('');
+  });
+
+  // 🤖 튜터 사진 고르기 (input type=file change)
+  document.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'tutorPhotoInput') return;
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) tutorPickPhoto(f);
   });
 
   // speech voice warm-up

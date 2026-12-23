@@ -26,12 +26,15 @@ GitHub Pages: <https://sunshinesoso.github.io/english-adventure-world/>
 | `en-audio.js` | 1주차 단어·예문 음성 데이터 |
 | `audio/` | 1주차 강의 음성(mp3) |
 | `assets/` | 이야기 삽화·단어 그림 |
-| `supabase/functions/english-tutor/` | 🤖 영어 전용 AI 튜터 Edge Function (영어 공부 질문만, 하루 20회, Gemini) — 웹 루트에는 배포하지 않음 |
+| `supabase/functions/english-tutor/` | 🤖 영어·수학 전용 AI 튜터 Edge Function (영어·수학 공부 질문만, 계산·정답 대행 없음, 사진 질문, 검증된 그림 카드, 하루 30회, 가족 코드 가드, Gemini) — 웹 루트에는 배포하지 않음 |
 
-## 🤖 영어 튜터
+## 🤖 영어·수학 튜터
 
-학생 홈의 **영어 질문하기** 카드와 강의 화면 오른쪽 위 🤖 버튼으로 엽니다.
-영어 단어·문법·발음·이 앱의 강의 내용만 물어볼 수 있고, 하루 20회까지입니다.
+학생 홈의 **영어·수학 질문하기** 카드와 강의 화면 오른쪽 위 🤖 버튼으로 엽니다.
+영어(단어·철자·발음·품사·문법·해석·영작)와 수학(개념 뜻·원리, 공식이 그런 이유, 풀이 방향·힌트·첫 단계, 오답 이유)만 물어볼 수 있고, 하루 30회까지입니다.
+계산 결과나 정답은 대신 알려 주지 않고, 푸는 방법과 비슷한 작은 예시만 안내합니다(단순 계산식은 서버가 Gemini 없이 바로 그렇게 답합니다).
+문제 사진(JPEG·PNG·WEBP, 2MB 이하 → 보낼 때 긴 변 1024px·JPEG 0.8 로 줄임)을 📷 버튼으로 첨부할 수 있고,
+답변에 어울리는 수학 개념 그림은 AI 가 그리지 않고 `math-data.js` 의 검증된 SVG(한 입 개념)에서만 골라 보여 줍니다(화이트리스트 10개 키).
 답변은 Supabase Edge Function `english-tutor` 가 Gemini 로 만듭니다 — 배포 방법은
 `supabase/functions/english-tutor/README.md` 를 보세요. 함수가 아직 배포되지 않았거나
 네트워크가 막힌 화면(피클 미니앱)에서는 "AI 튜터 연결 준비 중이에요!" 안내만 나옵니다.

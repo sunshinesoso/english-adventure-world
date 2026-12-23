@@ -1,9 +1,9 @@
 /* English & Math Adventure World - 서비스 워커
  * 네트워크 우선: 항상 네트워크에서 먼저 받아오고, 성공한 응답만 캐시에 복사해 둡니다.
- * 오프라인일 때만 캐시로 대신합니다. Supabase(영어 튜터) 응답이나 오디오 재생은
+ * 오프라인일 때만 캐시로 대신합니다. Supabase(영어·수학 튜터) 응답이나 오디오 재생은
  * 서비스 워커가 응답을 바꾸지 않으므로 기존 동작 그대로입니다.
  */
-const CACHE_NAME = 'eaw-cache-v7';
+const CACHE_NAME = 'eaw-cache-v8';
 const MAX_CACHE_BYTES = 1024 * 1024; // 1MB 넘는 파일(음성 mp3, 삽화)은 캐시하지 않습니다
 const SHELL = ['index.html', 'styles.css', 'app.js', 'math-data.js'];
 
