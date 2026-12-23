@@ -1945,7 +1945,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mc-box.mc-keys { margin-top: 14px; background: #FFF7E6; border: 1.5px solid #F6D9A0; padding: 13px 14px 12px; }
 .mc-keys h3 { color: #8A5A00; }
 .mc-key { display: flex; gap: 7px; font-size: 14px; line-height: 1.6; color: #4A3610; font-weight: 700; margin-top: 6px; word-break: keep-all; overflow-wrap: anywhere; }
-.mc-key span { flex: 0 0 auto; color: #D99A1E; font-weight: 800; }
+.mc-key > span:first-child { flex: 0 0 auto; color: #D99A1E; font-weight: 800; }
+.mc-key > .mtext { flex: 1 1 auto; min-width: 0; }
 .mc-sections { margin-top: 6px; }
 .mc-sec { margin-top: 22px; }
 .mc-sec h3 {
@@ -1977,7 +1978,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mc-ex { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .mc-ex:first-of-type { border-top: 0; padding-top: 6px; margin-top: 4px; }
 .mc-ex-q { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
-.mc-ex-q span {
+.mc-ex-q > span:first-child {
   display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 7px; background: var(--m-orange-soft);
   color: var(--m-orange-d); font-size: 11.5px; font-weight: 800;
 }
@@ -1988,7 +1989,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mc-summary { background: #FFF7E6; border: 1.5px solid #F6D9A0; }
 .mc-summary h3 { color: #8A5A00; }
 .mc-sum { display: flex; gap: 7px; font-size: 13.5px; line-height: 1.6; color: #4A3610; font-weight: 600; margin-top: 7px; word-break: keep-all; overflow-wrap: anywhere; }
-.mc-sum span { flex: 0 0 auto; color: #D99A1E; font-weight: 800; }
+.mc-sum > span:first-child { flex: 0 0 auto; color: #D99A1E; font-weight: 800; }
+.mc-sum > .mtext { flex: 1 1 auto; min-width: 0; }
 .math-dock { padding-bottom: calc(env(safe-area-inset-bottom) + 16px); }
 
 /* 문제 풀기 */
@@ -2056,6 +2058,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 .weak-card-lines { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 5px; }
 .weak-card-lines li { font-size: 13.5px; font-weight: 600; color: #1F2A44; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
 .weak-card-lines li::marker { color: #B45309; font-weight: 800; }
+
+/* ===== 수학 분수: 상하 세로 분수 (분자 · 가로선 · 분모) — 2026-12-24 =====
+   app.js mathH()가 슬래시 분수(a/b)를 만든다. 분자 .num의 아래 테두리가 가로선이고
+   align-self: stretch로 분모 폭까지 선이 꽉 찬다. 괄호·위첨자 묶음은 .fx. */
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 0.13em; font-size: 0.84em; font-variant-numeric: tabular-nums; }
+.frac > .num { align-self: stretch; text-align: center; display: block; font-family: inherit; font-weight: inherit; letter-spacing: 0; white-space: nowrap; line-height: 1; border-bottom: max(1.5px, 0.08em) solid currentColor; padding: 0 0.16em 0.07em; }
+.frac > .den { display: block; padding: 0.08em 0.16em 0; line-height: 1; white-space: nowrap; }
+.fx { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; line-height: 1; }
+.fx > .frac { margin: 0 0.02em; }
+.fx > .fpar { display: inline-block; font-size: 1.04em; line-height: 1; transform: scaleY(1.62); transform-origin: 50% 52%; }
+.fx > .fsgn { display: inline-block; line-height: 1; margin: 0 0.02em; }
+.fx > .fexp { align-self: flex-start; font-size: 0.62em; line-height: 1; margin: 0 0 0 0.06em; transform: translateY(-0.02em); }
 
 /* 개념 다시 보기 시트 */
 .sheet .math-sheet-concept { margin-top: 10px; }

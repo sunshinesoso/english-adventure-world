@@ -88,6 +88,57 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  /* ---- 수학 분수: 슬래시 분수(a/b)를 상하 세로 분수(.frac)로 그린다 ----
+     수학 화면의 글자는 esc() 대신 mathH()를 거친다. 먼저 HTML을 이스케이프한 뒤
+     분수 토큰만 안전한 span 마크업으로 바꾼다.
+       (-1/2)²  → .fx [ 괄호(.fpar) · 부호(.fsgn) · .frac · 괄호 · 위첨자(.fexp) ]
+       -1/2     → .fx [ 부호(.fsgn) · .frac ]
+       (x+1)/2, (1×2)/(2×3), 1/(2×3) → 분자·분모로 쪼갠 .frac
+     단위(km/h)와 빈칸 둘레의 빗금(" / ")은 건드리지 않는다. */
+  function fracSpan(num, den) {
+    return '<span class="frac"><span class="num">' + num + '</span><span class="den">' + den + '</span></span>';
+  }
+  var MH_P2 = /([-+−]?)\(([^()\n]{1,24})\)\/\(([^()\n]{1,24})\)([²³⁴⁵]?)/y;
+  var MH_P1 = /([-+−]?)\(([^()\n]{1,24})\)\/([A-Za-z0-9]+)/y;
+  var MH_D2 = /([-+−]?)([A-Za-z0-9]+)\/\(([^()\n]{1,24})\)/y;
+  var MH_PF = /([-+−]?)\(([-+−]?)([A-Za-z0-9]+)\/([A-Za-z0-9]+)\)([²³⁴⁵]?)/y;
+  var MH_BF = /([-+−]?)([A-Za-z0-9]+)\/([A-Za-z0-9]+)/y;
+  var MH_UNIT = /^(?:km|m|cm|mm|kg|g|L|mL)$/;
+  function mathH(s) {
+    var t = esc(s === null || s === undefined ? '' : s), out = '', i = 0, n = t.length, m;
+    function at(re) { re.lastIndex = i; return re.exec(t); }
+    function fxOpen(sign) { return '<span class="fx">' + (sign ? '<span class="fsgn">' + sign + '</span>' : ''); }
+    function isUnit(a, b) { return MH_UNIT.test(a) && (b === 'h' || b === 's' || MH_UNIT.test(b)); }
+    while (i < n) {
+      if (!/[A-Za-z0-9/.]/.test(t.charAt(i - 1))) {
+        if ((m = at(MH_P2))) {
+          out += fxOpen(m[1]) + '<span class="fpar">(</span>' + fracSpan(m[2], m[3]) + '<span class="fpar">)</span>' + (m[4] ? '<span class="fexp">' + m[4] + '</span>' : '') + '</span>';
+          i += m[0].length; continue;
+        }
+        if ((m = at(MH_P1))) {
+          var f1 = fracSpan(m[2], m[3]);
+          out += m[1] ? fxOpen(m[1]) + f1 + '</span>' : f1;
+          i += m[0].length; continue;
+        }
+        if ((m = at(MH_PF))) {
+          out += fxOpen(m[1]) + '<span class="fpar">(</span>' + (m[2] ? '<span class="fsgn">' + m[2] + '</span>' : '') + fracSpan(m[3], m[4]) + '<span class="fpar">)</span>' + (m[5] ? '<span class="fexp">' + m[5] + '</span>' : '') + '</span>';
+          i += m[0].length; continue;
+        }
+        if ((m = at(MH_D2))) {
+          var f2 = fracSpan(m[2], m[3]);
+          out += m[1] ? fxOpen(m[1]) + f2 + '</span>' : f2;
+          i += m[0].length; continue;
+        }
+        if ((m = at(MH_BF)) && !isUnit(m[2], m[3]) && t.charAt(i + m[0].length) !== '/') {
+          var f3 = fracSpan(m[2], m[3]);
+          out += m[1] ? fxOpen(m[1]) + f3 + '</span>' : f3;
+          i += m[0].length; continue;
+        }
+      }
+      out += t.charAt(i); i++;
+    }
+    return out;
+  }
   function practiceTitle(l) { return l.practiceLabel || '문장 만들기'; }
   function practiceCount(l) { return (l.practice && l.practice.length) || 3; }
   function quizStepIndex(l) { return 3 + practiceCount(l); }
@@ -3518,26 +3569,26 @@
   function mathConceptHTML(u) {
     var c = u.concept;
     var h = '<div class="mc-diagram">' + c.diagram + '</div>';
-    h += '<p class="mc-cap">' + esc(c.diagramCap) + '</p>';
-    h += '<div class="mc-goal"><b>이걸 배우면</b> ' + esc(c.goal) + '</div>';
-    h += '<div class="mc-intro">' + esc(c.intro) + '</div>';
-    if (c.keys && c.keys.length) { h += '<div class="mc-box mc-keys" data-testid="math-concept-keys"><h3>먼저 콕! 핵심 ' + c.keys.length + '줄</h3>' + c.keys.map(function (kt) { return '<div class="mc-key"><span>✓</span>' + esc(kt) + '</div>'; }).join('') + '</div>'; }
+    h += '<p class="mc-cap">' + mathH(c.diagramCap) + '</p>';
+    h += '<div class="mc-goal"><b>이걸 배우면</b> ' + mathH(c.goal) + '</div>';
+    h += '<div class="mc-intro">' + mathH(c.intro) + '</div>';
+    if (c.keys && c.keys.length) { h += '<div class="mc-box mc-keys" data-testid="math-concept-keys"><h3>먼저 콕! 핵심 ' + c.keys.length + '줄</h3>' + c.keys.map(function (kt) { return '<div class="mc-key"><span>✓</span><span class="mtext">' + mathH(kt) + '</span></div>'; }).join('') + '</div>'; }
     h += '<div class="mc-sections">';
     c.sections.forEach(function (s, i) {
-      h += '<section class="mc-sec"><h3><span class="mc-num">' + (i + 1) + '</span>' + esc(s.h) + '</h3>' +
-        s.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</section>';
+      h += '<section class="mc-sec"><h3><span class="mc-num">' + (i + 1) + '</span>' + mathH(s.h) + '</h3>' +
+        s.p.map(function (p) { return '<p>' + mathH(p) + '</p>'; }).join('') + '</section>';
     });
     h += '</div>';
-    h += '<div class="mc-box mc-steps"><h3>🧭 풀이 순서</h3><ol>' + c.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>';
+    h += '<div class="mc-box mc-steps"><h3>🧭 풀이 순서</h3><ol>' + c.steps.map(function (s) { return '<li>' + mathH(s) + '</li>'; }).join('') + '</ol></div>';
     h += '<div class="mc-box mc-traps"><h3>⚠️ 자주 틀리는 함정</h3>' + c.traps.map(function (t) {
-      return '<div class="mc-trap"><b>' + esc(t.t) + '</b><p>' + esc(t.d) + '</p></div>';
+      return '<div class="mc-trap"><b>' + mathH(t.t) + '</b><p>' + mathH(t.d) + '</p></div>';
     }).join('') + '</div>';
     h += '<div class="mc-box mc-examples"><h3>✏️ 예제로 확인하기</h3>' + c.examples.map(function (ex, i) {
-      return '<div class="mc-ex"><div class="mc-ex-q"><span>예제 ' + (i + 1) + '</span>' + esc(ex.q) + '</div>' +
-        '<ol class="mc-ex-steps">' + ex.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol>' +
-        '<div class="mc-ex-a">답: <b>' + esc(ex.a) + '</b></div></div>';
+      return '<div class="mc-ex"><div class="mc-ex-q"><span>예제 ' + (i + 1) + '</span>' + mathH(ex.q) + '</div>' +
+        '<ol class="mc-ex-steps">' + ex.steps.map(function (st) { return '<li>' + mathH(st) + '</li>'; }).join('') + '</ol>' +
+        '<div class="mc-ex-a">답: <b>' + mathH(ex.a) + '</b></div></div>';
     }).join('') + '</div>';
-    h += '<div class="mc-box mc-summary"><h3>📌 한눈에 정리</h3>' + c.summary.map(function (s) { return '<div class="mc-sum"><span>✓</span>' + esc(s) + '</div>'; }).join('') + '</div>';
+    h += '<div class="mc-box mc-summary"><h3>📌 한눈에 정리</h3>' + c.summary.map(function (s) { return '<div class="mc-sum"><span>✓</span><span class="mtext">' + mathH(s) + '</span></div>'; }).join('') + '</div>';
     return h;
   }
 
@@ -3594,7 +3645,7 @@
       (gated ? '<div class="mq-gate-note">5문제 중 <b>4개 이상</b> 맞히면 통과예요 (80%)</div>' : '') +
       '<div class="lec-body math-quiz-body">' +
       '<div class="mq-tags"><span class="mq-tag">' + esc(MATH_LEVELS[q.level] || '') + '</span><span class="mq-tag soft">' + esc(q.subType) + '</span><span class="mq-tag soft">' + u.no + '. ' + esc(u.title) + '</span></div>' +
-      '<div class="mq-q">' + esc(q.q) + '</div>' +
+      '<div class="mq-q">' + mathH(q.q) + '</div>' +
       '<div class="quiz-options">';
     q.choices.forEach(function (opt, i) {
       var cls = 'opt';
@@ -3603,17 +3654,17 @@
         else if (i === r.chosen) cls += ' wrong';
       }
       h += '<button class="' + cls + '" data-act="math-pick" data-i="' + i + '"' + (r.graded ? ' disabled' : '') + '>' +
-        '<span class="letter">' + letters[i] + '</span><span class="txt">' + esc(opt) + '</span>' +
+        '<span class="letter">' + letters[i] + '</span><span class="txt">' + mathH(opt) + '</span>' +
         '<span class="radio"><i></i></span></button>';
     });
     h += '</div>';
     if (r.graded) {
       var ok = r.chosen === q.answer;
       if (ok) {
-        h += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">' + esc(q.explain) + '</div></div></div>';
+        h += '<div class="feedback good"><span class="fb-icon">' + I.check + '</span><div><div class="fb-t">정답이에요!</div><div class="fb-d">' + mathH(q.explain) + '</div></div></div>';
       } else {
-        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요! 정답은 ' + letters[q.answer] + ' \'' + esc(q.choices[q.answer]) + '\'이에요</div>' +
-          '<div class="fb-d"><b>내가 고른 답:</b> ' + letters[r.chosen] + ' ' + esc(q.choices[r.chosen]) + '<br>' + esc(q.explain) + '</div></div></div>';
+        h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요! 정답은 ' + letters[q.answer] + ' \'' + mathH(q.choices[q.answer]) + '\'이에요</div>' +
+          '<div class="fb-d"><b>내가 고른 답:</b> ' + letters[r.chosen] + ' ' + mathH(q.choices[r.chosen]) + '<br>' + mathH(q.explain) + '</div></div></div>';
       }
     }
     h += '</div>';
@@ -3632,8 +3683,8 @@
       h += '<article class="weak-card" data-testid="weak-card-' + i + '" data-tag="' + esc(tag) + '">' +
         '<div class="weak-card-head"><span class="weak-card-num">' + (i + 1) + '</span><strong class="weak-card-name">' + esc(sub.name) + '</strong></div>' +
         (sub.svg ? '<div class="weak-card-diagram">' + sub.svg + '</div>' : '') +
-        (sub.cap ? '<p class="weak-card-cap">' + esc(sub.cap) + '</p>' : '') +
-        '<ol class="weak-card-lines">' + (sub.card || []).map(function (ln) { return '<li>' + esc(ln) + '</li>'; }).join('') + '</ol></article>';
+        (sub.cap ? '<p class="weak-card-cap">' + mathH(sub.cap) + '</p>' : '') +
+        '<ol class="weak-card-lines">' + (sub.card || []).map(function (ln) { return '<li>' + mathH(ln) + '</li>'; }).join('') + '</ol></article>';
     });
     if (!h) return '';
     return '<section class="weak-boost" data-testid="weak-boost">' +
@@ -3677,10 +3728,10 @@
       h += '<div class="wrong-card math-review-card ' + (res.ok ? 'is-ok' : 'is-bad') + '">' +
         '<div class="tagline"><span class="tg-wrap"><span class="tg">' + (k + 1) + '번 문제 · ' + esc(MATH_LEVELS[q.level] || '') + '</span><span class="tg soft">' + esc(q.subType) + '</span></span>' +
         '<span class="res-badge ' + (res.ok ? 'ok' : 'bad') + '">' + (res.ok ? '맞힘' : '틀림') + '</span></div>' +
-        '<div class="q">' + esc(q.q) + '</div>' +
-        '<div class="ans"><span class="' + (res.ok ? 'good' : 'bad') + '">내가 고른 답: ' + letters[res.chosen] + ' ' + esc(q.choices[res.chosen]) + '</span>' +
-        '<span class="good">정답: ' + letters[q.answer] + ' ' + esc(q.choices[q.answer]) + '</span></div>' +
-        '<div class="exp">' + esc(q.explain) + '</div>' +
+        '<div class="q">' + mathH(q.q) + '</div>' +
+        '<div class="ans"><span class="' + (res.ok ? 'good' : 'bad') + '">내가 고른 답: ' + letters[res.chosen] + ' ' + mathH(q.choices[res.chosen]) + '</span>' +
+        '<span class="good">정답: ' + letters[q.answer] + ' ' + mathH(q.choices[q.answer]) + '</span></div>' +
+        '<div class="exp">' + mathH(q.explain) + '</div>' +
         '</div>';
     });
     h += '</div>' +
