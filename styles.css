@@ -1978,6 +1978,37 @@ ul { margin: 0; padding: 0; list-style: none; }
 .math-review-card .exp { word-break: keep-all; overflow-wrap: anywhere; }
 .math-review-card .q { word-break: keep-all; overflow-wrap: anywhere; }
 
+/* ===== 80% 통과 게이트 · 약점 보강 카드 (정규 5단원 확장 2026-12-23) ===== */
+.math-unit-card.is-open { border-color: #FDE3C4; }
+.mu-badge.bridge { background: #FFF1E2; color: #9A3412; }
+.track-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; margin: 6px 2px 0; flex-wrap: wrap; }
+.track-head .track-kicker { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.track-head .track-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); word-break: keep-all; }
+@media (min-width: 1100px) { .track-head { grid-column: 1 / -1; margin-top: 8px; } }
+.mq-gate-note { margin: 8px 20px 0; padding: 7px 10px; border-radius: 10px; background: var(--m-orange-soft); border: 1px solid #FED7AA; font-size: 12px; font-weight: 700; color: #9A3412; text-align: center; word-break: keep-all; }
+.mq-gate-note b { color: var(--m-orange-d); font-weight: 800; }
+.gate-verdict { margin-top: 10px; padding: 10px 12px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 4px 8px; flex-wrap: wrap; text-align: center; }
+.gate-verdict strong { font-size: 18px; font-weight: 800; }
+.gate-verdict span { font-size: 13.5px; font-weight: 700; }
+.gate-verdict.pass { background: var(--green-bg); color: var(--green-d); border: 1.5px solid #86D9A4; }
+.gate-verdict.retry { background: #FFF7E6; color: #7C3A06; border: 1.5px solid #F2B84B; }
+.weak-boost { margin: 14px 0 4px; padding: 13px 12px 12px; border-radius: 18px; background: #FFF7E6; border: 2px solid #F2B84B; box-shadow: 0 6px 18px rgba(180, 83, 9, .10); }
+.weak-boost-head { margin-bottom: 9px; }
+.weak-boost-kicker { display: inline-block; font-size: 12px; font-weight: 800; color: #7C3A06; background: #FFE7BF; border-radius: 999px; padding: 3px 10px; }
+.weak-boost-head h2 { font-size: 19px; font-weight: 800; color: #7C3A06; margin-top: 6px; letter-spacing: -.02em; }
+.weak-boost-head p { color: #6B3A0D; font-size: 13px; font-weight: 600; margin-top: 2px; }
+.weak-cards { display: flex; flex-direction: column; gap: 10px; }
+.weak-card { background: #FFFFFF; border: 1.5px solid #F3CF8A; border-radius: 16px; padding: 11px 12px; min-width: 0; }
+.weak-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.weak-card-num { flex: none; width: 24px; height: 24px; border-radius: 8px; background: #FFD591; border: 1.5px solid #E59A2F; color: #7C3A06; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.weak-card-name { font-size: 15.5px; font-weight: 800; color: #172033; word-break: keep-all; }
+.weak-card-diagram { margin: 6px 0 6px; padding: 5px; background: #FFF8F0; border: 1.5px solid #F6DFC2; border-radius: 14px; overflow: hidden; }
+.weak-card-diagram svg { display: block; width: 100%; height: auto; }
+.weak-card-cap { margin: 0 0 8px; font-size: 11.5px; font-weight: 700; color: #7C5A3A; text-align: center; line-height: 1.45; word-break: keep-all; }
+.weak-card-lines { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 5px; }
+.weak-card-lines li { font-size: 13.5px; font-weight: 600; color: #1F2A44; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.weak-card-lines li::marker { color: #B45309; font-weight: 800; }
+
 /* 개념 다시 보기 시트 */
 .sheet .math-sheet-concept { margin-top: 10px; }
 .sheet .math-sheet-concept .mc-diagram { box-shadow: none; }
