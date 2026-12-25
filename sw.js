@@ -5,7 +5,7 @@
  */
 const CACHE_NAME = 'eaw-cache-v9';
 const MAX_CACHE_BYTES = 1024 * 1024; // 1MB 넘는 파일(음성 mp3, 삽화)은 캐시하지 않습니다
-const SHELL = ['index.html', 'styles.css', 'app.js', 'math-data.js'];
+const SHELL = ['index.html', 'styles.css', 'app.js', 'math-data.js', 'fonts/mvmath.woff'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
