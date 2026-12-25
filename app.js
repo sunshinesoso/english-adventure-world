@@ -95,8 +95,37 @@
        -1/2     → .fx [ 부호(.fsgn) · .frac ]
        (x+1)/2, (1×2)/(2×3), 1/(2×3) → 분자·분모로 쪼갠 .frac
      단위(km/h)와 빈칸 둘레의 빗금(" / ")은 건드리지 않는다. */
+  /* ---- 변수 이탤릭(MVMath) · 곱셈 기호 × 구분 (2026-12-25) ----
+     mathH()가 esc()한 평문에서 변수 글자(x·y·a·b·c·r·n)만 <span class="mv">로,
+     곱셈 기호 ×는 <span class="op-mul">로 감싼다. 단위(cm·km·m…)와 점 이름(A·B·P…)은 그대로.
+     "xcm"·"ykm"처럼 변수+단위가 붙은 경우(ykm 등)는 변수 부분만 감싼다. */
+  var MH_VAR = { x: 1, y: 1, a: 1, b: 1, c: 1, r: 1, n: 1 };
+  var MH_UNIT_TAIL = /^(?:km|cm|mm|m|kg|g|mL|L|h|s)$/;
+  function mhVarAt(t, i) {
+    var ch = t.charAt(i);
+    if (!MH_VAR[ch]) return false;
+    var a = i, b = i;
+    while (a > 0 && /[A-Za-z]/.test(t.charAt(a - 1))) a--;
+    while (b + 1 < t.length && /[A-Za-z]/.test(t.charAt(b + 1))) b++;
+    var run = t.slice(a, b + 1);
+    if (/^[xyabcrn]+$/.test(run)) return true;
+    if (MH_UNIT_TAIL.test(run)) return false;
+    var mm = /^([xyabcrn]+?)(km|cm|mm|m|kg|g|mL|L|h|s)$/.exec(run);
+    return !!(mm && i < a + mm[1].length);
+  }
+  function mhVars(str) {
+    var out = '', k = 0, len = str.length;
+    while (k < len) {
+      var c = str.charAt(k);
+      if (c === '×') out += '<span class="op-mul">×</span>';
+      else if (mhVarAt(str, k)) out += '<span class="mv">' + c + '</span>';
+      else out += c;
+      k++;
+    }
+    return out;
+  }
   function fracSpan(num, den) {
-    return '<span class="frac"><span class="num">' + num + '</span><span class="den">' + den + '</span></span>';
+    return '<span class="frac"><span class="num">' + mhVars(num) + '</span><span class="den">' + mhVars(den) + '</span></span>';
   }
   var MH_P2 = /([-+−]?)\(([^()\n]{1,24})\)\/\(([^()\n]{1,24})\)([²³⁴⁵]?)/y;
   var MH_P1 = /([-+−]?)\(([^()\n]{1,24})\)\/([A-Za-z0-9]+)/y;
@@ -135,6 +164,8 @@
           i += m[0].length; continue;
         }
       }
+      if (t.charAt(i) === '×') { out += '<span class="op-mul">×</span>'; i++; continue; }
+      if (mhVarAt(t, i)) { out += '<span class="mv">' + t.charAt(i) + '</span>'; i++; continue; }
       out += t.charAt(i); i++;
     }
     return out;

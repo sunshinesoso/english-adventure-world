@@ -2071,6 +2071,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .fx > .fsgn { display: inline-block; line-height: 1; margin: 0 0.02em; }
 .fx > .fexp { align-self: flex-start; font-size: 0.62em; line-height: 1; margin: 0 0 0 0.06em; transform: translateY(-0.02em); }
 
+/* ===== 변수 x·y·a·b·c·r·n(수학 이탤릭) · 곱셈 기호 × 구분 — 2026-12-25 =====
+   변수는 Computer Modern Math Italic(cmmi10) 글리프 서브셋 WOFF(fonts/mvmath.woff)로 교과서식 이탤릭.
+   곱셈 기호 ×는 직선 X 모양(Pretendard 700)을 조금 작게·가운데 정렬해 변수와 확실히 구분한다. */
+@font-face { font-family: 'MVMath'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/mvmath.woff') format('woff'); }
+.mv { font-family: 'MVMath', 'Times New Roman', Georgia, serif; font-style: normal; font-weight: 400; letter-spacing: 0; }
+.op-mul { display: inline-block; font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: .84em; line-height: 1; vertical-align: .08em; margin: 0 .08em; }
+svg text .mv { font-weight: 400; letter-spacing: 0; }
+
 /* 개념 다시 보기 시트 */
 .sheet .math-sheet-concept { margin-top: 10px; }
 .sheet .math-sheet-concept .mc-diagram { box-shadow: none; }
