@@ -2341,7 +2341,7 @@
             "Her calls me."
           ],
           "answer": 1,
-          "explain": "동사 calls 뒤에서 행동을 받는 대상에는 목적격 me를 써요. She calls me. = 그녀는 나를 불러요. Her는 소유격이라 주어 자리에 쓸 수 없어요.",
+          "explain": "동사 calls 뒤에서 행동을 받는 대상에는 목적격 me를 써요. She calls me. = 그녀는 나를 불러요. her는 목적격이나 소유격이라 주어 자리에 쓸 수 없어요.",
           "reviewTag": "대명사",
           "relatedWords": []
         },

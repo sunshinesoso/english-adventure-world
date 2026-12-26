@@ -4690,7 +4690,7 @@
           "type": "reviewPrev",
           "fromLesson": 9,
           "q": "2-4 복습: 문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요.",
-          "sentence": "My dog is ___. He drinks water.",
+          "sentence": "My dog is ___. It drinks water.",
           "options": [
             "thirsty",
             "happy",
