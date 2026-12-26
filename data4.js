@@ -91,7 +91,7 @@
         },
         {
           "en": "My brother has a bike.",
-          "kr": "우리 형은 자전거가 있어요.",
+          "kr": "내 형은 자전거가 있어요.",
           "blocks": [
             {
               "role": "subject",
@@ -148,7 +148,7 @@
           "kr": "고치다",
           "img": "assets/img/clay-w4-fix.jpg",
           "ex": "My brother fixes his bike.",
-          "exKr": "우리 형은 자전거를 고쳐요."
+          "exKr": "내 형은 자전거를 고쳐요."
         },
         {
           "en": "cry",
@@ -188,7 +188,7 @@
             "gos"
           ],
           "answer": 1,
-          "explain": "My sister는 한 사람이고 go는 o로 끝나서 -es를 붙여 goes로 써요. My sister goes every day. = 우리 언니는 매일 가요.",
+          "explain": "My sister는 한 사람이고 go는 o로 끝나서 -es를 붙여 goes로 써요. My sister goes every day. = 내 누나는 매일 가요.",
           "reviewTag": "동사 변화",
           "relatedWords": [
             "go"
@@ -273,7 +273,7 @@
             "homework."
           ],
           "kr": "리 형은 숙제를 해요.",
-          "explain": "주어 My brother + 동사 does + 목적어 his homework 순서예요. do는 o로 끝나서 does로 바뀌어요. 뜻: 우리 형은 숙제를 해요.",
+          "explain": "주어 My brother + 동사 does + 목적어 his homework 순서예요. do는 o로 끝나서 does로 바뀌어요. 뜻: 내 형은 숙제를 해요.",
           "reviewTag": "순서",
           "relatedWords": [
             "do",
@@ -341,7 +341,7 @@
             "haves"
           ],
           "answer": 0,
-          "explain": "have는 3인칭 단수 주어 뒤에서 has로 바뀌어요. My brother has a bike. = 우리 형은 자전거가 있어요.",
+          "explain": "have는 3인칭 단수 주어 뒤에서 has로 바뀌어요. My brother has a bike. = 내 형은 자전거가 있어요.",
           "reviewTag": "동사 변화",
           "relatedWords": [
             "have"
@@ -357,7 +357,7 @@
             "crys"
           ],
           "answer": 1,
-          "explain": "My sister는 한 사람이라서 cry가 cries로 바뀌어요. 자음 + y는 y를 i로 바꾸고 -es를 붙여요. My sister cries every morning. = 우리 여동생은 매일 아침 울어요.",
+          "explain": "My sister는 한 사람이라서 cry가 cries로 바뀌어요. 자음 + y는 y를 i로 바꾸고 -es를 붙여요. My sister cries every morning. = 내 여동생은 매일 아침 울어요.",
           "reviewTag": "3인칭 단수",
           "relatedWords": [
             "cry"
@@ -813,7 +813,7 @@
             "is"
           ],
           "answer": 2,
-          "explain": "My sister는 한 사람이라서 is를 써요. My sister is not ready. = 우리 언니는 준비되지 않았어요.",
+          "explain": "My sister는 한 사람이라서 is를 써요. My sister is not ready. = 내 누나는 준비되지 않았어요.",
           "reviewTag": "be동사",
           "relatedWords": [
             "ready"
@@ -1285,7 +1285,7 @@
             "box."
           ],
           "kr": "리 언니는 상자를 닫지 않아요.",
-          "explain": "주어 My sister + doesn't + 동사의 원래 모양 close + 나머지 말 the box. 순서예요. 뜻: 우리 언니는 상자를 닫지 않아요.",
+          "explain": "주어 My sister + doesn't + 동사의 원래 모양 close + 나머지 말 the box. 순서예요. 뜻: 내 누나는 상자를 닫지 않아요.",
           "reviewTag": "순서",
           "relatedWords": [
             "close"
@@ -2234,7 +2234,7 @@
             "Do"
           ],
           "answer": 0,
-          "explain": "your sister는 한 사람이라서 Does로 시작하고, 뒤에는 동사의 원래 모양 watch를 써요. Does your sister watch TV every day? = 네 언니는 매일 TV를 보니?",
+          "explain": "your sister는 한 사람이라서 Does로 시작하고, 뒤에는 동사의 원래 모양 watch를 써요. Does your sister watch TV every day? = 네 누나는 매일 TV를 보니?",
           "reviewTag": "의문문",
           "relatedWords": [
             "watch"

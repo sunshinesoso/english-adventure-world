@@ -3678,6 +3678,7 @@
       '<div class="lec-body math-quiz-body">' +
       '<div class="mq-tags"><span class="mq-tag">' + esc(MATH_LEVELS[q.level] || '') + '</span><span class="mq-tag soft">' + esc(q.subType) + '</span><span class="mq-tag soft">' + u.no + '. ' + esc(u.title) + '</span></div>' +
       '<div class="mq-q">' + mathH(q.q) + '</div>' +
+      (q.figure ? '<div class="mq-figure" data-testid="mq-figure">' + q.figure + '</div>' : '') +
       '<div class="quiz-options">';
     q.choices.forEach(function (opt, i) {
       var cls = 'opt';
@@ -3697,6 +3698,9 @@
       } else {
         h += '<div class="feedback bad"><span class="fb-icon">' + I.x + '</span><div><div class="fb-t">아쉬워요! 정답은 ' + letters[q.answer] + ' \'' + mathH(q.choices[q.answer]) + '\'이에요</div>' +
           '<div class="fb-d"><b>내가 고른 답:</b> ' + letters[r.chosen] + ' ' + mathH(q.choices[r.chosen]) + '<br>' + mathH(q.explain) + '</div></div></div>';
+      }
+      if (q.explainFigure) {
+        h += '<div class="mq-figure mq-figure-explain" data-testid="mq-explain-figure">' + q.explainFigure + '</div>';
       }
     }
     h += '</div>';

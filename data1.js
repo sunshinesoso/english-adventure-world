@@ -187,7 +187,7 @@
             "apple"
           ],
           "answer": 0,
-          "explain": "'읽다'라는 동사 reads가 들어가요. My brother reads books. = 우리 형은 책을 읽어요.",
+          "explain": "'읽다'라는 동사 reads가 들어가요. My brother reads books. = 내 형은 책을 읽어요.",
           "reviewTag": "동사 찾기",
           "relatedWords": [
             "read",
@@ -382,7 +382,7 @@
       "mission": "오늘의 미션: 교실에 있는 물건과 친구 이름(명사)을 세어 보고, 그 이름을 대신하는 말(대명사)로 바꿔 봐요!",
       "story": {
         "title": "이름을 나타내는 말, 명사와 대명사",
-        "tip": "대명사로 바꾸면 같은 이름을 반복하지 않아도 돼서 문장이 자연스러워져요. y로 끝나는 명사(baby → babies)와 불규칙 복수(men, children)는 뒤에서 배워요.",
+        "tip": "대명사로 바꾸면 같은 이름을 반복하지 않아도 돼서 문장이 자연스러워져요. y로 끝나는 명사(baby → babies)와 불규칙 복수(men, children)는 뒤에서 배워요. Tom likes books의 likes처럼, like 뒤에 s가 붙는 건 '나·너가 아닌 한 명'을 가리킬 때의 모양이에요. 4-1에서 배워요.",
         "sections": [
           {
             "part": "A",
@@ -722,7 +722,8 @@
       "summary": [
         "명사는 사람·동물·물건·장소의 이름이에요. (student · dog · school)",
         "복수에는 보통 -s, s·x·ch·sh·ss로 끝나면 -es를 붙여요. (book → books · class → classes · box → boxes)",
-        "대명사는 명사를 대신해요. (Tom → He · friends → They)"
+        "대명사는 명사를 대신해요. (Tom → He · friends → They)",
+        "동사 뒤 -s는 '나·너가 아닌 한 명'일 때의 모양이에요. (Tom likes books.)"
       ],
       "audioScript": "오늘은 명사와 대명사를 배워 볼 거예요. 먼저 파트 A, 명사와 단수·복수예요. 명사는 사람, 동물, 물건, 장소의 이름이에요. student, dog, school, friend, class, bike처럼 말해요. 하나에는 a를 쓰고, 모음 소리로 시작하면 an을 써요. a book, an apple처럼요. 하나는 단수, 둘 이상은 복수라고 해요. 복수로 만들 때는 보통 뒤에 s를 붙여요. book은 books, bike는 bikes, student는 students가 돼요. 끝소리가 s, x, ch, sh, ss로 끝나면 es를 붙여요. class는 classes, box는 boxes예요. 이제 파트 B, 대명사예요. 같은 이름을 자꾸 쓰면 어색해요. Tom, Tom 대신 He를 써요. 이렇게 명사를 대신하는 말이 대명사예요. I는 나, you는 너, he는 그, she는 그녀, it은 그것, we는 우리, they는 그들이에요. 남자 한 명은 he, 여자 한 명은 she, 사물이나 동물 하나는 it, 여러 명이나 여러 개는 they를 써요. 오늘 배운 명사와 대명사를 문장에서 잘 찾아보세요. 수고했어요.",
       "visual": {
@@ -1391,8 +1392,8 @@
           "be동사와 일반동사는 <b>나란히 쓰지 않아요</b>. <span class=\"bad\">I am play soccer.</span> <span class=\"x\">✗</span> → <b>I play soccer.</b> <span class=\"ok\">○</span>"
         ],
         "tip": "be동사와 일반동사는 나란히 쓰지 않아요. \"I am play soccer.\"처럼 쓰면 안 돼요. 오늘은 두 동사의 역할이 다르다는 것만 기억하세요.",
-        "script": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 행동, 생각, 느낌을 나타내는 말이에요. play, study, sleep, like, know처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep, like는 행동, 생각, 느낌을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 수고했어요.",
-        "sec": 61,
+        "script": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 행동, 생각, 느낌을 나타내는 말이에요. play, study, sleep, like, know처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep, like는 행동, 생각, 느낌을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 참, He plays soccer의 plays처럼, play 뒤에 s가 붙는 건 나나 너가 아닌 한 명을 가리킬 때 쓰는 모양이에요. 4-1에서 자세히 배우니까 오늘은 뜻만 알아 두세요. 수고했어요.",
+        "sec": 73,
         "audioSrc": "audio/1-4.mp3"
       },
       "examples": [
@@ -1726,7 +1727,7 @@
         "be동사는 상태나 정체를 설명해요. (am · are · is)",
         "be동사와 일반동사는 나란히 쓰지 않아요. (I am play soccer. ✗ → I play soccer. ○)"
       ],
-      "audioScript": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 행동, 생각, 느낌을 나타내는 말이에요. play, study, sleep, like, know처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep, like는 행동, 생각, 느낌을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 수고했어요.",
+      "audioScript": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 행동, 생각, 느낌을 나타내는 말이에요. play, study, sleep, like, know처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep, like는 행동, 생각, 느낌을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 참, He plays soccer의 plays처럼, play 뒤에 s가 붙는 건 나나 너가 아닌 한 명을 가리킬 때 쓰는 모양이에요. 4-1에서 자세히 배우니까 오늘은 뜻만 알아 두세요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -1873,7 +1874,7 @@
           "동사를 보고 <b>일반동사</b>인지 <b class=\"v\">be동사</b>인지 가려요.",
           "동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. 남는 말이 없으면 목적어가 없어요."
         ],
-        "tip": "문장을 볼 때 단어를 하나씩 해석하기 전에, 주어와 동사를 먼저 찾는 습관을 기억하세요!",
+        "tip": "문장을 볼 때 단어를 하나씩 해석하기 전에, 주어와 동사를 먼저 찾는 습관을 기억하세요! Sujin likes flowers의 likes처럼, 주어가 한 명이면 동사에 s가 붙은 모양이에요. 4-1에서 배워요.",
         "analysis": [
           {
             "en": "I run.",
@@ -2268,7 +2269,8 @@
       "summary": [
         "① 주어 + 동사 · ② 주어 + 동사 + 목적어 · ③ 주어 + be동사 + 상태 설명",
         "I run. · I like apples. · She is happy. 세 가지 뼈대를 구분해요.",
-        "be동사와 일반동사는 나란히 쓰지 않아요. (I am play soccer. ✗ → I play soccer. ○)"
+        "be동사와 일반동사는 나란히 쓰지 않아요. (I am play soccer. ✗ → I play soccer. ○)",
+        "동사 뒤 -s는 한 명일 때의 모양이에요. (Sujin likes flowers.)"
       ],
       "weekMission": [
         "주어와 동사를 구분할 수 있어요.",
@@ -2433,7 +2435,7 @@
           "book은 글자가 네 개지만 소리 덩어리는 <b>한 개</b>예요. 글자 하나하나가 아니라 <b>소리</b>로 세요.",
           "철자만 보고 나누기 어려운 단어는 <b>실제 발음을 듣고 따라 하며</b> 익혀요."
         ],
-        "tip": "철자만 보고 음절을 정확히 나누기 어려운 단어도 있어요. 그래서 실제 발음을 듣고 따라 하는 것이 중요해요.",
+        "tip": "철자만 보고 음절을 정확히 나누기 어려운 단어도 있어요. 그래서 실제 발음을 듣고 따라 하는 것이 중요해요. My family likes bananas의 likes처럼, likes는 한 명일 때의 모양이에요. 4-1에서 배워요.",
         "script": "안녕하세요. 오늘은 긴 단어를 소리 덩어리로 나누어 읽는 방법을 배워 볼 거예요. 음절은 발음할 때 만들어지는 소리의 덩어리예요. 우리말 바나나를 바·나·나로 말하듯이 영어도 소리 덩어리로 나눌 수 있어요. banana는 ba·na·na, computer는 com·pu·ter처럼 나누어 읽어요. 손뼉을 치며 세어 보면 입이 열리는 횟수만큼 손뼉을 쳐요. 긴 단어도 소리 덩어리로 나누면 훨씬 읽기 쉬워요. beautiful은 beau·ti·ful이에요. 이번에는 글자 수와 소리 덩어리 수를 비교해 볼게요. 글자 수와 소리 덩어리 수는 같지 않아요. apple은 글자가 다섯 개지만 소리 덩어리는 두 개예요. book은 글자가 네 개지만 소리 덩어리는 한 개예요. 글자 하나하나가 아니라 소리로 세요. 철자만 보고 나누기 어려운 단어는 실제 발음을 듣고 따라 하며 익혀요. 소리와 그림, 뜻을 연결하면 더 오래 기억할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
         "sec": 70,
         "audioSrc": "audio/2-1.mp3"
@@ -2775,7 +2777,8 @@
       "summary": [
         "긴 단어는 작은 소리 덩어리(음절)로 나누어 읽어요. (ba·na·na · com·pu·ter)",
         "글자 수와 소리 덩어리 수는 같지 않아요. (apple: 글자 5개, 소리 2덩어리)",
-        "소리와 그림, 뜻을 연결하면 더 오래 기억해요. (beautiful → beau·ti·ful)"
+        "소리와 그림, 뜻을 연결하면 더 오래 기억해요. (beautiful → beau·ti·ful)",
+        "likes처럼 동사 뒤에 s가 붙는 건 한 명일 때의 모양이에요. (My family likes bananas.)"
       ],
       "audioScript": "안녕하세요. 오늘은 긴 단어를 소리 덩어리로 나누어 읽는 방법을 배워 볼 거예요. 음절은 발음할 때 만들어지는 소리의 덩어리예요. 우리말 바나나를 바·나·나로 말하듯이 영어도 소리 덩어리로 나눌 수 있어요. banana는 ba·na·na, computer는 com·pu·ter처럼 나누어 읽어요. 손뼉을 치며 세어 보면 입이 열리는 횟수만큼 손뼉을 쳐요. 긴 단어도 소리 덩어리로 나누면 훨씬 읽기 쉬워요. beautiful은 beau·ti·ful이에요. 이번에는 글자 수와 소리 덩어리 수를 비교해 볼게요. 글자 수와 소리 덩어리 수는 같지 않아요. apple은 글자가 다섯 개지만 소리 덩어리는 두 개예요. book은 글자가 네 개지만 소리 덩어리는 한 개예요. 글자 하나하나가 아니라 소리로 세요. 철자만 보고 나누기 어려운 단어는 실제 발음을 듣고 따라 하며 익혀요. 소리와 그림, 뜻을 연결하면 더 오래 기억할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
@@ -3419,8 +3422,8 @@
           "<b>big</b>은 명사(dog, tree)를, <b>quickly</b>는 동사(runs, walk)를 설명해요. <b>The small dog runs quickly.</b>"
         ],
         "tip": "slowly와 quickly는 둘 다 부사예요. '천천히', '빠르게'처럼 어떻게 하는지를 알려 줘요.",
-        "script": "안녕하세요. 오늘은 문장 속에서 단어의 역할을 알아볼 거예요. 먼저 이름을 나타내는 말은 명사예요. 명사는 사람·사물·장소의 이름이에요. student, tree, school처럼 말해요. 동사는 행동을 나타내는 말이에요. run, walk, eat처럼 말해요. 명사는 주어나 목적어 자리에 오고, 동사는 한다 자리에 와요. The small dog runs quickly. 이 문장은 작은 강아지가 빠르게 달려요라는 뜻이에요. 여기서 dog는 강아지라는 이름이라서 명사, runs는 달리는 행동이라서 동사예요. small은 강아지가 어떤지 설명하는 상태나 성질을 나타내는 말이에요. quickly는 어떻게 달리는지 설명하는 부사예요. 상태나 성질을 나타내는 말은 주로 명사를 설명하고, 부사는 주로 동사를 설명해요. big은 dog나 tree가 어떤지 설명하고, quickly는 runs나 walk가 어떻게 하는지 설명해요. 단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요. 오늘은 여기까지예요. 수고했어요.",
-        "sec": 66,
+        "script": "안녕하세요. 오늘은 문장 속에서 단어의 역할을 알아볼 거예요. 먼저 이름을 나타내는 말은 명사예요. 명사는 사람·사물·장소의 이름이에요. student, tree, school처럼 말해요. 동사는 행동을 나타내는 말이에요. run, walk, eat처럼 말해요. 명사는 주어나 목적어 자리에 오고, 동사는 한다 자리에 와요. The small dog runs quickly. 이 문장은 작은 강아지가 빠르게 달려요라는 뜻이에요. 여기서 dog는 강아지라는 이름이라서 명사, runs는 달리는 행동이라서 동사예요. small은 강아지가 어떤지 설명하는 상태나 성질을 나타내는 말이에요. quickly는 어떻게 달리는지 설명하는 부사예요. 상태나 성질을 나타내는 말은 주로 명사를 설명하고, 부사는 주로 동사를 설명해요. big은 dog나 tree가 어떤지 설명하고, quickly는 runs나 walk가 어떻게 하는지 설명해요. 단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요. 참, The small dog runs quickly의 runs처럼, run 뒤에 s가 붙는 건 나나 너가 아닌 한 명을 가리킬 때 쓰는 모양이에요. 4-1에서 자세히 배우니까 오늘은 뜻만 알아 두세요. 오늘은 여기까지예요. 수고했어요.",
+        "sec": 82,
         "audioSrc": "audio/2-3.mp3"
       },
       "examples": [
@@ -3779,7 +3782,7 @@
         "동사는 행동을 나타내요. (run · walk · eat)",
         "상태나 성질을 나타내는 말은 명사를, 부사는 동작을 더 자세하게 설명해요. (big · slowly · quickly)"
       ],
-      "audioScript": "안녕하세요. 오늘은 문장 속에서 단어의 역할을 알아볼 거예요. 먼저 이름을 나타내는 말은 명사예요. 명사는 사람·사물·장소의 이름이에요. student, tree, school처럼 말해요. 동사는 행동을 나타내는 말이에요. run, walk, eat처럼 말해요. 명사는 주어나 목적어 자리에 오고, 동사는 한다 자리에 와요. The small dog runs quickly. 이 문장은 작은 강아지가 빠르게 달려요라는 뜻이에요. 여기서 dog는 강아지라는 이름이라서 명사, runs는 달리는 행동이라서 동사예요. small은 강아지가 어떤지 설명하는 상태나 성질을 나타내는 말이에요. quickly는 어떻게 달리는지 설명하는 부사예요. 상태나 성질을 나타내는 말은 주로 명사를 설명하고, 부사는 주로 동사를 설명해요. big은 dog나 tree가 어떤지 설명하고, quickly는 runs나 walk가 어떻게 하는지 설명해요. 단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 문장 속에서 단어의 역할을 알아볼 거예요. 먼저 이름을 나타내는 말은 명사예요. 명사는 사람·사물·장소의 이름이에요. student, tree, school처럼 말해요. 동사는 행동을 나타내는 말이에요. run, walk, eat처럼 말해요. 명사는 주어나 목적어 자리에 오고, 동사는 한다 자리에 와요. The small dog runs quickly. 이 문장은 작은 강아지가 빠르게 달려요라는 뜻이에요. 여기서 dog는 강아지라는 이름이라서 명사, runs는 달리는 행동이라서 동사예요. small은 강아지가 어떤지 설명하는 상태나 성질을 나타내는 말이에요. quickly는 어떻게 달리는지 설명하는 부사예요. 상태나 성질을 나타내는 말은 주로 명사를 설명하고, 부사는 주로 동사를 설명해요. big은 dog나 tree가 어떤지 설명하고, quickly는 runs나 walk가 어떻게 하는지 설명해요. 단어의 뜻뿐 아니라 문장에서 어떤 역할을 하는지 살펴보면 문장이 더 잘 보여요. 참, The small dog runs quickly의 runs처럼, run 뒤에 s가 붙는 건 나나 너가 아닌 한 명을 가리킬 때 쓰는 모양이에요. 4-1에서 자세히 배우니까 오늘은 뜻만 알아 두세요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -3931,7 +3934,7 @@
           "<b>그림과 상황</b>을 떠올려 봐요. <b>I open my umbrella.</b> → 비가 올 때 펴는 물건은 <b>우산</b>이에요.",
           "내가 느끼는 것도 문장으로 알 수 있어요. <b>I am excited.</b> → 신이 나요. <b>I am sleepy. I sleep.</b> → 졸려요."
         ],
-        "tip": "I open my umbrella. 비가 오는 날 펴는 물건이니까 umbrella는 '우산'이라고 추측할 수 있어요.",
+        "tip": "I open my umbrella. 비가 오는 날 펴는 물건이니까 umbrella는 '우산'이라고 추측할 수 있어요. He eats an apple의 eats처럼, eat 뒤에 s가 붙는 건 한 명을 가리킬 때의 모양이에요. 4-1에서 배워요.",
         "script": "안녕하세요. 오늘은 모르는 단어의 뜻을 문장 속 힌트로 추측하는 방법을 배워 볼 거예요. 문맥은 단어가 쓰인 앞뒤 상황과 문장의 흐름이에요. I am thirsty. I drink water. 여기서 thirsty를 몰라도 뒤에 물을 마신다고 나와 있어요. 그러면 thirsty는 목이 마른이라는 뜻이에요. 모르는 단어가 나오면 앞에 어떤 내용이 나왔는지, 뒤에 어떤 설명이 있는지 살펴봐요. 그림과 상황도 좋은 힌트가 돼요. It is cold.처럼 날씨가 어떤지 말하는 문장에서 cold는 추운이에요. I open my umbrella.는 비가 올 때 펴는 물건이니까 umbrella는 우산이에요. 내가 느끼는 것도 문장으로 알 수 있어요. I am excited.는 신이 나요, I am sleepy. I sleep.은 졸려요라는 뜻이에요. 오늘은 여기까지예요. 수고했어요.",
         "sec": 58,
         "audioSrc": "audio/2-4.mp3"
@@ -4271,7 +4274,8 @@
       "summary": [
         "모르는 단어가 나와도 바로 포기하지 않아요.",
         "앞뒤 문장에서 힌트를 찾아요. (I am thirsty. I drink water. → 목이 마른)",
-        "상황과 그림을 연결하면 뜻을 더 쉽게 추측할 수 있어요. (It is cold. → 추운)"
+        "상황과 그림을 연결하면 뜻을 더 쉽게 추측할 수 있어요. (It is cold. → 추운)",
+        "eats처럼 동사 뒤에 s가 붙는 건 한 명일 때의 모양이에요. (He eats an apple.)"
       ],
       "audioScript": "안녕하세요. 오늘은 모르는 단어의 뜻을 문장 속 힌트로 추측하는 방법을 배워 볼 거예요. 문맥은 단어가 쓰인 앞뒤 상황과 문장의 흐름이에요. I am thirsty. I drink water. 여기서 thirsty를 몰라도 뒤에 물을 마신다고 나와 있어요. 그러면 thirsty는 목이 마른이라는 뜻이에요. 모르는 단어가 나오면 앞에 어떤 내용이 나왔는지, 뒤에 어떤 설명이 있는지 살펴봐요. 그림과 상황도 좋은 힌트가 돼요. It is cold.처럼 날씨가 어떤지 말하는 문장에서 cold는 추운이에요. I open my umbrella.는 비가 올 때 펴는 물건이니까 umbrella는 우산이에요. 내가 느끼는 것도 문장으로 알 수 있어요. I am excited.는 신이 나요, I am sleepy. I sleep.은 졸려요라는 뜻이에요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
@@ -4426,8 +4430,8 @@
           "<b>We carefully read a book.</b>에서 <b>carefully</b>는 읽는 방법을 설명하는 <b>부사</b>예요."
         ],
         "tip": "이 네 가지 방법을 기억하면 앞으로 더 어려운 단어를 만나도 자신 있게 도전할 수 있어요.",
-        "script": "안녕하세요. 2주차 마지막 시간이에요. 지금까지 배운 네 가지 단어 탐험 기술을 모두 모아 볼게요. 첫째, 단어 나누기예요. 긴 단어를 소리 덩어리로 읽어요. ba·na·na, com·pu·ter처럼요. 둘째, 접두사와 접미사예요. 단어 앞뒤 조각으로 뜻을 추측해요. un + happy, teach + er처럼요. 셋째, 단어의 역할이에요. 명사, 동사, 상태나 성질을 나타내는 말, 부사로 나누고, 넷째, 문맥으로 뜻을 찾아요. The friendly teacher helps the student. 는 친절한 선생님이 학생을 도와줘요라는 뜻이에요. 여기서 friendly는 teacher가 어떤지 설명하는 상태나 성질을 나타내는 말이고, helps는 행동을 나타내는 동사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 모르는 단어가 나오면 소리, 조각, 역할, 문맥 순서로 살펴보면 처음 보는 단어도 뜻을 짐작할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
-        "sec": 72,
+        "script": "안녕하세요. 2주차 마지막 시간이에요. 지금까지 배운 네 가지 단어 탐험 기술을 모두 모아 볼게요. 첫째, 단어 나누기예요. 긴 단어를 소리 덩어리로 읽어요. ba·na·na, com·pu·ter처럼요. 둘째, 접두사와 접미사예요. 단어 앞뒤 조각으로 뜻을 추측해요. un + happy, teach + er처럼요. 셋째, 단어의 역할이에요. 명사, 동사, 상태나 성질을 나타내는 말, 부사로 나누고, 넷째, 문맥으로 뜻을 찾아요. The friendly teacher helps the student. 는 친절한 선생님이 학생을 도와줘요라는 뜻이에요. 여기서 friendly는 teacher가 어떤지 설명하는 상태나 성질을 나타내는 말이고, helps는 행동을 나타내는 동사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 모르는 단어가 나오면 소리, 조각, 역할, 문맥 순서로 살펴보면 처음 보는 단어도 뜻을 짐작할 수 있어요. 참, The friendly teacher helps the student의 helps처럼, help 뒤에 s가 붙는 건 나나 너가 아닌 한 명을 가리킬 때 쓰는 모양이에요. 4-1에서 자세히 배우니까 오늘은 뜻만 알아 두세요. 오늘은 여기까지예요. 수고했어요.",
+        "sec": 85,
         "audioSrc": "audio/2-5.mp3"
       },
       "examples": [
@@ -4807,7 +4811,7 @@
         "배운 단어로 짧은 문장을 읽을 수 있어요."
       ],
       "nextTeaser": "다음 주 예고: 3주차 문장 만들기 — 대명사와 동사로 영어 문장을 더 풍성하게 만들어 봐요!",
-      "audioScript": "안녕하세요. 2주차 마지막 시간이에요. 지금까지 배운 네 가지 단어 탐험 기술을 모두 모아 볼게요. 첫째, 단어 나누기예요. 긴 단어를 소리 덩어리로 읽어요. ba·na·na, com·pu·ter처럼요. 둘째, 접두사와 접미사예요. 단어 앞뒤 조각으로 뜻을 추측해요. un + happy, teach + er처럼요. 셋째, 단어의 역할이에요. 명사, 동사, 상태나 성질을 나타내는 말, 부사로 나누고, 넷째, 문맥으로 뜻을 찾아요. The friendly teacher helps the student. 는 친절한 선생님이 학생을 도와줘요라는 뜻이에요. 여기서 friendly는 teacher가 어떤지 설명하는 상태나 성질을 나타내는 말이고, helps는 행동을 나타내는 동사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 모르는 단어가 나오면 소리, 조각, 역할, 문맥 순서로 살펴보면 처음 보는 단어도 뜻을 짐작할 수 있어요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 2주차 마지막 시간이에요. 지금까지 배운 네 가지 단어 탐험 기술을 모두 모아 볼게요. 첫째, 단어 나누기예요. 긴 단어를 소리 덩어리로 읽어요. ba·na·na, com·pu·ter처럼요. 둘째, 접두사와 접미사예요. 단어 앞뒤 조각으로 뜻을 추측해요. un + happy, teach + er처럼요. 셋째, 단어의 역할이에요. 명사, 동사, 상태나 성질을 나타내는 말, 부사로 나누고, 넷째, 문맥으로 뜻을 찾아요. The friendly teacher helps the student. 는 친절한 선생님이 학생을 도와줘요라는 뜻이에요. 여기서 friendly는 teacher가 어떤지 설명하는 상태나 성질을 나타내는 말이고, helps는 행동을 나타내는 동사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 모르는 단어가 나오면 소리, 조각, 역할, 문맥 순서로 살펴보면 처음 보는 단어도 뜻을 짐작할 수 있어요. 참, The friendly teacher helps the student의 helps처럼, help 뒤에 s가 붙는 건 나나 너가 아닌 한 명을 가리킬 때 쓰는 모양이에요. 4-1에서 자세히 배우니까 오늘은 뜻만 알아 두세요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
