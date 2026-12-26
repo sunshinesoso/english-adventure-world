@@ -1088,7 +1088,7 @@
             "kind."
           ],
           "kr": "우리 선생님은 친절해요.",
-          "explain": "주어 My teacher에는 is를 써요. 뜻: 우리 선생님은 친절해요. (배열 문제 — 순서가 맞으면 정답)",
+          "explain": "주어 My teacher에는 is를 써요. 뜻: 우리 선생님은 친절해요.",
           "reviewTag": "순서",
           "relatedWords": [
             "teacher",
@@ -1373,26 +1373,26 @@
       "title": "일반동사 이해하기",
       "sub": "(play · study · sleep)",
       "img": "assets/story-1-4.png",
-      "goal": "일반동사가 행동을 나타낸다는 것을 알고, be동사와의 차이를 구분할 수 있어요.",
+      "goal": "일반동사가 행동·생각·느낌을 나타낸다는 것을 알고, be동사와의 차이를 구분할 수 있어요.",
       "goals": [
-        "일반동사가 행동을 나타낸다는 것을 이해해요.",
+        "일반동사가 행동·생각·느낌을 나타낸다는 것을 이해해요.",
         "be동사와 일반동사의 차이를 구분해요.",
         "be동사와 일반동사를 나란히 쓰지 않는다는 것을 알아요."
       ],
-      "mission": "오늘의 미션: 행동을 나타내는 일반동사와 상태나 정체를 설명하는 be동사를 구별해 봐요!",
+      "mission": "오늘의 미션: 행동·생각·느낌을 나타내는 일반동사와 상태나 정체를 설명하는 be동사를 구별해 봐요!",
       "story": {
-        "title": "일반동사는 행동을, be동사는 상태나 정체를 설명해요",
+        "title": "일반동사는 행동·생각·느낌을, be동사는 상태나 정체를 설명해요",
         "lines": [
-          "일반동사는 실제로 하는 <b>행동</b>이나 동작을 나타내는 말이에요. (play, study, sleep, sing, ride)",
+          "일반동사는 <b>행동·생각·느낌</b>을 나타내는 말이에요. (play, study, sleep, like, know)",
           "<b>I play soccer.</b> = 나는 축구를 해요. <b>play</b>가 일반동사예요.",
           "일반동사 뒤에 남는 말이 있으면 '<b>무엇을?</b>'이라고 물어요. <b>play soccer</b>",
           "be동사(am, are, is)는 <b class=\"s\">상태나 정체</b>를 설명해요. (He is happy. / He is a student.)",
-          "일반동사(play, study, sleep)는 <b class=\"v\">행동</b>을 나타내요. (He plays soccer.)",
+          "일반동사(play, study, sleep, like)는 <b class=\"v\">행동·생각·느낌</b>을 나타내요. (He plays soccer.)",
           "be동사와 일반동사는 <b>나란히 쓰지 않아요</b>. <span class=\"bad\">I am play soccer.</span> <span class=\"x\">✗</span> → <b>I play soccer.</b> <span class=\"ok\">○</span>"
         ],
         "tip": "be동사와 일반동사는 나란히 쓰지 않아요. \"I am play soccer.\"처럼 쓰면 안 돼요. 오늘은 두 동사의 역할이 다르다는 것만 기억하세요.",
-        "script": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 실제로 하는 행동이나 동작을 나타내는 말이에요. play, study, sleep, sing, ride처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep은 행동을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 수고했어요.",
-        "sec": 57,
+        "script": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 행동, 생각, 느낌을 나타내는 말이에요. play, study, sleep, like, know처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep, like는 행동, 생각, 느낌을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 수고했어요.",
+        "sec": 61,
         "audioSrc": "audio/1-4.mp3"
       },
       "examples": [
@@ -1547,7 +1547,7 @@
               "g": 1
             }
           ],
-          "explain": "ride·study는 행동을 나타내는 일반동사, are·am은 상태나 정체를 설명하는 be동사예요.",
+          "explain": "ride·study는 행동·생각·느낌을 나타내는 일반동사, are·am은 상태나 정체를 설명하는 be동사예요.",
           "reviewTag": "일반동사",
           "relatedWords": [
             "ride",
@@ -1629,7 +1629,7 @@
             "soccer."
           ],
           "kr": "내 동생은 축구를 해요.",
-          "explain": "주어 My brother + 일반동사 plays + 목적어 soccer 순서예요. (배열 문제 — 순서가 맞으면 정답)",
+          "explain": "주어 My brother + 일반동사 plays + 목적어 soccer 순서예요.",
           "reviewTag": "순서",
           "relatedWords": [
             "play",
@@ -1640,7 +1640,7 @@
       "quiz": [
         {
           "type": "mc",
-          "q": "행동을 나타내는 일반동사는 무엇일까요?",
+          "q": "행동·생각·느낌을 나타내는 일반동사는 무엇일까요?",
           "sentence": "tired · ride · teacher",
           "options": [
             "tired",
@@ -1674,7 +1674,7 @@
         {
           "type": "mc",
           "q": "다음 중 일반동사가 들어 있는 문장은 무엇일까요?",
-          "sentence": "일반동사 = 행동을 나타내는 말",
+          "sentence": "일반동사 = 행동·생각·느낌을 나타내는 말",
           "options": [
             "My teacher is kind.",
             "My friend reads books.",
@@ -1722,11 +1722,11 @@
         }
       ],
       "summary": [
-        "일반동사는 행동을 나타내요. (play · study · sleep · sing · ride)",
+        "일반동사는 행동·생각·느낌을 나타내요. (play · study · sleep · like · know)",
         "be동사는 상태나 정체를 설명해요. (am · are · is)",
         "be동사와 일반동사는 나란히 쓰지 않아요. (I am play soccer. ✗ → I play soccer. ○)"
       ],
-      "audioScript": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 실제로 하는 행동이나 동작을 나타내는 말이에요. play, study, sleep, sing, ride처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep은 행동을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 수고했어요.",
+      "audioScript": "오늘은 일반동사를 배워 볼 거예요. 일반동사는 행동, 생각, 느낌을 나타내는 말이에요. play, study, sleep, like, know처럼 말해요. I play soccer. 는 나는 축구를 해요. 라는 뜻이고, 여기서 play가 일반동사예요. 일반동사 뒤에 남는 말이 있으면 '무엇을?'이라고 물어요. play soccer에서 soccer가 목적어예요. 이번에는 be동사와 비교해 볼게요. be동사 am, are, is는 상태나 정체를 설명해요. He is happy. 는 상태를, He is a student. 는 정체를 설명해요. 일반동사 play, study, sleep, like는 행동, 생각, 느낌을 나타내요. He plays soccer. 처럼요. be동사와 일반동사는 나란히 쓰지 않아요. I am play soccer. 처럼 쓰면 안 되고, I play soccer. 처럼 일반동사만 써요. 오늘은 두 동사의 역할이 다르다는 것부터 기억해요. 수고했어요.",
       "visual": {
         "title": "색깔 문장 블록",
         "legend": [
@@ -1771,13 +1771,13 @@
         },
         "compare": [
           {
-            "title": "행동 vs 상태·정체",
+            "title": "행동·생각·느낌 vs 상태·정체",
             "arrow": "↔",
             "pairs": [
               {
                 "a": "I play soccer.",
                 "b": "I am happy.",
-                "note": "행동(일반동사) ↔ 상태·정체(be동사)"
+                "note": "행동·생각·느낌(일반동사) ↔ 상태·정체(be동사)"
               },
               {
                 "a": "She sings at night.",
@@ -2171,7 +2171,7 @@
             "stars."
           ],
           "kr": "내 친구는 별을 좋아해요.",
-          "explain": "주어 My friend + 동사 likes + 목적어 stars 순서예요. (배열 문제 — 순서가 맞으면 정답)",
+          "explain": "주어 My friend + 동사 likes + 목적어 stars 순서예요.",
           "reviewTag": "순서",
           "relatedWords": [
             "like",
@@ -2578,7 +2578,7 @@
               "g": 0
             },
             {
-              "t": "family",
+              "t": "banana",
               "g": 1
             },
             {
@@ -2590,11 +2590,11 @@
               "g": 1
             }
           ],
-          "explain": "happy는 hap·py, apple은 ap·ple로 두 덩어리예요. family는 fam·i·ly, butterfly는 but·ter·fly로 세 덩어리예요.",
+          "explain": "happy는 hap·py, apple은 ap·ple로 두 덩어리예요. banana는 ba·na·na, butterfly는 but·ter·fly로 세 덩어리예요.",
           "reviewTag": "나누기",
           "relatedWords": [
             "happy",
-            "family",
+            "banana",
             "apple",
             "butterfly"
           ]
@@ -2723,17 +2723,17 @@
         {
           "type": "blank",
           "q": "빈칸에 알맞은 조각을 골라 넣어요.",
-          "sentence": "fam / i / ___",
+          "sentence": "ba / na / ___",
           "options": [
-            "ly",
-            "li",
-            "ry"
+            "na",
+            "no",
+            "ni"
           ],
           "answer": 0,
-          "explain": "family는 fam·i·ly로 나누어 읽어요. 마지막 조각은 ly예요.",
+          "explain": "banana는 ba·na·na로 나누어 읽어요. 마지막 조각은 na예요.",
           "reviewTag": "나누기",
           "relatedWords": [
-            "family"
+            "banana"
           ]
         },
         {
@@ -2808,8 +2808,8 @@
                 "note": "3덩어리"
               },
               {
-                "a": "family",
-                "b": "fam · i · ly",
+                "a": "butterfly",
+                "b": "but · ter · fly",
                 "note": "3덩어리"
               },
               {
@@ -2924,12 +2924,12 @@
           "<b>un-</b>은 <b>반대</b>의 뜻을 더해요. happy(행복한) → unhappy(행복하지 않은)",
           "<b>re-</b>는 <b>다시</b>의 뜻을 더해요. write(쓰다) → rewrite(다시 쓰다) · do → redo(다시 하다)",
           "단어의 <b>뒤</b>에 붙어 뜻을 더하는 조각을 <b>접미사</b>라고 해요. <b>teach + er = teacher</b>",
-          "<b>-er</b>은 <b>~하는 사람</b>, <b>-ful</b>은 <b>~이 가득한</b>, <b>-less</b>는 <b>~이 없는</b>이에요.",
+          "<b>-er</b>은 <b>~하는 사람</b>, <b>-ful</b>은 <b>무엇이 가득한</b>, <b>-less</b>는 <b>무엇이 없는</b>이에요.",
           "teach → teacher(선생님) · color → colorful(색이 다채로운) · care → careless(부주의한) · help → helpful(도움이 되는)"
         ],
-        "tip": "careless는 care(조심) + less(~이 없는)로 '부주의한'이에요. 조각을 하나씩 나누어 보세요.",
-        "script": "안녕하세요. 오늘은 단어 앞뒤에 붙는 작은 조각으로 뜻을 추측하는 방법을 배워 볼 거예요. 먼저 단어 앞에 붙는 조각은 접두사예요. 단어의 앞에 붙어 뜻을 더하는 조각을 접두사라고 해요. un + happy = unhappy예요. un은 반대의 뜻을 더해요. happy는 행복한, unhappy는 행복하지 않은이에요. re는 다시의 뜻을 더해요. write는 쓰다, rewrite는 다시 쓰다예요. do에 re를 붙이면 redo, 다시 하다예요. 이번에는 단어 뒤에 붙는 조각, 접미사를 알아볼게요. 단어의 뒤에 붙어 뜻을 더하는 조각을 접미사라고 해요. teach + er = teacher예요. er은 하는 사람, ful은 이 가득한, less는 이 없는이라는 뜻이에요. teach는 가르치다, teacher는 선생님이에요. color에 ful을 붙이면 colorful, 색이 다채로운이에요. care에 less를 붙이면 careless, 부주의한이에요. help에 ful을 붙이면 helpful, 도움이 되는이에요. 모든 단어가 이 규칙대로 만들어지지는 않지만, 처음 보는 단어의 뜻을 추측할 때 아주 좋은 힌트가 돼요. 오늘은 여기까지예요. 수고했어요.",
-        "sec": 72,
+        "tip": "careless는 care(조심) + less(무엇이 없는)로 '부주의한'이에요. 조각을 하나씩 나누어 보세요.",
+        "script": "안녕하세요. 오늘은 단어 앞뒤에 붙는 작은 조각으로 뜻을 추측하는 방법을 배워 볼 거예요. 먼저 단어 앞에 붙는 조각은 접두사예요. 단어의 앞에 붙어 뜻을 더하는 조각을 접두사라고 해요. un + happy = unhappy예요. un은 반대의 뜻을 더해요. happy는 행복한, unhappy는 행복하지 않은이에요. re는 다시의 뜻을 더해요. write는 쓰다, rewrite는 다시 쓰다예요. do에 re를 붙이면 redo, 다시 하다예요. 이번에는 단어 뒤에 붙는 조각, 접미사를 알아볼게요. 단어의 뒤에 붙어 뜻을 더하는 조각을 접미사라고 해요. teach + er = teacher예요. er은 하는 사람, ful은 무엇이 가득한, less는 무엇이 없는이라는 뜻이에요. teach는 가르치다, teacher는 선생님이에요. color에 ful을 붙이면 colorful, 색이 다채로운이에요. care에 less를 붙이면 careless, 부주의한이에요. help에 ful을 붙이면 helpful, 도움이 되는이에요. 모든 단어가 이 규칙대로 만들어지지는 않지만, 처음 보는 단어의 뜻을 추측할 때 아주 좋은 힌트가 돼요. 오늘은 여기까지예요. 수고했어요.",
+        "sec": 82,
         "audioSrc": "audio/2-2.mp3"
       },
       "examples": [
@@ -3098,12 +3098,12 @@
           "q": "-ful의 뜻으로 알맞은 것은 무엇일까요?",
           "sentence": "helpful · colorful",
           "options": [
-            "~이 가득한",
-            "~이 없는",
+            "무엇이 가득한",
+            "무엇이 없는",
             "~하는 사람"
           ],
           "answer": 0,
-          "explain": "-ful은 '~이 가득한'이라는 뜻을 더해요. 그래서 helpful은 '도움이 되는'이에요.",
+          "explain": "-ful은 '무엇이 가득한'이라는 뜻을 더해요. 그래서 helpful은 '도움이 되는'이에요.",
           "reviewTag": "접미사",
           "relatedWords": [
             "helpful",
@@ -3256,7 +3256,7 @@
             "is",
             "careless."
           ],
-          "explain": "주어 My sister + be동사 is + care에 -less가 붙은 careless 순서예요. -less는 '~이 없는'이라는 뜻을 더해요. My sister is careless. = 내 여동생은 부주의해요.",
+          "explain": "주어 My sister + be동사 is + care에 -less가 붙은 careless 순서예요. -less는 '무엇이 없는'이라는 뜻을 더해요. My sister is careless. = 내 여동생은 부주의해요.",
           "reviewTag": "접미사",
           "relatedWords": [
             "careless"
@@ -3266,9 +3266,9 @@
       "summary": [
         "단어 앞에 붙는 조각은 접두사, 뒤에 붙는 조각은 접미사예요.",
         "un-은 반대, re-는 다시라는 뜻을 더해요. (unhappy · rewrite · redo)",
-        "-er은 ~하는 사람, -ful은 ~이 가득한, -less는 ~이 없는이에요. (teacher · colorful · careless)"
+        "-er은 ~하는 사람, -ful은 무엇이 가득한, -less는 무엇이 없는이에요. (teacher · colorful · careless)"
       ],
-      "audioScript": "안녕하세요. 오늘은 단어 앞뒤에 붙는 작은 조각으로 뜻을 추측하는 방법을 배워 볼 거예요. 먼저 단어 앞에 붙는 조각은 접두사예요. 단어의 앞에 붙어 뜻을 더하는 조각을 접두사라고 해요. un + happy = unhappy예요. un은 반대의 뜻을 더해요. happy는 행복한, unhappy는 행복하지 않은이에요. re는 다시의 뜻을 더해요. write는 쓰다, rewrite는 다시 쓰다예요. do에 re를 붙이면 redo, 다시 하다예요. 이번에는 단어 뒤에 붙는 조각, 접미사를 알아볼게요. 단어의 뒤에 붙어 뜻을 더하는 조각을 접미사라고 해요. teach + er = teacher예요. er은 하는 사람, ful은 이 가득한, less는 이 없는이라는 뜻이에요. teach는 가르치다, teacher는 선생님이에요. color에 ful을 붙이면 colorful, 색이 다채로운이에요. care에 less를 붙이면 careless, 부주의한이에요. help에 ful을 붙이면 helpful, 도움이 되는이에요. 모든 단어가 이 규칙대로 만들어지지는 않지만, 처음 보는 단어의 뜻을 추측할 때 아주 좋은 힌트가 돼요. 오늘은 여기까지예요. 수고했어요.",
+      "audioScript": "안녕하세요. 오늘은 단어 앞뒤에 붙는 작은 조각으로 뜻을 추측하는 방법을 배워 볼 거예요. 먼저 단어 앞에 붙는 조각은 접두사예요. 단어의 앞에 붙어 뜻을 더하는 조각을 접두사라고 해요. un + happy = unhappy예요. un은 반대의 뜻을 더해요. happy는 행복한, unhappy는 행복하지 않은이에요. re는 다시의 뜻을 더해요. write는 쓰다, rewrite는 다시 쓰다예요. do에 re를 붙이면 redo, 다시 하다예요. 이번에는 단어 뒤에 붙는 조각, 접미사를 알아볼게요. 단어의 뒤에 붙어 뜻을 더하는 조각을 접미사라고 해요. teach + er = teacher예요. er은 하는 사람, ful은 무엇이 가득한, less는 무엇이 없는이라는 뜻이에요. teach는 가르치다, teacher는 선생님이에요. color에 ful을 붙이면 colorful, 색이 다채로운이에요. care에 less를 붙이면 careless, 부주의한이에요. help에 ful을 붙이면 helpful, 도움이 되는이에요. 모든 단어가 이 규칙대로 만들어지지는 않지만, 처음 보는 단어의 뜻을 추측할 때 아주 좋은 힌트가 돼요. 오늘은 여기까지예요. 수고했어요.",
       "visual": {
         "title": "색깔 단어 조각",
         "legend": [
@@ -4560,18 +4560,18 @@
         {
           "type": "choice",
           "q": "다음 중 소리 덩어리가 세 개인 단어는 무엇일까요?",
-          "sentence": "beautiful · tired · happy",
+          "sentence": "beautiful · book · happy",
           "options": [
             "beautiful",
-            "tired",
+            "book",
             "happy"
           ],
           "answer": 0,
-          "explain": "beautiful은 beau·ti·ful, 세 덩어리예요. tired는 한 덩어리, happy는 두 덩어리예요.",
+          "explain": "beautiful은 beau·ti·ful, 세 덩어리예요. book은 한 덩어리, happy는 두 덩어리예요.",
           "reviewTag": "나누기",
           "relatedWords": [
             "beautiful",
-            "tired",
+            "book",
             "happy"
           ]
         },

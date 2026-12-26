@@ -2341,7 +2341,8 @@
       '</div>' +
       '<div class="track-head" data-testid="track-core"><span class="track-kicker">정규 5단원</span><span class="track-sub">한 세트 5문항 · 4개 이상 맞히면 통과</span></div>';
     mathCoreUnits().forEach(function (u) { h += mathUnitCardHTML(u); });
-    h += '<div class="track-head" data-testid="track-bridge"><span class="track-kicker">브릿지·약점 보강</span><span class="track-sub">기존 기초 5유형 ' + (all.total - coreTotal) + '문항 · 언제든 열려 있어요</span></div>';
+    h += '<div class="track-head" data-testid="track-bridge"><span class="track-kicker">브릿지·약점 보강</span><span class="track-sub">기존 기초 5유형 ' + (all.total - coreTotal) + '문항 · 언제든 열려 있어요</span></div>' +
+      '<p class="track-note" data-testid="bridge-order-note">정규 1단원(소인수분해) 전에 <b>보강 1번 정수 부호 → 보강 2번 거듭제곱</b>을 먼저 보면 좋아요</p>';
     mathBridgeUnits().forEach(function (u) { h += mathUnitCardHTML(u); });
     h += '<p class="math-foot">수학 문제는 영어 진도(eaw_done_)·XP(eaw_xp)·4주차 잠금과 섞이지 않게 <b>eaw_math_*</b>에 따로 저장돼요. 한 세트는 ' + MATH_SET_SIZE + '문제이고, <b>4개 이상 맞히면 통과</b>해요. 통과하면 다음 세트·다음 단원이 열리고, 미달하면 약점 보강 카드를 보고 다른 문제로 다시 도전해요.</p>';
     return h + '</div>';
