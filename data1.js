@@ -162,11 +162,11 @@
           "q": "다음 중 목적어가 없는 문장은 무엇일까요?",
           "sentence": "Jihun reads a book. · Sujin eats apples. · Minho runs.",
           "options": [
-            "Jihun reads a book.",
             "Sujin eats apples.",
-            "Minho runs."
+            "Minho runs.",
+            "Jihun reads a book."
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "Minho runs.는 '민호는 달려요'로 동사 뒤에 남는 말이 없어 목적어가 없어요. Jihun reads a book.의 a book과 Sujin eats apples.의 apples는 목적어예요.",
           "reviewTag": "목적어 찾기",
           "relatedWords": [
@@ -219,10 +219,10 @@
           "sentence": "Sujin reads two books.",
           "options": [
             "Sujin",
-            "reads",
-            "two books"
+            "two books",
+            "reads"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "'읽다'라는 행동을 나타내는 reads가 동사예요. Sujin은 주어, two books는 목적어예요.",
           "reviewTag": "동사 찾기",
           "relatedWords": [
@@ -235,11 +235,11 @@
           "q": "다음 문장에서 주어를 찾아보세요.",
           "sentence": "My brother likes apples.",
           "options": [
+            "apples",
             "My brother",
-            "likes",
-            "apples"
+            "likes"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "누가 사과를 좋아하는지 알려 주는 My brother가 주어예요. likes는 동사, apples는 목적어예요.",
           "reviewTag": "주어 찾기",
           "relatedWords": [
@@ -268,8 +268,8 @@
           "q": "다음 문장에서 목적어를 찾아보세요.",
           "sentence": "Minho likes apples.",
           "options": [
-            "Minho",
             "likes",
+            "Minho",
             "apples"
           ],
           "answer": 2,
@@ -573,11 +573,11 @@
           "q": "빈칸에 알맞은 말은 무엇일까요? (자전거)",
           "sentence": "I like my new ___.",
           "options": [
-            "bike",
+            "book",
             "dog",
-            "book"
+            "bike"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'자전거'는 bike예요. I like my new bike. = 나는 내 새 자전거를 좋아해요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -591,11 +591,11 @@
           "q": "빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "I read three ___ at school.",
           "options": [
-            "books",
+            "bookes",
             "book",
-            "bookes"
+            "books"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "three처럼 둘 이상이면 복수형 books를 써요. I read three books at school. = 나는 학교에서 책 세 권을 읽어요.",
           "reviewTag": "복수형",
           "relatedWords": [
@@ -610,8 +610,8 @@
           "noun": "Minho",
           "options": [
             "He",
-            "She",
-            "It"
+            "It",
+            "She"
           ],
           "answer": 0,
           "explain": "남자 한 명(Minho)은 He로 받아요. Minho likes dogs. → He likes dogs.",
@@ -626,11 +626,11 @@
           "q": "1-1 복습: My friend reads a book.에서 '읽다'를 뜻하는 단어는 무엇일까요?",
           "sentence": "My friend reads a book.",
           "options": [
-            "read",
+            "apple",
             "book",
-            "apple"
+            "read"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'읽다'는 read예요. My friend reads a book. = 내 친구는 책을 읽어요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -645,11 +645,11 @@
           "q": "빈칸에 알맞은 대명사는 무엇일까요?",
           "sentence": "Daeun and Sujin like apples. → ___ like apples.",
           "options": [
-            "He",
+            "They",
             "She",
-            "They"
+            "He"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "여러 명(Daeun and Sujin)은 They로 받아요. → They like apples.",
           "reviewTag": "대명사",
           "relatedWords": [
@@ -662,10 +662,10 @@
           "sentence": "dog → ___ (둘 이상)",
           "options": [
             "two dog",
-            "two dogs",
-            "two doges"
+            "two doges",
+            "two dogs"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "dog의 복수형은 dogs예요. 보통 -s를 붙여요.",
           "reviewTag": "복수형",
           "relatedWords": [
@@ -677,11 +677,11 @@
           "q": "다음 중 복수형이 바르게 된 것은 무엇일까요?",
           "sentence": "bus → ___",
           "options": [
-            "buss",
             "buses",
-            "busies"
+            "busies",
+            "buss"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "s로 끝나는 bus에는 -es를 붙여 buses가 돼요. bus → buses.",
           "reviewTag": "복수형",
           "relatedWords": []
@@ -1050,11 +1050,11 @@
           "type": "choice",
           "q": "주어와 be동사를 바르게 짝지은 것은 무엇일까요?",
           "options": [
+            "He – am",
             "We – is",
-            "They – are",
-            "He – am"
+            "They – are"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "They에는 are를 써요. We에는 are, He에는 is가 와요.",
           "reviewTag": "주어",
           "relatedWords": [
@@ -1068,8 +1068,8 @@
           "sentence": "My friend ___ kind.",
           "options": [
             "is",
-            "am",
-            "are"
+            "are",
+            "am"
           ],
           "answer": 0,
           "explain": "친구 한 명에는 is를 써요. My friend is kind. = 내 친구는 친절해요.",
@@ -1101,11 +1101,11 @@
           "q": "빈칸에 알맞은 be동사는 무엇일까요?",
           "sentence": "Jihun and Minho ___ tired.",
           "options": [
-            "is",
             "am",
-            "are"
+            "are",
+            "is"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "두 사람이 주어라서 are를 써요. Jihun and Minho are tired. = 지훈이와 민호는 피곤해요.",
           "reviewTag": "be동사",
           "relatedWords": [
@@ -1149,11 +1149,11 @@
           "q": "1-2 복습: '학교'를 뜻하는 단어는 무엇일까요?",
           "sentence": "student · school · class",
           "options": [
-            "school",
             "class",
+            "school",
             "book"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'학교'는 school이에요. class는 '반 · 수업'이라는 뜻이에요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -1168,11 +1168,11 @@
           "q": "빈칸에 알맞은 be동사는 무엇일까요?",
           "sentence": "My sister ___ tired.",
           "options": [
+            "is",
             "are",
-            "am",
-            "is"
+            "am"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "한 사람(My sister)에는 is를 써요. My sister is tired. = 내 여동생은 피곤해요.",
           "reviewTag": "be동사",
           "relatedWords": [
@@ -1185,8 +1185,8 @@
           "sentence": "The dogs ___ cute.",
           "options": [
             "are",
-            "am",
-            "is"
+            "is",
+            "am"
           ],
           "answer": 0,
           "explain": "여러 마리(The dogs)에는 are를 써요. The dogs are cute.",
@@ -1201,11 +1201,11 @@
           "q": "빈칸에 알맞은 be동사는 무엇일까요?",
           "sentence": "My teacher ___ happy.",
           "options": [
-            "is",
+            "are",
             "am",
-            "are"
+            "is"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "한 사람(My teacher)에는 is를 써요. My teacher is happy.",
           "reviewTag": "be동사",
           "relatedWords": [
@@ -1218,11 +1218,11 @@
           "q": "다음 중 바르게 쓴 문장은 무엇일까요?",
           "sentence": "They is tired. · We are happy. · He are kind.",
           "options": [
-            "They is tired.",
             "We are happy.",
+            "They is tired.",
             "He are kind."
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "We에는 are를 써요. They에는 are(They are tired.), He에는 is(He is kind.)를 써요.",
           "reviewTag": "be동사",
           "relatedWords": [
@@ -1576,10 +1576,10 @@
           "q": "다음 문장의 중심 동사는 be동사일까요, 일반동사일까요?",
           "sentence": "My sister plays soccer.",
           "options": [
-            "be동사",
-            "일반동사"
+            "일반동사",
+            "be동사"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "plays는 '하다'라는 행동을 나타내는 일반동사예요.",
           "reviewTag": "일반동사",
           "relatedWords": [
@@ -1592,11 +1592,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (자다)",
           "sentence": "We ___ at night.",
           "options": [
-            "sleep",
             "run",
-            "read"
+            "read",
+            "sleep"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'자다'는 sleep이에요. We sleep at night. = 우리는 밤에 자요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -1610,8 +1610,8 @@
           "sentence": "The students ___ sad.",
           "options": [
             "are",
-            "am",
-            "is"
+            "is",
+            "am"
           ],
           "answer": 0,
           "explain": "여러 명(The students)에는 are를 써요. The students are sad.",
@@ -1644,9 +1644,9 @@
           "q": "행동·생각·느낌을 나타내는 일반동사는 무엇일까요?",
           "sentence": "tired · ride · teacher",
           "options": [
-            "tired",
+            "teacher",
             "ride",
-            "teacher"
+            "tired"
           ],
           "answer": 1,
           "explain": "ride(타다)는 행동을 나타내는 일반동사예요. tired는 상태를 설명하는 말, teacher는 명사예요.",
@@ -1661,10 +1661,10 @@
           "sentence": "be동사 = am · is · are",
           "options": [
             "My friends sing songs.",
-            "My dog is cute.",
-            "We ride bikes."
+            "We ride bikes.",
+            "My dog is cute."
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "My dog is cute.의 is는 be동사예요. 나머지 문장에는 일반동사 sing, ride가 들어 있어요.",
           "reviewTag": "be동사",
           "relatedWords": [
@@ -1678,10 +1678,10 @@
           "sentence": "일반동사 = 행동·생각·느낌을 나타내는 말",
           "options": [
             "My teacher is kind.",
-            "My friend reads books.",
-            "The students are happy."
+            "The students are happy.",
+            "My friend reads books."
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "My friend reads books.의 reads는 책을 읽는 행동을 나타내는 일반동사예요.",
           "reviewTag": "일반동사",
           "relatedWords": [
@@ -1693,11 +1693,11 @@
           "q": "빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "My friends ___ soccer every day.",
           "options": [
-            "play",
             "am",
+            "play",
             "is"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "여러 명(My friends)이 주어라서 동사의 원래 모양 play를 써요. am, is는 be동사라서 함께 쓰지 않아요. My friends play soccer every day. = 내 친구들은 매일 축구를 해요.",
           "reviewTag": "일반동사",
           "relatedWords": [
@@ -2116,11 +2116,11 @@
           "type": "choice",
           "q": "다음 중 세 가지 뼈대에 맞지 않는 문장은 무엇일까요?",
           "options": [
-            "They like flowers.",
+            "My dog am cute.",
             "My friend is kind.",
-            "My dog am cute."
+            "They like flowers."
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "주어와 be동사의 짝이 맞지 않아요. My dog is cute.처럼 is를 써야 해요.",
           "reviewTag": "동사",
           "relatedWords": [
@@ -2134,11 +2134,11 @@
           "q": "1-4 복습: 빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "My brothers ___ English.",
           "options": [
-            "study",
             "is",
+            "study",
             "am"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "여러 명이 주어라서 일반동사 study를 써요. be동사는 함께 쓰지 않아요.",
           "reviewTag": "동사",
           "relatedWords": [
@@ -2150,11 +2150,11 @@
           "q": "빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "We ___ a letter.",
           "options": [
-            "read",
             "am",
+            "read",
             "is"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'읽다'는 일반동사 read예요. 여러 명(We)이 주어라도 동사의 원래 모양 read를 써요. am, is는 be동사라서 함께 쓰지 않아요. We read a letter. = 우리는 편지를 읽어요.",
           "reviewTag": "동사",
           "relatedWords": [
@@ -2203,11 +2203,11 @@
           "q": "다음 문장에서 목적어는 무엇일까요?",
           "sentence": "Jihun likes cameras.",
           "options": [
-            "Jihun",
+            "cameras",
             "likes",
-            "cameras"
+            "Jihun"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "Jihun(주어) + likes(동사) + cameras(목적어) 구조예요. '무엇을' 좋아하는지 알려 주는 cameras가 목적어예요.",
           "reviewTag": "목적어",
           "relatedWords": [
@@ -2237,8 +2237,8 @@
           "sentence": "We ___ parks every day.",
           "options": [
             "like",
-            "is",
-            "am"
+            "am",
+            "is"
           ],
           "answer": 0,
           "explain": "'좋아하다'는 일반동사 like를 써요. is, am은 be동사라서 함께 쓰지 않아요.",
@@ -2622,11 +2622,11 @@
           "q": "다음 중 소리 덩어리가 세 개인 단어는 무엇일까요?",
           "sentence": "animal · happy · book",
           "options": [
-            "animal",
+            "book",
             "happy",
-            "book"
+            "animal"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "animal은 an·i·mal, 세 덩어리예요. happy는 두 덩어리, book은 한 덩어리예요.",
           "reviewTag": "나누기",
           "relatedWords": [
@@ -2640,11 +2640,11 @@
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (동물)",
           "sentence": "The ___ is very big.",
           "options": [
+            "book",
             "animal",
-            "family",
-            "book"
+            "family"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "동물을 뜻하는 animal이 알맞아요. The animal is very big. = 그 동물은 아주 커요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -2676,11 +2676,11 @@
           "q": "1-1 복습: My friend reads two books.에서 주어는 무엇일까요?",
           "sentence": "My friend reads two books.",
           "options": [
+            "two books",
             "My friend",
-            "reads",
-            "two books"
+            "reads"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "누가 읽는지 알려 주는 My friend가 주어예요. reads는 동사, two books는 목적어예요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -2695,11 +2695,11 @@
           "q": "소리 덩어리(음절)를 세는 방법으로 알맞은 것은 무엇일까요?",
           "sentence": "apple = ap · ple",
           "options": [
+            "단어의 뜻을 센다",
             "글자 수를 센다",
-            "손뼉을 치며 소리가 나는 덩어리를 센다",
-            "단어의 뜻을 센다"
+            "손뼉을 치며 소리가 나는 덩어리를 센다"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "음절은 발음할 때 만들어지는 소리의 덩어리예요. 손뼉을 치며 소리마다 세어 보세요.",
           "reviewTag": "음절",
           "relatedWords": [
@@ -2711,11 +2711,11 @@
           "q": "animal을 소리 덩어리로 나눈 것은 무엇일까요?",
           "sentence": "animal",
           "options": [
+            "a / nimal",
             "an / i / mal",
-            "ani / mal",
-            "a / nimal"
+            "ani / mal"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "animal은 an·i·mal, 세 덩어리로 읽어요.",
           "reviewTag": "나누기",
           "relatedWords": [
@@ -2727,11 +2727,11 @@
           "q": "빈칸에 알맞은 조각을 골라 넣어요.",
           "sentence": "ba / na / ___",
           "options": [
-            "na",
+            "ni",
             "no",
-            "ni"
+            "na"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "banana는 ba·na·na로 나누어 읽어요. 마지막 조각은 na예요.",
           "reviewTag": "나누기",
           "relatedWords": [
@@ -2743,11 +2743,11 @@
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (가족)",
           "sentence": "가족 = ___",
           "options": [
-            "family",
             "animal",
+            "family",
             "butterfly"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "family는 '가족'이라는 뜻이에요. animal은 동물, butterfly는 나비예요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -3118,11 +3118,11 @@
           "q": "빈칸에 알맞은 조각을 골라 넣어요.",
           "sentence": "colorful = color + ___",
           "options": [
-            "ful",
             "less",
-            "er"
+            "er",
+            "ful"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "color에 ful을 붙이면 colorful, '색이 다채로운'이 돼요.",
           "reviewTag": "접미사",
           "relatedWords": [
@@ -3134,11 +3134,11 @@
           "q": "빈칸에 알맞은 조각을 골라 넣어요. (다시 하다)",
           "sentence": "redo = ___ + do",
           "options": [
-            "re",
             "un",
+            "re",
             "less"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "re는 '다시'라는 뜻이에요. re + do = redo, '다시 하다'예요.",
           "reviewTag": "접미사",
           "relatedWords": [
@@ -3151,11 +3151,11 @@
           "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
           "sentence": "The students ___ kind.",
           "options": [
-            "is",
             "are",
-            "am"
+            "am",
+            "is"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "여러 명(The students)에는 are를 써요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -3187,10 +3187,10 @@
           "sentence": "helpful · redo · colorful",
           "options": [
             "helpful",
-            "redo",
-            "colorful"
+            "colorful",
+            "redo"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "redo는 앞에 re-가 붙은 접두사 단어예요. helpful·colorful은 뒤에 -ful이 붙은 접미사 단어예요.",
           "reviewTag": "접두사",
           "relatedWords": [
@@ -3204,11 +3204,11 @@
           "q": "rewrite의 뜻은 무엇일까요?",
           "sentence": "rewrite",
           "options": [
-            "다시 쓰다",
             "부주의한",
+            "다시 쓰다",
             "도움이 되는"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "re-는 '다시'라는 뜻을 더해요. 그래서 rewrite는 '다시 쓰다'예요.",
           "reviewTag": "접두사",
           "relatedWords": [
@@ -3221,10 +3221,10 @@
           "sentence": "rewrite = re + ___",
           "options": [
             "read",
-            "write",
-            "ride"
+            "ride",
+            "write"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "re + write = rewrite예요. re-는 '다시'라는 뜻을 더해요.",
           "reviewTag": "접두사",
           "relatedWords": [
@@ -3237,8 +3237,8 @@
           "sentence": "My brother is ___.",
           "options": [
             "careless",
-            "colorful",
-            "helpful"
+            "helpful",
+            "colorful"
           ],
           "answer": 0,
           "explain": "care + less = careless, '부주의한'이에요.",
@@ -3600,10 +3600,10 @@
           "sentence": "My dog walks slowly.",
           "options": [
             "My dog",
-            "walks",
-            "slowly"
+            "slowly",
+            "walks"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "slowly는 어떻게 걷는지 설명하는 부사예요. walks는 동사, My dog은 주어예요.",
           "reviewTag": "부사",
           "relatedWords": [
@@ -3636,11 +3636,11 @@
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (큰)",
           "sentence": "My school is ___.",
           "options": [
+            "quickly",
             "big",
-            "walk",
-            "quickly"
+            "walk"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "학교의 크기를 설명하는 상태나 성질을 나타내는 말 big이 알맞아요.",
           "reviewTag": "상태·성질",
           "relatedWords": [
@@ -3656,11 +3656,11 @@
           "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
           "sentence": "My dog ___ cute.",
           "options": [
-            "are",
+            "is",
             "am",
-            "is"
+            "are"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "한 마리(My dog)에는 is를 써요.",
           "reviewTag": "동사",
           "relatedWords": [
@@ -3692,9 +3692,9 @@
           "q": "다음 중 명사는 무엇일까요?",
           "sentence": "quickly · tree · walk",
           "options": [
-            "quickly",
+            "walk",
             "tree",
-            "walk"
+            "quickly"
           ],
           "answer": 1,
           "explain": "tree는 나무라는 이름이라서 명사예요. quickly는 부사, walk는 동사예요.",
@@ -3710,11 +3710,11 @@
           "q": "문장에서 명사를 찾아보세요.",
           "sentence": "My friend runs quickly.",
           "options": [
-            "friend",
             "runs",
-            "quickly"
+            "quickly",
+            "friend"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "friend는 사람의 이름이라서 명사예요. runs는 동사, quickly는 부사예요.",
           "reviewTag": "명사",
           "relatedWords": [
@@ -3746,11 +3746,11 @@
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (작은)",
           "sentence": "My friends are ___.",
           "options": [
-            "small",
             "walk",
+            "small",
             "quickly"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'작은'은 small이에요. My friends are small. = 내 친구들은 작아요.",
           "reviewTag": "상태·성질",
           "relatedWords": [
@@ -4071,11 +4071,11 @@
           "q": "문맥을 보고 excited의 뜻을 골라 보세요.",
           "sentence": "We play soccer. We are excited.",
           "options": [
-            "신이 난",
             "목이 마른",
-            "졸린"
+            "졸린",
+            "신이 난"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "축구를 해서 기분이 좋은 상황이에요. 그래서 excited는 '신이 난'이에요. We are excited. = 우리는 신이 나요.",
           "reviewTag": "문맥",
           "relatedWords": [
@@ -4103,11 +4103,11 @@
           "q": "문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요. (추운)",
           "sentence": "My hands are ___.",
           "options": [
-            "cold",
+            "excited",
             "sleepy",
-            "excited"
+            "cold"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "손이 차가운 상황이니까 cold, '추운'이 알맞아요.",
           "reviewTag": "문맥",
           "relatedWords": [
@@ -4172,11 +4172,11 @@
           "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣어요.",
           "sentence": "My friends ___ happy.",
           "options": [
-            "are",
             "am",
+            "are",
             "is"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "여러 명(My friends)에는 are를 써요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -4190,11 +4190,11 @@
           "q": "모르는 단어의 뜻을 찾는 방법으로 가장 좋은 것은 무엇일까요?",
           "sentence": "문맥 · 힌트",
           "options": [
-            "철자를 외운다",
             "앞뒤 문장의 힌트를 찾는다",
-            "첫 글자만 본다"
+            "첫 글자만 본다",
+            "철자를 외운다"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "문맥은 단어가 쓰인 앞뒤 상황과 문장의 흐름이에요. 앞뒤 문장에서 힌트를 찾으면 뜻을 짐작할 수 있어요.",
           "reviewTag": "문맥",
           "relatedWords": [
@@ -4206,11 +4206,11 @@
           "q": "문맥을 보고 thirsty의 뜻을 골라 보세요.",
           "sentence": "I play soccer. I am thirsty.",
           "options": [
-            "목이 마른",
             "졸린",
+            "목이 마른",
             "신이 난"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "축구를 하고 나서 물이 필요한 상황이니까 thirsty는 '목이 마른'이에요. I am thirsty. = 나는 목이 말라요.",
           "reviewTag": "문맥",
           "relatedWords": [
@@ -4223,8 +4223,8 @@
           "sentence": "The baby is ___.",
           "options": [
             "sleepy",
-            "hungry",
-            "cold"
+            "cold",
+            "hungry"
           ],
           "answer": 0,
           "explain": "자려고 하는 아기에게는 sleepy, '졸린'이 알맞아요.",
@@ -4240,11 +4240,11 @@
           "q": "문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요. (배고픈)",
           "sentence": "My brother is ___. He eats an apple.",
           "options": [
-            "hungry",
             "sleepy",
-            "excited"
+            "excited",
+            "hungry"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "사과를 먹는 상황이니까 hungry, '배고픈'이 알맞아요.",
           "reviewTag": "힌트",
           "relatedWords": [
@@ -4431,7 +4431,7 @@
         ],
         "tip": "이 네 가지 방법을 기억하면 앞으로 더 어려운 단어를 만나도 자신 있게 도전할 수 있어요.",
         "script": "안녕하세요. 2주차 마지막 시간이에요. 지금까지 배운 네 가지 단어 탐험 기술을 모두 모아 볼게요. 첫째, 단어 나누기예요. 긴 단어를 소리 덩어리로 읽어요. ba·na·na, com·pu·ter처럼요. 둘째, 접두사와 접미사예요. 단어 앞뒤 조각으로 뜻을 추측해요. un + happy, teach + er처럼요. 셋째, 단어의 역할이에요. 명사, 동사, 상태나 성질을 나타내는 말, 부사로 나누고, 넷째, 문맥으로 뜻을 찾아요. The friendly teacher helps the student. 는 친절한 선생님이 학생을 도와줘요라는 뜻이에요. 여기서 friendly는 teacher가 어떤지 설명하는 상태나 성질을 나타내는 말이고, helps는 행동을 나타내는 동사예요. We carefully read a book. 에서 carefully는 읽는 방법을 설명하는 부사예요. 모르는 단어가 나오면 소리, 조각, 역할, 문맥 순서로 살펴보면 처음 보는 단어도 뜻을 짐작할 수 있어요. 참, The friendly teacher helps the student의 helps처럼, help 뒤에 s가 붙는 건 나나 너가 아닌 한 명을 가리킬 때 쓰는 모양이에요. 4-1에서 자세히 배우니까 오늘은 뜻만 알아 두세요. 오늘은 여기까지예요. 수고했어요.",
-        "sec": 85,
+        "sec": 86,
         "audioSrc": "audio/2-5.mp3"
       },
       "examples": [
@@ -4624,11 +4624,11 @@
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (발견하다)",
           "sentence": "I ___ a small park.",
           "options": [
-            "discover",
             "explore",
-            "carefully"
+            "carefully",
+            "discover"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "처음으로 찾아낸다는 뜻이니까 discover, '발견하다'가 알맞아요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -4642,11 +4642,11 @@
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (탐험하다)",
           "sentence": "The students ___ the park.",
           "options": [
-            "explore",
             "discover",
+            "explore",
             "different"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "공원을 둘러보며 살핀다는 뜻이니까 explore가 알맞아요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -4660,11 +4660,11 @@
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (중요한)",
           "sentence": "This sentence is ___.",
           "options": [
-            "important",
             "friendly",
-            "carefully"
+            "carefully",
+            "important"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "문장이 어떤지 설명하는 상태나 성질을 나타내는 말 important가 알맞아요.",
           "reviewTag": "역할",
           "relatedWords": [
@@ -4696,11 +4696,11 @@
           "q": "2-4 복습: 문맥을 보고 빈칸에 알맞은 단어를 골라 넣어요.",
           "sentence": "My dog is ___. It drinks water.",
           "options": [
-            "thirsty",
             "happy",
-            "tired"
+            "tired",
+            "thirsty"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "물을 마시는 상황이니까 목이 마른, thirsty가 알맞아요.",
           "reviewTag": "문맥",
           "relatedWords": [
@@ -4716,11 +4716,11 @@
           "q": "문맥을 보고 friendly의 뜻을 골라 보세요.",
           "sentence": "Amy is friendly. She is kind.",
           "options": [
-            "친절한",
+            "다른",
             "중요한",
-            "다른"
+            "친절한"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "뒤 문장 She is kind.에서 kind가 '친절한'이라는 힌트를 줘요. 그래서 friendly는 '친절한'이에요.",
           "reviewTag": "문맥",
           "relatedWords": [
@@ -4768,8 +4768,8 @@
           "sentence": "The boy is ___.",
           "options": [
             "friendly",
-            "carefully",
-            "important"
+            "important",
+            "carefully"
           ],
           "answer": 0,
           "explain": "소년이 어떤지 설명하는 friendly가 알맞아요. carefully는 부사예요.",

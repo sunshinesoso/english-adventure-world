@@ -166,11 +166,11 @@
           "q": "다음 중 3인칭 단수 주어 뒤에 알맞은 동사 모양은 무엇일까요?",
           "sentence": "Mina ___ the letter.",
           "options": [
-            "reads",
+            "reades",
             "read",
-            "reades"
+            "reads"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Mina는 한 사람(3인칭 단수)이라서 read에 -s를 붙인 reads를 써요. reades처럼 -es를 붙이지 않아요. Mina reads the letter. = 미나는 편지를 읽어요.",
           "reviewTag": "3인칭 단수",
           "relatedWords": [
@@ -184,10 +184,10 @@
           "sentence": "My sister ___ every day.",
           "options": [
             "go",
-            "goes",
-            "gos"
+            "gos",
+            "goes"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "My sister는 한 사람이고 go는 o로 끝나서 -es를 붙여 goes로 써요. My sister goes every day. = 내 누나는 매일 가요.",
           "reviewTag": "동사 변화",
           "relatedWords": [
@@ -199,11 +199,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "The baby ___ every day.",
           "options": [
-            "crys",
             "cryes",
-            "cries"
+            "cries",
+            "crys"
           ],
-          "answer": 2,
+          "answer": 1,
           "explain": "cry는 자음 + y라서 y를 i로 바꾸고 -es를 붙여 cries로 써요. The baby cries every day. = 그 아기는 매일 울어요.",
           "reviewTag": "동사 변화",
           "relatedWords": [
@@ -214,11 +214,11 @@
           "type": "choice",
           "q": "다음 중 바르게 쓴 문장은 무엇일까요?",
           "options": [
-            "He have a bike.",
             "He has a bike.",
-            "He haves a bike."
+            "He haves a bike.",
+            "He have a bike."
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "have는 3인칭 단수 주어 뒤에서 has로 바뀌어요. He has a bike. = 그는 자전거가 있어요. haves처럼 -s를 붙이지 않아요.",
           "reviewTag": "동사 변화",
           "relatedWords": [
@@ -272,7 +272,7 @@
             "his",
             "homework."
           ],
-          "kr": "리 형은 숙제를 해요.",
+          "kr": "우리 형은 숙제를 해요.",
           "explain": "주어 My brother + 동사 does + 목적어 his homework 순서예요. do는 o로 끝나서 does로 바뀌어요. 뜻: 내 형은 숙제를 해요.",
           "reviewTag": "순서",
           "relatedWords": [
@@ -304,11 +304,11 @@
           "q": "빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "She ___ her computer.",
           "options": [
-            "fix",
             "fixes",
+            "fix",
             "fixs"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "She는 한 사람(3인칭 단수)이라서 fix가 fixes로 바뀌어요. fix는 x로 끝나서 -es를 붙여요. She fixes her computer. = 그녀는 컴퓨터를 고쳐요.",
           "reviewTag": "3인칭 단수",
           "relatedWords": [
@@ -336,11 +336,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "My brother ___ a bike.",
           "options": [
+            "haves",
             "has",
-            "have",
-            "haves"
+            "have"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "have는 3인칭 단수 주어 뒤에서 has로 바뀌어요. My brother has a bike. = 내 형은 자전거가 있어요.",
           "reviewTag": "동사 변화",
           "relatedWords": [
@@ -373,7 +373,7 @@
             "a",
             "ball."
           ],
-          "kr": "리 개는 공을 잡아요.",
+          "kr": "우리 개는 공을 잡아요.",
           "explain": "주어 My dog + 동사 catches + 목적어 a ball 순서예요. 뜻: 우리 개는 공을 잡아요.",
           "reviewTag": "동사 변화",
           "relatedWords": [
@@ -675,11 +675,11 @@
           "type": "choice",
           "q": "다음 중 be동사 부정문으로 알맞은 것은 무엇일까요?",
           "options": [
+            "She not late.",
             "She isn't late.",
-            "She aren't late.",
-            "She not late."
+            "She aren't late."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "She에는 is를 쓰니까 is not을 줄인 isn't를 써요. She isn't late. = 그녀는 늦지 않았어요.",
           "reviewTag": "부정문",
           "relatedWords": [
@@ -691,11 +691,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "I ___ not ready.",
           "options": [
-            "am",
             "is",
+            "am",
             "are"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "I에는 am을 써요. I am not ready. = 나는 준비되지 않았어요.",
           "reviewTag": "be동사",
           "relatedWords": [
@@ -707,11 +707,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "___ your teacher free today?",
           "options": [
+            "Am",
             "Is",
-            "Are",
-            "Am"
+            "Are"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "your teacher는 한 사람이라서 Is로 시작해요. Is your teacher free today? = 네 선생님은 오늘 한가해요?",
           "reviewTag": "의문문",
           "relatedWords": [
@@ -723,11 +723,11 @@
           "q": "다음 질문에 알맞은 대답은 무엇일까요?",
           "sentence": "Are they tired?",
           "options": [
-            "No, they aren't.",
+            "No, he isn't.",
             "No, they isn't.",
-            "No, he isn't."
+            "No, they aren't."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Are they ~?로 여러 명을 물었으니까 No, they aren't.로 대답해요. = 아니, 피곤하지 않아.",
           "reviewTag": "의문문",
           "relatedWords": [
@@ -777,7 +777,7 @@
             "sentence",
             "right?"
           ],
-          "kr": " 문장은 맞아?",
+          "kr": "네 문장은 맞아?",
           "explain": "be동사 의문문은 be동사를 주어 앞으로 보내요. Is + your sentence + right? 순서예요. 뜻: 네 문장은 맞아?",
           "reviewTag": "순서",
           "relatedWords": [
@@ -808,8 +808,8 @@
           "q": "빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "My sister ___ not ready.",
           "options": [
-            "are",
             "am",
+            "are",
             "is"
           ],
           "answer": 2,
@@ -825,8 +825,8 @@
           "sentence": "They are late.",
           "options": [
             "They aren't late.",
-            "They is not late.",
-            "They don't late."
+            "They don't late.",
+            "They is not late."
           ],
           "answer": 0,
           "explain": "are not은 aren't로 줄여요. They aren't late. = 그들은 늦지 않았어요.",
@@ -840,11 +840,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "___ your friends free?",
           "options": [
-            "Am",
             "Are",
-            "Is"
+            "Is",
+            "Am"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "your friends는 여러 명이라서 Are로 시작해요. Are your friends free? = 네 친구들은 한가해?",
           "reviewTag": "의문문",
           "relatedWords": [
@@ -856,11 +856,11 @@
           "q": "다음 질문에 알맞은 대답은 무엇일까요?",
           "sentence": "Is your brother late?",
           "options": [
+            "No, he doesn't.",
             "No, he isn't.",
-            "No, he don't.",
-            "No, he doesn't."
+            "No, he don't."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Is your brother late?로 남자 한 사람을 물었으니까 No, he isn't.로 대답해요. = 아니, 늦지 않았어. be동사로 물으면 be동사로 대답해요.",
           "reviewTag": "의문문",
           "relatedWords": [
@@ -876,7 +876,7 @@
             "busy",
             "today."
           ],
-          "kr": "녀는 오늘 바쁘지 않아요.",
+          "kr": "그녀는 오늘 바쁘지 않아요.",
           "explain": "주어 She + 부정 be동사 isn't + busy + today 순서예요. 뜻: 그녀는 오늘 바쁘지 않아요.",
           "reviewTag": "부정문",
           "relatedWords": [
@@ -1179,8 +1179,8 @@
           "q": "다음 중 일반동사 부정문으로 알맞은 것은 무엇일까요?",
           "options": [
             "I don't use a computer.",
-            "I doesn't use a computer.",
-            "I am not use a computer."
+            "I am not use a computer.",
+            "I doesn't use a computer."
           ],
           "answer": 0,
           "explain": "I 뒤에는 don't를 쓰고 동사의 원래 모양 use를 써요. I don't use a computer. = 나는 컴퓨터를 사용하지 않아요.",
@@ -1194,11 +1194,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "Tom ___ open the box.",
           "options": [
-            "doesn't",
             "don't",
-            "isn't"
+            "isn't",
+            "doesn't"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Tom은 한 사람(3인칭 단수)이라서 doesn't를 써요. Tom doesn't open the box. = 톰은 상자를 열지 않아요.",
           "reviewTag": "don't·doesn't",
           "relatedWords": [
@@ -1210,11 +1210,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "They ___ need water.",
           "options": [
+            "doesn't",
             "don't",
-            "isn't",
-            "doesn't"
+            "isn't"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "They는 여러 명이라서 don't를 써요. They don't need water. = 그들은 물이 필요하지 않아요.",
           "reviewTag": "일반동사",
           "relatedWords": [
@@ -1225,11 +1225,11 @@
           "type": "choice",
           "q": "다음 중 올바른 문장은 무엇일까요?",
           "options": [
-            "Mina doesn't clean the classroom.",
             "Mina doesn't cleans the classroom.",
-            "Mina don't clean the classroom."
+            "Mina don't clean the classroom.",
+            "Mina doesn't clean the classroom."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Mina는 한 사람이라서 doesn't를 쓰고, 뒤에는 동사의 원래 모양 clean을 써요. Mina doesn't clean the classroom. = 미나는 교실을 청소하지 않아요.",
           "reviewTag": "일반동사",
           "relatedWords": [
@@ -1284,7 +1284,7 @@
             "the",
             "box."
           ],
-          "kr": "리 언니는 상자를 닫지 않아요.",
+          "kr": "우리 언니는 상자를 닫지 않아요.",
           "explain": "주어 My sister + doesn't + 동사의 원래 모양 close + 나머지 말 the box. 순서예요. 뜻: 내 누나는 상자를 닫지 않아요.",
           "reviewTag": "순서",
           "relatedWords": [
@@ -1296,11 +1296,11 @@
           "q": "4-2 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
           "sentence": "Mina ___ not busy today.",
           "options": [
-            "is",
             "am",
+            "is",
             "are"
           ],
-          "answer": 0,
+          "answer": 1,
           "fromLesson": 17,
           "explain": "Mina는 한 사람이라서 is를 써요. 4-2에서 배운 대로 be동사 부정문은 be동사 뒤에 not을 붙여요. Mina is not busy today. = 미나는 오늘 바쁘지 않아요.",
           "reviewTag": "부정문",
@@ -1313,11 +1313,11 @@
           "q": "빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "He ___ need a bag.",
           "options": [
-            "isn't",
             "doesn't",
+            "isn't",
             "don't"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "He는 한 사람(3인칭 단수)이라서 doesn't를 써요. He doesn't need a bag. = 그는 가방이 필요하지 않아요.",
           "reviewTag": "don't·doesn't",
           "relatedWords": [
@@ -1344,11 +1344,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "We ___ use the computer today.",
           "options": [
+            "doesn't",
             "isn't",
-            "don't",
-            "doesn't"
+            "don't"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "We는 여러 명이라서 don't를 써요. We don't use the computer today. = 우리는 오늘 컴퓨터를 사용하지 않아요.",
           "reviewTag": "부정문",
           "relatedWords": [
@@ -1360,11 +1360,11 @@
           "q": "다음 문장을 부정문으로 바르게 바꾼 것은 무엇일까요?",
           "sentence": "Tom opens the gift.",
           "options": [
+            "Tom doesn't opens the gift.",
             "Tom doesn't open the gift.",
-            "Tom don't open the gift.",
-            "Tom doesn't opens the gift."
+            "Tom don't open the gift."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Tom은 한 사람이라서 doesn't를 쓰고, 뒤에는 동사의 원래 모양 open을 써요. Tom doesn't open the gift. = 톰은 선물을 열지 않아요.",
           "reviewTag": "부정문",
           "relatedWords": [
@@ -1381,7 +1381,7 @@
             "the",
             "classroom."
           ],
-          "kr": "리는 교실을 청소하지 않아요.",
+          "kr": "우리는 교실을 청소하지 않아요.",
           "explain": "주어 We + don't + 동사의 원래 모양 clean + 목적어 the classroom 순서예요. 뜻: 우리는 교실을 청소하지 않아요.",
           "reviewTag": "부정문",
           "relatedWords": [
@@ -1683,11 +1683,11 @@
           "type": "choice",
           "q": "다음 중 일반동사 의문문으로 알맞은 것은 무엇일까요?",
           "options": [
-            "Do they live together?",
             "Are they live together?",
-            "Do they lives together?"
+            "Do they lives together?",
+            "Do they live together?"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "they는 여러 명이라서 Do로 시작하고, 뒤에는 동사의 원래 모양 live를 써요. Do they live together? = 그들은 함께 살아?",
           "reviewTag": "의문문",
           "relatedWords": [
@@ -1715,9 +1715,9 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "___ you answer your teacher?",
           "options": [
-            "Does",
+            "Are",
             "Do",
-            "Are"
+            "Does"
           ],
           "answer": 1,
           "explain": "you 앞에는 Do를 써요. Do you answer your teacher? = 너는 선생님께 대답하니?",
@@ -1731,11 +1731,11 @@
           "q": "다음 질문에 알맞은 대답은 무엇일까요?",
           "sentence": "Do your friends work every day?",
           "options": [
-            "Yes, they do.",
             "Yes, they are.",
+            "Yes, they do.",
             "Yes, we do."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Do your friends ~?로 여러 명을 물었으니까 Yes, they do.로 대답해요. = 응, 그래.",
           "reviewTag": "대답",
           "relatedWords": [
@@ -1788,7 +1788,7 @@
             "her",
             "homework?"
           ],
-          "kr": "녀는 숙제를 끝내니?",
+          "kr": "그녀는 숙제를 끝내니?",
           "explain": "Does + 주어 she + 동사의 원래 모양 finish + 나머지 말 her homework? 순서예요. 뜻: 그녀는 숙제를 끝내니?",
           "reviewTag": "Do·Does",
           "relatedWords": [
@@ -1801,8 +1801,8 @@
           "sentence": "Tom ___ work every day.",
           "options": [
             "doesn't",
-            "isn't",
-            "don't"
+            "don't",
+            "isn't"
           ],
           "answer": 0,
           "fromLesson": 18,
@@ -1819,9 +1819,9 @@
           "q": "빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "___ she work every day?",
           "options": [
-            "Do",
+            "Is",
             "Does",
-            "Is"
+            "Do"
           ],
           "answer": 1,
           "explain": "she는 한 사람이라서 Does로 시작해요. Does she work every day? = 그녀는 매일 일하니?",
@@ -1835,8 +1835,8 @@
           "q": "다음 중 올바른 문장은 무엇일까요?",
           "options": [
             "Does she ask her teacher?",
-            "Do she ask her teacher?",
-            "Does she asks her teacher?"
+            "Does she asks her teacher?",
+            "Do she ask her teacher?"
           ],
           "answer": 0,
           "explain": "she는 한 사람이라서 Does로 시작하고, 뒤에는 동사의 원래 모양 ask를 써요. Does she ask her teacher? = 그녀는 선생님께 묻니?",
@@ -1850,11 +1850,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "___ they work today?",
           "options": [
-            "Do",
             "Are",
-            "Does"
+            "Does",
+            "Do"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "they는 여러 명이라서 Do로 시작해요. Do they work today? = 그들은 오늘 일하니?",
           "reviewTag": "의문문",
           "relatedWords": [
@@ -1866,11 +1866,11 @@
           "q": "“Do they live together?”에 알맞은 대답은 무엇일까요?",
           "sentence": "Do they live together?",
           "options": [
-            "No, they don't.",
             "No, they aren't.",
-            "No, we don't."
+            "No, we don't.",
+            "No, they don't."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Do they ~?로 여러 명을 물었으니까 No, they don't.로 대답해요. = 아니, 함께 살지 않아.",
           "reviewTag": "대답",
           "relatedWords": [
@@ -1887,7 +1887,7 @@
             "every",
             "day?"
           ],
-          "kr": "는 매일 일하니?",
+          "kr": "그는 매일 일하니?",
           "explain": "Does + 주어 he + 동사의 원래 모양 work + 나머지 말 every day? 순서예요. 뜻: 그는 매일 일하니?",
           "reviewTag": "Do·Does",
           "relatedWords": [
@@ -2197,11 +2197,11 @@
           "type": "choice",
           "q": "다음 중 3인칭 단수가 올바르게 쓰인 문장은 무엇일까요?",
           "options": [
-            "Mina watches TV every day.",
+            "Mina watchs TV every day.",
             "Mina watch TV every day.",
-            "Mina watchs TV every day."
+            "Mina watches TV every day."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Mina는 한 사람이고 watch가 ch로 끝나서 -es를 붙여 watches로 써요. Mina watches TV every day. = 미나는 매일 TV를 봐요.",
           "reviewTag": "3인칭 단수",
           "relatedWords": [
@@ -2213,11 +2213,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "She ___ like milk.",
           "options": [
+            "isn't",
             "don't",
-            "doesn't",
-            "isn't"
+            "doesn't"
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "일반동사 like의 부정문은 doesn't like예요. She doesn't like milk. = 그녀는 우유를 좋아하지 않아요.",
           "reviewTag": "부정문",
           "relatedWords": [
@@ -2230,8 +2230,8 @@
           "sentence": "___ your sister watch TV every day?",
           "options": [
             "Does",
-            "Is",
-            "Do"
+            "Do",
+            "Is"
           ],
           "answer": 0,
           "explain": "your sister는 한 사람이라서 Does로 시작하고, 뒤에는 동사의 원래 모양 watch를 써요. Does your sister watch TV every day? = 네 누나는 매일 TV를 보니?",
@@ -2245,8 +2245,8 @@
           "q": "지문과 같은 내용이 아닌 문장은 무엇일까요?",
           "options": [
             "Tom watches TV.",
-            "Tom studies English every day.",
-            "Tom usually plays soccer."
+            "Tom usually plays soccer.",
+            "Tom studies English every day."
           ],
           "answer": 0,
           "explain": "지문에서 He는 Tom을 가리켜요. 3번째 문장 ‘He doesn't watch TV.’와 달리 ‘Tom watches TV.’는 지문과 같은 내용이 아니에요. ‘He studies English every day.’와 ‘He usually plays soccer.’는 지문과 같은 내용이에요.",
@@ -2297,7 +2297,7 @@
             "cook",
             "dinner."
           ],
-          "kr": "은 저녁을 요리하지 않아요.",
+          "kr": "톰은 저녁을 요리하지 않아요.",
           "explain": "주어 Tom + doesn't + 동사의 원래 모양 cook + 목적어 dinner 순서예요. 뜻: 톰은 저녁을 요리하지 않아요.",
           "reviewTag": "부정문",
           "relatedWords": [
@@ -2309,11 +2309,11 @@
           "q": "4-4 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
           "sentence": "___ you always check your homework?",
           "options": [
-            "Are",
             "Do",
+            "Are",
             "Does"
           ],
-          "answer": 1,
+          "answer": 0,
           "fromLesson": 19,
           "explain": "you 앞에는 Do를 써요. 4-4에서 배운 대로 일반동사 의문문은 Do + 주어 + 동사의 원래 모양 순서예요. Do you always check your homework? = 너는 항상 숙제를 확인하니?",
           "reviewTag": "의문문",
@@ -2329,9 +2329,9 @@
           "q": "빈칸에 알맞은 말은 무엇일까요?",
           "sentence": "She ___ usually read books.",
           "options": [
-            "don't",
+            "aren't",
             "doesn't",
-            "aren't"
+            "don't"
           ],
           "answer": 1,
           "explain": "She는 한 사람이라서 doesn't를 쓰고, 뒤에는 동사의 원래 모양 read를 써요. She doesn't usually read books. = 그녀는 보통 책을 읽지 않아요.",
@@ -2346,11 +2346,11 @@
           "type": "mc",
           "q": "다음 중 올바른 문장은 무엇일까요?",
           "options": [
-            "Is Tom a student?",
             "Are Tom a student?",
-            "Does Tom a student?"
+            "Does Tom a student?",
+            "Is Tom a student?"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "‘학생이니?’처럼 상태를 물을 때는 be동사 is를 주어 앞으로 보내요. Is Tom a student? = 톰은 학생이니?",
           "reviewTag": "be동사",
           "relatedWords": [
@@ -2362,11 +2362,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요.",
           "sentence": "___ she always study English?",
           "options": [
-            "Do",
+            "Does",
             "Is",
-            "Does"
+            "Do"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "she는 한 사람이라서 Does로 시작하고, 뒤에는 동사의 원래 모양 study를 써요. Does she always study English? = 그녀는 항상 영어를 공부하니?",
           "reviewTag": "의문문",
           "relatedWords": [
@@ -2378,11 +2378,11 @@
           "type": "mc",
           "q": "지문을 읽고 ‘Does Tom watch TV?’에 알맞은 대답을 골라 보세요.",
           "options": [
-            "No, he doesn't.",
             "No, he isn't.",
-            "No, they don't."
+            "No, they don't.",
+            "No, he doesn't."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "지문에서 ‘He doesn't watch TV.’라고 했어요. 그래서 ‘아니요, 보지 않아요.’라는 뜻의 No, he doesn't.가 정답이에요.",
           "reviewTag": "의문문",
           "relatedWords": [
@@ -2400,7 +2400,7 @@
             "watch",
             "TV?"
           ],
-          "kr": "나는 보통 TV를 보니?",
+          "kr": "미나는 보통 TV를 보니?",
           "explain": "Does + 주어 Mina + usually + 동사의 원래 모양 watch + TV? 순서예요. 뜻: 미나는 보통 TV를 보니?",
           "reviewTag": "의문문",
           "relatedWords": [

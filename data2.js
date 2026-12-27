@@ -32,7 +32,7 @@
         "tip": "대명사는 문장에서 맡는 역할에 따라 모양이 달라져요. '누가 하는가?'에 답하면 주격, '누구를?'에 답하면 목적격이에요. I—me, he—him, she—her를 짝지어 소리 내어 읽어 보세요.",
         "script": "안녕하세요. 오늘은 나는 왜 me가 될까, 하는 궁금증을 풀어 볼 거예요. 친구에게 선물을 줄 때는 I give you a present.라고 말해요. 나는 너에게 선물을 줘요. 그런데 친구가 나에게 선물을 주면 He gives me a present.가 돼요. 앞에서는 I였는데 이번에는 me가 되었어요. 영어에서는 문장 속에서 어떤 역할을 하느냐에 따라 대명사의 모양이 바뀌어요. 행동을 하는 사람은 주격, 행동을 받는 대상은 목적격이에요. 행동을 하는 사람은 주격을 써요. I, you, he, she, it, we, they가 주격이에요. 주격은 보통 문장 앞, 동사 앞에 와요. Tom likes Jane.을 대명사로 바꾸면 He likes her.가 돼요. 행동을 받는 대상은 목적격을 써요. me, you, him, her, it, us, them이 목적격이에요. 목적격은 보통 동사 뒤에 와요. I like him.은 나는 그를 좋아해요, She loves me.는 그녀는 나를 사랑해요라는 뜻이에요. you와 it은 주격과 목적격의 모양이 같아서 바꾸지 않아요. I see you.도 We see it.도 그대로 써요. 참, He likes her의 likes처럼, like 뒤에 s가 붙는 건 한 사람을 가리킬 때의 모양이에요. 4-1에서 배워요. 오늘은 여기까지예요. 수고했어요.",
         "audioSrc": "audio/3-1.mp3",
-        "sec": 88
+        "sec": 95
       },
       "examples": [
         {
@@ -209,8 +209,8 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (그녀를)",
           "sentence": "We know ___.",
           "options": [
-            "hers",
             "she",
+            "hers",
             "her"
           ],
           "answer": 2,
@@ -225,8 +225,8 @@
           "q": "다음 중 주격으로 알맞은 것은 무엇일까요?",
           "sentence": "them · us · she",
           "options": [
-            "them",
             "us",
+            "them",
             "she"
           ],
           "answer": 2,
@@ -260,8 +260,8 @@
           "sentence": "We ___ a friendly teacher.",
           "options": [
             "know",
-            "help",
-            "meet"
+            "meet",
+            "help"
           ],
           "answer": 0,
           "explain": "'알다'는 know예요. We know a friendly teacher. = 우리는 친절한 선생님을 알아요.",
@@ -294,8 +294,8 @@
           "q": "1-3 복습: 빈칸에 알맞은 be동사를 골라 넣는 문제예요.",
           "sentence": "My teachers ___ kind.",
           "options": [
-            "is",
             "am",
+            "is",
             "are"
           ],
           "answer": 2,
@@ -344,11 +344,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (너를)",
           "sentence": "The teacher sees ___.",
           "options": [
+            "yours",
             "you",
-            "your",
-            "yours"
+            "your"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'너를'은 목적격 you예요. you는 주격과 목적격의 모양이 같아요.",
           "reviewTag": "목적격",
           "relatedWords": [
@@ -360,9 +360,9 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (그들을)",
           "sentence": "The teacher calls ___.",
           "options": [
-            "they",
+            "their",
             "them",
-            "their"
+            "they"
           ],
           "answer": 1,
           "explain": "'그들을'은 목적격 them이에요. they는 주격이에요.",
@@ -730,11 +730,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (그의)",
           "sentence": "___ bike is old.",
           "options": [
+            "Him",
             "His",
-            "He",
-            "Him"
+            "He"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "뒤에 명사 bike가 오니까 소유격 His를 써요. His bike is old. = 그의 자전거는 낡았어요.",
           "reviewTag": "소유격",
           "relatedWords": [
@@ -746,10 +746,10 @@
           "q": "멀리 있는 물건을 가리킬 때 쓰는 말은 무엇일까요?",
           "sentence": "___ is my bag. (저기 멀리 있는 가방)",
           "options": [
-            "That",
-            "This"
+            "This",
+            "That"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "멀리 있는 것은 that으로 가리켜요. That is my bag. = 저것은 내 가방이에요.",
           "reviewTag": "this·that",
           "relatedWords": [
@@ -762,11 +762,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (나의 것)",
           "sentence": "This bike is ___.",
           "options": [
-            "me",
             "mine",
-            "my"
+            "my",
+            "me"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "뒤에 명사가 없으니까 소유대명사 mine을 써요. This bike is mine. = 이 자전거는 내 것이에요.",
           "reviewTag": "소유대명사",
           "relatedWords": [
@@ -778,11 +778,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (너의 것)",
           "sentence": "That umbrella is ___.",
           "options": [
-            "yours",
             "your",
-            "you"
+            "you",
+            "yours"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "명사 없이 '너의 것'이라고 하니까 소유대명사 yours를 써요.",
           "reviewTag": "소유대명사",
           "relatedWords": [
@@ -794,11 +794,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (우리의 것)",
           "sentence": "That park is ___.",
           "options": [
-            "ours",
             "our",
+            "ours",
             "us"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'우리의 것'은 소유대명사 ours예요. our는 뒤에 명사가 와요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -828,9 +828,9 @@
           "q": "'그의 가방'은 무엇일까요?",
           "sentence": "그의 가방",
           "options": [
-            "he bag",
+            "him bag",
             "his bag",
-            "him bag"
+            "he bag"
           ],
           "answer": 1,
           "explain": "물건 이름 bag 앞에는 소유격 his를 써요. his bag = 그의 가방.",
@@ -844,11 +844,11 @@
           "q": "'그들의 것'은 무엇일까요?",
           "sentence": "그들의 것",
           "options": [
-            "their",
             "theirs",
-            "they"
+            "they",
+            "their"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "명사 없이 '그들의 것'은 theirs예요. their는 뒤에 명사가 와요.",
           "reviewTag": "소유대명사",
           "relatedWords": [
@@ -860,8 +860,8 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (그녀의)",
           "sentence": "This is ___ umbrella.",
           "options": [
-            "hers",
             "she",
+            "hers",
             "her"
           ],
           "answer": 2,
@@ -876,11 +876,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (너의 것)",
           "sentence": "That bike is ___.",
           "options": [
-            "your",
+            "yours",
             "you",
-            "yours"
+            "your"
           ],
-          "answer": 2,
+          "answer": 0,
           "explain": "뒤에 명사가 없으니까 소유대명사 yours를 써요. That bike is yours.",
           "reviewTag": "소유대명사",
           "relatedWords": [
@@ -1234,11 +1234,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (앉다)",
           "sentence": "My friends ___ on the chair.",
           "options": [
+            "is",
             "sit",
-            "am",
-            "is"
+            "am"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'앉다'는 일반동사 sit이에요. 여러 명(My friends)이 주어라서 동사의 원래 모양 sit을 써요. am, is는 be동사라서 함께 쓰지 않아요. My friends sit on the chair. = 내 친구들은 의자에 앉아요.",
           "reviewTag": "일반동사",
           "relatedWords": [
@@ -1251,9 +1251,9 @@
           "q": "다음 중 일반동사만 있는 문장은 무엇일까요?",
           "sentence": "My teacher is busy. · They dance every day. · My dog is angry.",
           "options": [
-            "My teacher is busy.",
+            "My dog is angry.",
             "They dance every day.",
-            "My dog is angry."
+            "My teacher is busy."
           ],
           "answer": 1,
           "explain": "dance는 행동을 나타내는 일반동사예요. is는 be동사예요.",
@@ -1269,11 +1269,11 @@
           "q": "빈칸에 알맞은 be동사를 골라 넣어요.",
           "sentence": "The students ___ busy.",
           "options": [
+            "is",
             "are",
-            "am",
-            "is"
+            "am"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "여러 명(The students)에는 are를 써요. The students are busy.",
           "reviewTag": "짝꿍",
           "relatedWords": [
@@ -1287,8 +1287,8 @@
           "sentence": "The students ___ at school.",
           "options": [
             "dance",
-            "am",
-            "is"
+            "is",
+            "am"
           ],
           "answer": 0,
           "explain": "'춤추다'는 일반동사 dance예요. 여러 명(The students)이 주어라서 동사의 원래 모양 dance를 써요. am, is는 be동사라서 함께 쓰지 않아요. The students dance at school. = 학생들은 학교에서 춤을 춰요.",
@@ -1338,9 +1338,9 @@
           "q": "다음 중 be동사는 무엇일까요?",
           "sentence": "dance · are · sit",
           "options": [
-            "dance",
+            "sit",
             "are",
-            "sit"
+            "dance"
           ],
           "answer": 1,
           "explain": "are는 be동사이고 dance·sit은 일반동사예요.",
@@ -1355,11 +1355,11 @@
           "q": "다음 문장에서 일반동사는 무엇일까요?",
           "sentence": "The students swim every day.",
           "options": [
-            "The students",
             "swim",
+            "The students",
             "every day"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "swim은 '수영하다'라는 행동을 나타내는 일반동사예요.",
           "reviewTag": "일반동사",
           "relatedWords": [
@@ -1390,8 +1390,8 @@
           "sentence": "My friends ___ every day.",
           "options": [
             "dance",
-            "am",
-            "is"
+            "is",
+            "am"
           ],
           "answer": 0,
           "explain": "'춤추다'는 일반동사 dance예요. 여러 명(My friends)이 주어라서 동사의 원래 모양 dance를 써요. am, is는 be동사라서 함께 쓰지 않아요. My friends dance every day. = 내 친구들은 매일 춤을 춰요.",
@@ -1708,11 +1708,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (잠에서 깨다)",
           "sentence": "The students ___ up early.",
           "options": [
-            "wake",
             "drink",
-            "wash"
+            "wash",
+            "wake"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "'잠에서 깨다'는 wake up이에요. The students wake up early. = 학생들은 일찍 일어나요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -1742,11 +1742,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (씻다)",
           "sentence": "The students ___ their hands.",
           "options": [
-            "wash",
             "watch",
+            "wash",
             "write"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'씻다'는 wash예요. The students wash their hands. = 학생들은 손을 씻어요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -1761,8 +1761,8 @@
           "sentence": "My friends ___ milk every morning.",
           "options": [
             "drink",
-            "drinking",
-            "drinks"
+            "drinks",
+            "drinking"
           ],
           "answer": 0,
           "explain": "여러 명이 주어라서 동사의 원래 모양 drink를 써요. My friends drink milk every morning.",
@@ -1776,11 +1776,11 @@
           "q": "현재형 문장으로 알맞은 것은 무엇일까요?",
           "sentence": "매일 밤 하는 일",
           "options": [
-            "My friends watch TV at night.",
             "My friends am watch TV at night.",
+            "My friends watch TV at night.",
             "My friends is watch TV at night."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "여러 명이 주어라서 원래 모양 watch를 쓰고, be동사 am·is는 함께 쓰지 않아요. at night은 '밤에'라는 뜻이에요. My friends watch TV at night. = 내 친구들은 밤에 TV를 봐요.",
           "reviewTag": "현재형",
           "relatedWords": [
@@ -1810,11 +1810,11 @@
           "q": "3-3 복습: 다음 중 일반동사는 무엇일까요?",
           "sentence": "am · dance · are",
           "options": [
-            "am",
             "dance",
+            "am",
             "are"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "dance는 일반동사이고 am·are는 be동사예요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -1828,11 +1828,11 @@
           "q": "다음 중 현재형 문장은 무엇일까요?",
           "sentence": "every day · at night",
           "options": [
+            "I drinks water at night.",
             "I am drink water.",
-            "I drink water at night.",
-            "I drinks water at night."
+            "I drink water at night."
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "현재형은 평소의 습관을 말해요. 주어 I 뒤에는 동사의 원래 모양 drink를 쓰고, be동사는 함께 쓰지 않아요.",
           "reviewTag": "현재형",
           "relatedWords": [
@@ -1860,11 +1860,11 @@
           "q": "빈칸에 알맞은 단어를 골라 넣어요. (그들은 저녁을 요리해요.)",
           "sentence": "They ___ dinner.",
           "options": [
-            "cook",
             "cooks",
+            "cook",
             "cooking"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "They 뒤에는 동사의 원래 모양 cook을 써요. They cook dinner.",
           "reviewTag": "현재형",
           "relatedWords": [
@@ -1877,8 +1877,8 @@
           "sentence": "We ___ TV at night.",
           "options": [
             "watch",
-            "watches",
-            "watching"
+            "watching",
+            "watches"
           ],
           "answer": 0,
           "explain": "We 뒤에는 동사의 원래 모양 watch를 써요. We watch TV at night.",
@@ -2197,11 +2197,11 @@
           "q": "틀린 부분을 바르게 고친 문장을 골라요. Him likes apples.",
           "sentence": "Him likes apples.",
           "options": [
-            "He likes apples.",
             "His likes apples.",
-            "Him likes apples."
+            "Him likes apples.",
+            "He likes apples."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "주어 자리에는 목적격 him이 아니라 주격 He를 써요. He likes apples. = 그는 사과를 좋아해요.",
           "reviewTag": "대명사",
           "relatedWords": [
@@ -2231,11 +2231,11 @@
           "q": "틀린 부분을 바르게 고친 문장을 골라요. My friends is happy.",
           "sentence": "My friends is happy.",
           "options": [
-            "My friends are happy.",
+            "My friends is happy.",
             "My friends am happy.",
-            "My friends is happy."
+            "My friends are happy."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "여러 명이 주어라서 are를 써요. My friends are happy. = 내 친구들은 행복해요.",
           "reviewTag": "동사",
           "relatedWords": [
@@ -2248,11 +2248,11 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (함께)",
           "sentence": "My family eats dinner ___.",
           "options": [
+            "morning",
             "together",
-            "homework",
-            "morning"
+            "homework"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "'함께'는 together예요. My family eats dinner together. = 우리 가족은 함께 저녁을 먹어요.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -2267,8 +2267,8 @@
           "sentence": "She does her ___ at school.",
           "options": [
             "homework",
-            "classroom",
-            "sentence"
+            "sentence",
+            "classroom"
           ],
           "answer": 0,
           "explain": "'숙제'는 homework예요. She does her homework at school. = 그녀는 학교에서 숙제를 해요.",
@@ -2302,11 +2302,11 @@
           "q": "3-4 복습: 빈칸에 알맞은 말을 골라 넣는 문제예요.",
           "sentence": "My friends ___ up early.",
           "options": [
-            "wake",
             "wakes",
+            "wake",
             "waking"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "여러 명이 주어라서 동사의 원래 모양 wake를 써요. wake up = 잠에서 깨다.",
           "reviewTag": "단어",
           "relatedWords": [
@@ -2320,11 +2320,11 @@
           "q": "they의 목적격은 무엇일까요?",
           "sentence": "they → ?",
           "options": [
-            "their",
             "them",
-            "theirs"
+            "theirs",
+            "their"
           ],
-          "answer": 1,
+          "answer": 0,
           "explain": "they가 행동을 받는 자리에 오면 them이 돼요. We see them.",
           "reviewTag": "대명사",
           "relatedWords": [
@@ -2336,11 +2336,11 @@
           "q": "다음 중 올바른 문장은 무엇일까요?",
           "sentence": "She calls I. · She calls me. · Her calls me.",
           "options": [
+            "Her calls me.",
             "She calls I.",
-            "She calls me.",
-            "Her calls me."
+            "She calls me."
           ],
-          "answer": 1,
+          "answer": 2,
           "explain": "동사 calls 뒤에서 행동을 받는 대상에는 목적격 me를 써요. She calls me. = 그녀는 나를 불러요. her는 목적격이나 소유격이라 주어 자리에 쓸 수 없어요.",
           "reviewTag": "대명사",
           "relatedWords": []
@@ -2350,11 +2350,11 @@
           "q": "빈칸에 알맞은 동사를 골라 넣어요. (그녀는 화가 났어요.)",
           "sentence": "She ___ angry.",
           "options": [
-            "is",
+            "are",
             "am",
-            "are"
+            "is"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "상태를 말할 때는 be동사를 써요. She에는 is를 써요. She is angry.",
           "reviewTag": "동사",
           "relatedWords": [
@@ -2366,9 +2366,9 @@
           "q": "빈칸에 알맞은 말을 골라 넣어요. (저 가방은 나의 것이에요.)",
           "sentence": "That bag is ___.",
           "options": [
-            "me",
+            "my",
             "mine",
-            "my"
+            "me"
           ],
           "answer": 1,
           "explain": "뒤에 명사가 없으니까 소유대명사 mine을 써요. That bag is mine.",
