@@ -272,7 +272,7 @@
             "his",
             "homework."
           ],
-          "kr": "우리 형은 숙제를 해요.",
+          "kr": "내 형은 숙제를 해요.",
           "explain": "주어 My brother + 동사 does + 목적어 his homework 순서예요. do는 o로 끝나서 does로 바뀌어요. 뜻: 내 형은 숙제를 해요.",
           "reviewTag": "순서",
           "relatedWords": [
@@ -1284,7 +1284,7 @@
             "the",
             "box."
           ],
-          "kr": "우리 언니는 상자를 닫지 않아요.",
+          "kr": "내 누나는 상자를 닫지 않아요.",
           "explain": "주어 My sister + doesn't + 동사의 원래 모양 close + 나머지 말 the box. 순서예요. 뜻: 내 누나는 상자를 닫지 않아요.",
           "reviewTag": "순서",
           "relatedWords": [
